@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt"
+     viewBox="0 0 872 300" font-family="Helvetica, Arial, sans-serif">
+  <!-- Slide-scale IPADS figure skeleton, {full} placement. 1 viewBox unit = 1pt = 1pt on the slide.
+       Canvas presets (build_deck.py body box is 873 x 367pt):
+         {full}, no callout ........ 872 x 360      {full} + callout or caption ... 872 x 280-300
+         {right 55%} ............... 480 x 360      {right 60%} ................... 524 x 360
+       Type at slide scale: labels 16-18pt, container/panel titles 20pt bold, minimum 14pt; <= 3 sizes.
+       Strokes: boxes 1.5pt, arrows 2pt, emphasis 3pt. Badges r = 12pt, 16pt bold digit.
+       Palette, roles and hard rules are ipads-arch-figures' (pastel fills, black ink, red = problem,
+       blue = our action, ONE highlight fill for new components, noun-phrase labels, no result numbers).
+       Builds: tag elements with data-build / data-until / data-dim-after / data-hot, then run
+       scripts/svg_builds.py on this file. Delete the sample content; keep <defs>. -->
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5"
+            orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <!-- ============ sample content (delete): one running example, three build states ============ -->
+  <!-- step 1: the setting — two GPUs, a long request R1 blocks R2 -->
+  <g id="setting">
+    <rect x="20" y="40" width="380" height="220" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="36" y="68" font-size="20" font-weight="bold">GPU0</text>
+    <rect x="40" y="90" width="300" height="44" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+    <text x="190" y="118" text-anchor="middle" font-size="18">R1 decode (long)</text>
+    <rect x="40" y="150" width="120" height="44" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"
+          data-until="2"/>
+    <text x="100" y="178" text-anchor="middle" font-size="18" fill="#cc0000" font-weight="bold" data-until="2">R2 queued</text>
+  </g>
+  <g id="gpu1">
+    <rect x="472" y="40" width="380" height="220" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="488" y="68" font-size="20" font-weight="bold">GPU1</text>
+    <rect x="492" y="90" width="120" height="44" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+    <text x="552" y="118" text-anchor="middle" font-size="18">R3</text>
+    <text x="700" y="118" text-anchor="middle" font-size="18" font-style="italic" fill="#888" data-until="2">idle slot</text>
+  </g>
+  <!-- step 2: our action — migrate R2 to the idle slot -->
+  <g data-build="2" data-dim-after="2">
+    <path d="M160,172 C300,240 560,240 640,180" fill="none" stroke="#0066cc" stroke-width="3"
+          marker-end="url(#arrBlue)"/>
+    <text x="436" y="290" text-anchor="middle" font-size="18" font-weight="bold" fill="#0066cc">migrate R2</text>
+    <circle cx="300" cy="226" r="12" fill="#000"/>
+    <text x="300" y="232" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+  </g>
+  <!-- step 3: the result state — R2 runs on GPU1 -->
+  <g data-build="3">
+    <rect x="628" y="150" width="200" height="44" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+    <text x="728" y="178" text-anchor="middle" font-size="18" font-weight="bold">R2 running</text>
+  </g>
+  <!-- ========================================================================================== -->
+</svg>

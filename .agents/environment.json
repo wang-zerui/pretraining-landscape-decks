@@ -1,0 +1,3 @@
+{
+  "install": "sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-impress libreoffice-writer fonts-freefont-ttf fonts-noto-cjk libcairo2-dev >/dev/null 2>&1 || true; python3 -m pip install --break-system-packages -q cairosvg pymupdf python-pptx matplotlib qrcode pillow || pip install -q cairosvg pymupdf python-pptx matplotlib qrcode pillow"
+}
