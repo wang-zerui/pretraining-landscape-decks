@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+<rect x="16" y="16" width="384" height="256" rx="8" fill="#f5f5f5" stroke="#666" stroke-width="1.5" />
+<text x="208" y="50" text-anchor="middle" font-size="20" font-weight="bold" fill="#555" >Existing: Stock Gate</text>
+<rect x="40" y="74" width="336" height="52" rx="6" fill="#fff" stroke="#666" stroke-width="1.5" />
+<text x="208" y="106" text-anchor="middle" font-size="16" font-family="FreeMono, Menlo, monospace" fill="#000" >Gate: rows &gt;= 4096 &amp; contig</text>
+<rect x="40" y="144" width="160" height="100" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5" />
+<text x="120" y="184" text-anchor="middle" font-size="17" font-weight="bold" fill="#000" >E_batch</text>
+<text x="120" y="210" text-anchor="middle" font-size="15" fill="#cc0000" >-&gt; baddbmm</text>
+<rect x="216" y="144" width="160" height="100" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5" />
+<text x="296" y="184" text-anchor="middle" font-size="17" font-weight="bold" fill="#000" >W_tall</text>
+<text x="296" y="210" text-anchor="middle" font-size="15" fill="#cc0000" >-&gt; baddbmm</text>
+<polygon points="414,126 444,126 444,110 468,144 444,178 444,162 414,162" fill="#fff" stroke="#000" stroke-width="2"/>
+<rect x="482" y="16" width="374" height="256" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+<text x="669" y="50" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F4E79" >Ours: Shape+Batch Gate</text>
+<rect x="502" y="74" width="334" height="52" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.5" />
+<text x="669" y="106" text-anchor="middle" font-size="15" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#0066cc" >&gt;=4096 OR (&gt;=3072 &amp; B&gt;=8)</text>
+<rect x="502" y="144" width="160" height="100" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+<text x="582" y="184" text-anchor="middle" font-size="17" font-weight="bold" fill="#000" >E_batch</text>
+<text x="582" y="210" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32" >-&gt; QuACK</text>
+<rect x="676" y="144" width="160" height="100" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+<text x="756" y="184" text-anchor="middle" font-size="17" font-weight="bold" fill="#000" >W_tall</text>
+<text x="756" y="210" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32" >-&gt; .contig+QuACK</text>
+</svg>

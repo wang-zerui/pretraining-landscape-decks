@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+<rect x="20" y="36" width="210" height="228" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+<text x="125" y="76" text-anchor="middle" font-size="18" font-weight="bold" fill="#000" >T0 (Top-3)</text>
+<text x="125" y="114" text-anchor="middle" font-size="16" font-family="FreeMono, Menlo, monospace" fill="#000" >E0 -&gt; Rank R0</text>
+<text x="125" y="146" text-anchor="middle" font-size="16" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#cc0000" >E1 -&gt; Rank R0</text>
+<text x="125" y="178" text-anchor="middle" font-size="16" font-family="FreeMono, Menlo, monospace" fill="#000" >E4 -&gt; Rank R2</text>
+<text x="125" y="224" text-anchor="middle" font-size="15" font-style="italic" fill="#555" >Same H-dim vector!</text>
+<line x1="230" y1="114" x2="328" y2="90" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<line x1="230" y1="146" x2="328" y2="146" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<line x1="230" y1="178" x2="328" y2="218" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="332" y="48" width="252" height="132" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2" />
+<text x="458" y="84" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000" >R0 Receives 2x Bytes</text>
+<text x="458" y="118" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000" >Row A: T0 hidden [H]</text>
+<text x="458" y="148" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#cc0000" >Row B: T0 hidden [H]</text>
+<rect x="332" y="194" width="252" height="70" rx="8" fill="#f5f5f5" stroke="#000" stroke-width="1.5" />
+<text x="458" y="236" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000" >R2: T0 hidden [H]</text>
+<line x1="584" y1="146" x2="640" y2="146" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<rect x="644" y="68" width="208" height="164" rx="8" fill="#f5f5f5" stroke="#666" stroke-width="1.5" />
+<text x="748" y="114" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000" >Combine Too!</text>
+<text x="748" y="148" text-anchor="middle" font-size="15" fill="#000" >R0 also ships 2</text>
+<text x="748" y="174" text-anchor="middle" font-size="15" fill="#000" >rows back to T0</text>
+</svg>

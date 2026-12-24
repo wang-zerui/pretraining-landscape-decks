@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="320pt" viewBox="0 0 872 320" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+<rect x="16" y="20" width="404" height="280" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" />
+<text x="218" y="56" text-anchor="middle" font-size="20" font-weight="bold" fill="#000" >(a) Lower the Gate Everywhere</text>
+<rect x="40" y="84" width="356" height="76" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5" />
+<text x="218" y="118" text-anchor="middle" font-size="17" font-weight="bold" fill="#000" >Dispatch all shapes to QuACK</text>
+<text x="218" y="144" text-anchor="middle" font-size="15" fill="#000" >Small / single-matrix launch overhead</text>
+<rect x="40" y="184" width="356" height="88" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2" />
+<text x="218" y="218" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000" >X Small shapes regress!</text>
+<text x="218" y="248" text-anchor="middle" font-size="15" fill="#cc0000" >2048 B=1 drops to 0.62x; 3072 B=1 is 0.62x</text>
+<rect x="452" y="20" width="404" height="280" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" />
+<text x="654" y="56" text-anchor="middle" font-size="20" font-weight="bold" fill="#000" >(b) Keep Stock Gate (&gt;=4096)</text>
+<rect x="476" y="84" width="356" height="76" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5" />
+<text x="654" y="118" text-anchor="middle" font-size="17" font-weight="bold" fill="#000" >Protect small matrices</text>
+<text x="654" y="144" text-anchor="middle" font-size="15" fill="#000" >Skip E_batch (3072) &amp; W_tall views</text>
+<rect x="476" y="184" width="356" height="88" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2" />
+<text x="654" y="218" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000" >X Kimi K3 gets ~1.0x</text>
+<text x="654" y="248" text-anchor="middle" font-size="15" fill="#cc0000" >Most NS time is routed experts!</text>
+</svg>

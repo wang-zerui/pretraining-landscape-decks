@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+<rect x="20" y="24" width="832" height="118" rx="8" fill="#f5f5f5" stroke="#000" stroke-width="1.5" />
+<text x="40" y="56" text-anchor="start" font-size="17" font-weight="bold" fill="#000" >Baseline torch.addmm (FP32 internal accumulation)</text>
+<text x="40" y="86" text-anchor="start" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000" >gram_update = torch.addmm(G, G, G, beta=b, alpha=c)</text>
+<text x="40" y="116" text-anchor="start" font-size="15" font-weight="bold" fill="#2e7d32" >Single round to BF16 -&gt; FP32 relative error: 0.8%</text>
+<rect x="20" y="158" width="832" height="122" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2" />
+<text x="40" y="190" text-anchor="start" font-size="17" font-weight="bold" fill="#cc0000" >Naive QuACK: quack_symmetric_mm returns G^2 already in BF16!</text>
+<text x="40" y="222" text-anchor="start" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000" >G_sq = quack(G) [BF16] -&gt; b*G + c*G_sq [BF16] (extra BF16 rounding!)</text>
+<text x="40" y="256" text-anchor="start" font-size="16" font-weight="bold" fill="#cc0000" >FP32 relative error jumps to 1.4%!</text>
+</svg>

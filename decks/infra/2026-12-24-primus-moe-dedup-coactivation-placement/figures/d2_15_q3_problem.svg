@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+<rect x="20" y="44" width="240" height="212" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+<text x="140" y="84" text-anchor="middle" font-size="17" font-weight="bold" fill="#000" >R0 Slot 1 Changed</text>
+<text x="140" y="122" text-anchor="middle" font-size="16" font-family="FreeMono, Menlo, monospace" fill="#000" >Old: Slot 1 = E1</text>
+<text x="140" y="156" text-anchor="middle" font-size="16" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#0066cc" >New: Slot 1 = E4</text>
+<text x="140" y="200" text-anchor="middle" font-size="15" fill="#555" >Slot-indexed ckpt?</text>
+<line x1="260" y1="150" x2="340" y2="150" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<rect x="344" y="56" width="240" height="188" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2" />
+<text x="464" y="98" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000" >X Weight Mismatch!</text>
+<text x="464" y="134" text-anchor="middle" font-size="15" fill="#000" >Slot 1 loads E1's</text>
+<text x="464" y="160" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000" >weights into E4!</text>
+<text x="464" y="198" text-anchor="middle" font-size="15" fill="#000" >Or router IDs break</text>
+<line x1="584" y1="150" x2="644" y2="150" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<rect x="648" y="56" width="204" height="188" rx="8" fill="#f5f5f5" stroke="#666" stroke-width="1.5" />
+<text x="750" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000" >Can't Re-Place</text>
+<text x="750" y="148" text-anchor="middle" font-size="15" fill="#000" >mid-run or across</text>
+<text x="750" y="174" text-anchor="middle" font-size="15" fill="#000" >EP resharding</text>
+</svg>

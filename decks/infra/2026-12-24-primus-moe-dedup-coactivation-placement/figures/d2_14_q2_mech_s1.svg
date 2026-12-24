@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3" />
+    </pattern>
+  </defs>
+<rect x="16" y="36" width="240" height="216" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+<text x="136" y="72" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">1. Capture Shards</text>
+<text x="136" y="108" text-anchor="middle" font-size="15" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#000">CMOE_CAPTURE=1</text>
+<text x="136" y="144" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#000">iter_*_mb*_rank*.pt</text>
+<text x="136" y="180" text-anchor="middle" font-size="15" fill="#000">Winner-first sort</text>
+<text x="136" y="210" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000">Counts C[M, E, E]</text>
+</svg>

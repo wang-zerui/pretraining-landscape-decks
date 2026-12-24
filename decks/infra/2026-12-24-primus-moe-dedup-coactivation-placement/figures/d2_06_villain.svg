@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+<rect x="16" y="20" width="240" height="244" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" />
+<text x="136" y="54" text-anchor="middle" font-size="18" font-weight="bold" fill="#000" >Top-K Selected Pairs</text>
+<text x="136" y="84" text-anchor="middle" font-size="15" fill="#555" >Strong co-activation:</text>
+<rect x="36" y="102" width="200" height="46" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+<text x="136" y="130" text-anchor="middle" font-size="15" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#000" >{E0, E1} on T0, T3</text>
+<rect x="36" y="160" width="200" height="46" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+<text x="136" y="188" text-anchor="middle" font-size="15" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#000" >{E0, E4} on T0, T1</text>
+<text x="136" y="240" text-anchor="middle" font-size="14" fill="#555" >8 slots/token on Qwen3</text>
+<line x1="256" y1="142" x2="316" y2="142" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<rect x="320" y="44" width="240" height="196" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2.5" />
+<text x="440" y="86" text-anchor="middle" font-size="20" font-weight="bold" fill="#cc0000" >Dual Blindness</text>
+<text x="440" y="122" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" >1. Dispatcher ignores</text>
+<text x="440" y="144" text-anchor="middle" font-size="15" fill="#000" >shared destination rank</text>
+<text x="440" y="182" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" >2. Contiguous ID order</text>
+<text x="440" y="204" text-anchor="middle" font-size="15" fill="#000" >scatters co-active experts</text>
+<line x1="560" y1="142" x2="616" y2="142" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<rect x="620" y="44" width="236" height="196" rx="8" fill="#f5f5f5" stroke="#666" stroke-width="1.5" />
+<text x="738" y="92" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000" >Bloated All-to-All</text>
+<text x="738" y="128" text-anchor="middle" font-size="15" fill="#000" >Repeated H-dim wires</text>
+<text x="738" y="156" text-anchor="middle" font-size="15" fill="#000" >in BOTH dispatch</text>
+<text x="738" y="184" text-anchor="middle" font-size="15" fill="#000" >and combine directions</text>
+</svg>

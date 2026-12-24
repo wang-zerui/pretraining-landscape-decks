@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3" />
+    </pattern>
+  </defs>
+<rect x="16" y="40" width="248" height="220" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+<circle cx="40" cy="66" r="13" fill="#000" /><text x="40" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+<text x="60" y="72" text-anchor="start" font-size="17" font-weight="bold" fill="#1F4E79">Pack Dedup Row</text>
+<text x="140" y="110" text-anchor="middle" font-size="14" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#000">_pack_token_dedup</text>
+<rect x="30" y="130" width="220" height="54" rx="4" fill="#fff" stroke="#000" stroke-width="1.5" />
+<text x="140" y="154" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#000">[ H | ids | probs ]</text>
+<text x="140" y="174" text-anchor="middle" font-size="13" font-weight="bold" fill="#0066cc">padded to 16B boundary</text>
+<text x="140" y="220" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">1 row per (T0, R0)</text>
+<g>
+<line x1="264" y1="150" x2="306" y2="150" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)" />
+<rect x="310" y="40" width="256" height="220" rx="8" fill="#fff2cc" stroke="#000" stroke-width="2" />
+<text x="438" y="72" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Single All-to-All</text>
+<text x="438" y="108" text-anchor="middle" font-size="15" fill="#000">R0 unpacks inline IDs</text>
+<text x="438" y="136" text-anchor="middle" font-size="14" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#000">expand_token_dedup</text>
+<rect x="326" y="156" width="224" height="72" rx="4" fill="#fff" stroke="#000" stroke-width="1.5" />
+<text x="438" y="184" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Local copies -&gt; E0 &amp; E1</text>
+<text x="438" y="210" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">Zero extra wire bytes!</text>
+</g>
+</svg>

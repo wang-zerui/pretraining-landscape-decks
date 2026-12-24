@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+<rect x="16" y="16" width="448" height="100" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+<text x="240" y="48" text-anchor="middle" font-size="18" font-weight="bold" fill="#2e7d32" >Verified Parity &amp; Compatibility</text>
+<text x="240" y="76" text-anchor="middle" font-size="15" fill="#000" >41 GPU + 34 CPU tests pass; loss ~1e-5</text>
+<text x="240" y="100" text-anchor="middle" font-size="14" fill="#333" >Primus-Turbo attn &amp; grouped GEMM OK</text>
+<rect x="16" y="132" width="448" height="112" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+<text x="240" y="164" text-anchor="middle" font-size="18" font-weight="bold" fill="#000" >Required Training Config</text>
+<text x="240" y="194" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000" >alltoall dispatcher · dropless · ETP=1</text>
+<text x="240" y="222" text-anchor="middle" font-size="15" fill="#000" >No CUDA graphs · &lt;=256 local experts</text>
+<rect x="16" y="260" width="448" height="84" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5" />
+<text x="240" y="290" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000" >Unmeasured / Caveat</text>
+<text x="240" y="318" text-anchor="middle" font-size="14" fill="#000" >no_load_optim if placement changes; 1-node only</text>
+</svg>
