@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="350pt" viewBox="0 0 872 350" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="20" width="408" height="310" rx="8" fill="#fff" stroke="#cc0000" stroke-width="2"/>
+  <text x="220" y="52" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">(a) Size Buffers by Largest Group</text>
+  <rect x="44" y="76" width="352" height="84" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="220" y="108" text-anchor="middle" font-size="16" font-weight="bold">Keeps 1-to-1 group prefetch</text>
+  <text x="220" y="136" text-anchor="middle" font-size="14">Fast overlap: 1.06 - 1.21 s on 27B</text>
+  <line x1="220" y1="160" x2="220" y2="206" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="44" y="210" width="352" height="92" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="220" y="244" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Unbounded HBM Peak / OOM</text>
+  <text x="220" y="274" text-anchor="middle" font-size="14">24 - 96 GiB staging on NGramTable</text>
+
+  <rect x="448" y="20" width="408" height="310" rx="8" fill="#fff" stroke="#cc0000" stroke-width="2"/>
+  <text x="652" y="52" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">(b) Cap Buffer Without Splitting</text>
+  <rect x="476" y="76" width="352" height="84" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="652" y="108" text-anchor="middle" font-size="16" font-weight="bold">Fix 1 GiB buffer per group</text>
+  <text x="652" y="136" text-anchor="middle" font-size="14">or fall back to cpu_prefetch</text>
+  <line x1="652" y1="160" x2="652" y2="206" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="476" y="210" width="352" height="92" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="652" y="244" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Breaks Large Groups or Pins 81 GiB</text>
+  <text x="652" y="274" text-anchor="middle" font-size="14">g1 (2.4 GiB) cannot fit in 1 GiB</text>
+
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5" /><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+  <rect x="16" y="20" width="400" height="260" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+<circle cx="40" cy="46" r="13" fill="#000" /><text x="40" y="52" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+  <text x="228" y="52" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">Pass-Scoped Allocate &amp; Stream Sync</text>
+  <rect x="34" y="74" width="364" height="86" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="216" y="102" text-anchor="middle" font-size="15" font-weight="bold">Chunk 0: _allocate() two uint8 buffers</text>
+  <text x="216" y="130" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">register_memory(tensor) + Event()</text>
+  <rect x="34" y="176" width="364" height="86" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+  <text x="216" y="204" text-anchor="middle" font-size="15" font-weight="bold">current_stream().synchronize()</text>
+  <text x="216" y="232" text-anchor="middle" font-size="14">Blocks RDMA until caching allocator kernels finish</text>
+
+  <g>
+    <line x1="416" y1="150" x2="462" y2="150" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)" />
+    <rect x="466" y="20" width="390" height="260" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+    <text x="661" y="52" text-anchor="middle" font-size="17" font-weight="bold" fill="#2e7d32">Release After Final Chunk Copy</text>
+    <rect x="486" y="74" width="350" height="86" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+    <text x="661" y="102" text-anchor="middle" font-size="15" font-weight="bold">_release_completed_buffers()</text>
+    <text x="661" y="130" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">buffer.copied.synchronize() -&gt; unregister</text>
+    <rect x="486" y="176" width="350" height="86" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="1.5" />
+    <text x="661" y="204" text-anchor="middle" font-size="15" font-weight="bold">Zero Host RSS &amp; Zero Idle Staging</text>
+    <text x="661" y="232" text-anchor="middle" font-size="14">Memory freed during rollout generation</text>
+  </g>
+
+</svg>

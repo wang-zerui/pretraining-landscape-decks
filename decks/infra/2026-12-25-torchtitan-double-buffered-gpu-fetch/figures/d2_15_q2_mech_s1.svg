@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5" /><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+  
+  <rect x="16" y="20" width="236" height="260" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+  <text x="134" y="48" text-anchor="middle" font-size="16" font-weight="bold">Flat RemoteRead List</text>
+  <rect x="34" y="72" width="200" height="52" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5" />
+  <text x="134" y="103" text-anchor="middle" font-size="14" font-weight="bold">g0 reads (0.5 GiB)</text>
+  <rect x="34" y="136" width="200" height="62" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="134" y="162" text-anchor="middle" font-size="14" font-weight="bold">g1 reads (2.4 GiB)</text>
+  <text x="134" y="184" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">row_nbytes tracked</text>
+  <rect x="34" y="210" width="200" height="52" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5" />
+  <text x="134" y="241" text-anchor="middle" font-size="14" font-weight="bold">g2 reads (0.1 GiB)</text>
+
+  
+  </svg>
