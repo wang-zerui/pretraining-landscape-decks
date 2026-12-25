@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="350pt" viewBox="0 0 872 350" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="530" height="318" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="281" y="44" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">1. Generator Load Groups (3.0 GiB Total)</text>
+  <rect x="36" y="70" width="110" height="120" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="91" y="108" text-anchor="middle" font-size="16" font-weight="bold">g0</text>
+  <text x="91" y="134" text-anchor="middle" font-size="15">0.5 GiB</text>
+  <text x="91" y="162" text-anchor="middle" font-size="14">FSDP grp</text>
+
+  <rect x="158" y="70" width="276" height="120" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="2"/>
+  <text x="296" y="108" text-anchor="middle" font-size="17" font-weight="bold">g1 (Oversized Group)</text>
+  <text x="296" y="136" text-anchor="middle" font-size="15">2.4 GiB (large FSDP / persist)</text>
+  <text x="296" y="164" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">Contiguous + strided tensors</text>
+
+  <rect x="446" y="70" width="80" height="120" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="486" y="108" text-anchor="middle" font-size="16" font-weight="bold">g2</text>
+  <text x="486" y="134" text-anchor="middle" font-size="14">0.1 GiB</text>
+  <text x="486" y="162" text-anchor="middle" font-size="14">Buffers</text>
+
+  <rect x="36" y="212" width="490" height="98" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="281" y="244" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Extreme Production Group: Qwen3.8-Flash-Next</text>
+  <text x="281" y="274" text-anchor="middle" font-size="15">Persistent NGramTable group = 12 - 48 GiB per generator rank</text>
+  <text x="281" y="298" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">Staging buffer = 2 x 12-48 GiB if sized by max(group)</text>
+
+  <rect x="562" y="16" width="294" height="318" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="709" y="44" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">2. Split Boundary Rule</text>
+  <rect x="582" y="70" width="254" height="110" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="709" y="100" text-anchor="middle" font-size="15" font-weight="bold">Contiguous tensor</text>
+  <text x="709" y="128" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">row_nbytes = elem_size</text>
+  <text x="709" y="156" text-anchor="middle" font-size="14">Split between any elements</text>
+  <rect x="582" y="200" width="254" height="110" rx="6" fill="#e1d5e7" stroke="#000" stroke-width="1.5"/>
+  <text x="709" y="230" text-anchor="middle" font-size="15" font-weight="bold">Strided row-parallel shard</text>
+  <text x="709" y="258" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">row_nbytes = out[0].nbytes</text>
+  <text x="709" y="286" text-anchor="middle" font-size="14">Split only along dim 0</text>
+
+</svg>

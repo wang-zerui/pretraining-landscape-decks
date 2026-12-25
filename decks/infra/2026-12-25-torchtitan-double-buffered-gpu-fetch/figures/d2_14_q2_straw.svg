@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="20" width="840" height="260" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="50" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Strawman: Align Chunk Boundaries to Every FSDP Group</text>
+  <rect x="36" y="84" width="140" height="96" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="106" y="124" text-anchor="middle" font-size="15" font-weight="bold">Chunk 0: g0</text>
+  <text x="106" y="148" text-anchor="middle" font-size="14">0.5 GiB (half empty)</text>
+  <rect x="190" y="84" width="380" height="96" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="380" y="124" text-anchor="middle" font-size="15" font-weight="bold">Chunks 1..3: g1 (1.0 + 1.0 + 0.4 GiB)</text>
+  <text x="380" y="148" text-anchor="middle" font-size="14">0.6 GiB tail left unused in Chunk 3</text>
+  <rect x="584" y="84" width="140" height="96" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="654" y="124" text-anchor="middle" font-size="15" font-weight="bold">Chunk 4: g2</text>
+  <text x="654" y="148" text-anchor="middle" font-size="14">0.1 GiB tiny batch</text>
+  <rect x="738" y="84" width="98" height="96" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="787" y="124" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">5 Chunks</text>
+  <text x="787" y="148" text-anchor="middle" font-size="14">instead of 3</text>
+
+  <rect x="36" y="202" width="800" height="58" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="436" y="236" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Couples DoubleBufferedReader to group boundaries &amp; adds extra small RDMA batches</text>
+
+</svg>

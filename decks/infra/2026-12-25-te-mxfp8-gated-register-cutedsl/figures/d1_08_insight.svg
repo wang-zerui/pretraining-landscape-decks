@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="388" height="268" rx="8" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+  <text x="210" y="44" text-anchor="middle" font-size="18" font-weight="bold">Existing: G2SKernel (SMEM)</text>
+  <rect x="36" y="64" width="348" height="48" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="210" y="93" text-anchor="middle" font-size="15">TMA Load -&gt; SMEM -&gt; Reg Gated Op</text>
+  <line x1="210" y1="112" x2="210" y2="140" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="36" y="144" width="348" height="54" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="210" y="176" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">SMEM Staging + Sync + TMA Store</text>
+  <line x1="210" y1="198" x2="210" y2="224" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="36" y="228" width="348" height="40" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="210" y="253" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">O_row, S_row, O_col, S_col</text>
+
+  <path d="M412,135 L446,135 L446,120 L466,150 L446,180 L446,165 L412,165 z" fill="#fff" stroke="#000" stroke-width="2"/>
+
+  <rect x="472" y="16" width="384" height="268" rx="8" fill="#fff" stroke="#2e7d32" stroke-width="2.5"/>
+  <text x="664" y="44" text-anchor="middle" font-size="18" font-weight="bold" fill="#2e7d32">Ours: G2RKernel (Register-Resident)</text>
+  <rect x="492" y="64" width="344" height="48" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="664" y="93" text-anchor="middle" font-size="15" font-weight="bold">Direct Load -&gt; Reg (4x8) + Row Guard</text>
+  <line x1="664" y1="112" x2="664" y2="140" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <rect x="492" y="144" width="344" height="54" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="664" y="168" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">In-Register Dual-Axis Quantizer</text>
+  <text x="664" y="190" text-anchor="middle" font-size="14">Zero SMEM staging (rX0, then rX1)</text>
+  <line x1="664" y1="198" x2="664" y2="224" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <rect x="492" y="228" width="344" height="40" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="664" y="253" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">Direct R2G Store (1 band/CTA)</text>
+
+</svg>

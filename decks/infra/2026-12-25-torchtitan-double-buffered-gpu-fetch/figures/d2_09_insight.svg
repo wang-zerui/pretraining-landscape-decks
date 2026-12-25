@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="388" height="268" rx="8" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+  <text x="210" y="44" text-anchor="middle" font-size="18" font-weight="bold">Existing (#6237): Group-Sized</text>
+  <rect x="36" y="72" width="348" height="60" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="210" y="98" text-anchor="middle" font-size="15" font-weight="bold">1 RDMA buffer pair = 2 x max(group)</text>
+  <text x="210" y="120" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">Toy: 2 x 2.4 GiB = 4.8 GiB</text>
+  <line x1="210" y1="132" x2="210" y2="162" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="36" y="166" width="348" height="96" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="210" y="198" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">g0 wastes space; g1 sets HBM ceiling</text>
+  <text x="210" y="226" text-anchor="middle" font-size="14">NGramTable forces 24 - 96 GiB staging</text>
+
+  <path d="M412,135 L446,135 L446,120 L466,150 L446,180 L446,165 L412,165 z" fill="#fff" stroke="#000" stroke-width="2"/>
+
+  <rect x="472" y="16" width="384" height="268" rx="8" fill="#fff" stroke="#2e7d32" stroke-width="2.5"/>
+  <text x="664" y="44" text-anchor="middle" font-size="18" font-weight="bold" fill="#2e7d32">Ours (#6656): Chunk-Streamed 2 x 1 GiB</text>
+  <rect x="492" y="72" width="344" height="60" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="664" y="98" text-anchor="middle" font-size="15" font-weight="bold">Flatten all reads -&gt; 1 GiB chunks c0,c1,c2</text>
+  <text x="664" y="120" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">c0=[0.5,0.5] c1=[1.0] c2=[0.9,0.1]</text>
+  <line x1="664" y1="132" x2="664" y2="162" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <rect x="492" y="166" width="344" height="96" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="664" y="198" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">Fixed 2.00 GiB Staging for Any Model</text>
+  <text x="664" y="226" text-anchor="middle" font-size="14">Copy out chunk i while RDMA reads i+1</text>
+  <text x="664" y="248" text-anchor="middle" font-size="14">FSDP all_gather runs as each group completes</text>
+
+</svg>

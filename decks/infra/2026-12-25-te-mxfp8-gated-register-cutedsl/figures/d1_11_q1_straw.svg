@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="20" width="840" height="260" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="50" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Strawman: Persistent Multi-Band CTA Walk</text>
+  <rect x="36" y="80" width="260" height="164" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="166" y="110" text-anchor="middle" font-size="16" font-weight="bold">1 CTA loops over bands</text>
+  <rect x="56" y="130" width="66" height="44" rx="4" fill="#ffe6cc" stroke="#000" stroke-width="1.5"/>
+  <text x="89" y="158" text-anchor="middle" font-size="14">Band 0</text>
+  <line x1="122" y1="152" x2="146" y2="152" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="150" y="130" width="66" height="44" rx="4" fill="#ffe6cc" stroke="#000" stroke-width="1.5"/>
+  <text x="183" y="158" text-anchor="middle" font-size="14">Band 1</text>
+  <line x1="216" y1="152" x2="240" y2="152" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="262" y="158" font-size="16" font-weight="bold">...</text>
+  <text x="166" y="216" text-anchor="middle" font-size="14">Copied from table-reading kernel</text>
+
+  <line x1="296" y1="162" x2="352" y2="162" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="356" y="80" width="480" height="164" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="596" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Why Multi-Band Walk Hurts G2RKernel</text>
+  <text x="596" y="148" text-anchor="middle" font-size="15">1. No per-CTA activation table to amortize</text>
+  <text x="596" y="176" text-anchor="middle" font-size="15">2. Halves grid parallelism at M = 4096 tokens</text>
+  <text x="596" y="204" text-anchor="middle" font-size="15">3. Loop carries register + address overhead</text>
+<line x1="806" y1="96" x2="826" y2="116" stroke="#cc0000" stroke-width="3.5" /><line x1="806" y1="116" x2="826" y2="96" stroke="#cc0000" stroke-width="3.5" />
+</svg>

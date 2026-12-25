@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="328" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="44" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">On-Policy RL Weight Sync</text>
+  <rect x="38" y="70" width="170" height="106" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="123" y="98" text-anchor="middle" font-size="16" font-weight="bold">Trainer (FSDP2)</text>
+  <text x="123" y="124" text-anchor="middle" font-size="14">Sharded weights</text>
+  <text x="123" y="148" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">stage() -&gt; RDMA</text>
+
+  <line x1="208" y1="123" x2="268" y2="123" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <text x="238" y="110" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">NIXL</text>
+
+  <rect x="272" y="70" width="170" height="106" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="357" y="98" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">Generator x 4</text>
+  <text x="357" y="124" text-anchor="middle" font-size="14">vLLM / SGLang</text>
+  <text x="357" y="148" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">KV cache 198 GiB</text>
+
+  <rect x="38" y="204" width="404" height="118" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="232" text-anchor="middle" font-size="16" font-weight="bold">Every RL Step Syncs Full State Dict</text>
+  <text x="240" y="260" text-anchor="middle" font-size="14">Must protect generator HBM (KV cache)</text>
+  <text x="240" y="284" text-anchor="middle" font-size="14">AND avoid pinning 27B weights in host RAM</text>
+  <text x="240" y="308" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">ModelStateDictTransport (gpu_fetch)</text>
+
+</svg>

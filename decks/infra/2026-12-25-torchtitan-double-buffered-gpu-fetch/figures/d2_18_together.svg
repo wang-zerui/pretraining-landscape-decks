@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="350pt" viewBox="0 0 872 350" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="318" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="44" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">End-to-End Pipeline on g0 (0.5G), g1 (2.4G), g2 (0.1G)</text>
+
+  <!-- Lane Labels -->
+  <text x="34" y="108" font-size="16" font-weight="bold" fill="#0066cc">RDMA NIC</text>
+  <text x="34" y="182" font-size="16" font-weight="bold" fill="#2e7d32">GPU Copy</text>
+  <text x="34" y="256" font-size="16" font-weight="bold">FSDP AG</text>
+  <text x="34" y="308" font-size="14" font-weight="bold" fill="#666">Staging HBM</text>
+
+  <!-- RDMA Lane -->
+  <rect x="148" y="76" width="166" height="50" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="231" y="106" text-anchor="middle" font-size="15" font-weight="bold">c0 (1.0G) -&gt; A</text>
+  <rect x="318" y="76" width="166" height="50" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="401" y="106" text-anchor="middle" font-size="15" font-weight="bold">c1 (1.0G) -&gt; B</text>
+  <rect x="488" y="76" width="166" height="50" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="571" y="106" text-anchor="middle" font-size="15" font-weight="bold">c2 (1.0G) -&gt; A</text>
+
+  <!-- Copy Lane -->
+  <rect x="318" y="150" width="80" height="50" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="358" y="180" text-anchor="middle" font-size="14" font-weight="bold">g0 (A)</text>
+  <rect x="402" y="150" width="82" height="50" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="443" y="180" text-anchor="middle" font-size="14" font-weight="bold">g1a (A)</text>
+  <rect x="488" y="150" width="166" height="50" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="571" y="180" text-anchor="middle" font-size="15" font-weight="bold">g1b from B</text>
+  <rect x="658" y="150" width="120" height="50" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="718" y="180" text-anchor="middle" font-size="14" font-weight="bold">g1c+g2 (A)</text>
+
+  <!-- FSDP All-Gather Lane -->
+  <rect x="402" y="224" width="110" height="46" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="457" y="252" text-anchor="middle" font-size="14" font-weight="bold">AG g0</text>
+  <rect x="706" y="224" width="130" height="46" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="771" y="252" text-anchor="middle" font-size="14" font-weight="bold">AG g1 + g2</text>
+
+  <!-- Staging HBM bar -->
+  <rect x="148" y="286" width="630" height="32" rx="4" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="474" y="307" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">Fixed 2 x 1 GiB Buffers During Pass Only (0 GiB Idle / 6.07 GiB RSS)</text>
+  <rect x="782" y="286" width="54" height="32" rx="4" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+  <text x="809" y="307" text-anchor="middle" font-size="14">Free</text>
+<circle cx="166" cy="76" r="13" fill="#000" /><text x="166" y="82" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" >3</text><circle cx="336" cy="150" r="13" fill="#000" /><text x="336" y="156" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" >2</text><circle cx="166" cy="286" r="13" fill="#000" /><text x="166" y="292" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" >1</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5" /><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+  <rect x="16" y="20" width="268" height="260" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+<circle cx="40" cy="46" r="13" fill="#000" /><text x="40" y="52" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+  <text x="162" y="52" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">eligible_to_dispatch</text>
+  <rect x="34" y="74" width="232" height="54" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="150" y="106" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">BF16 &amp; COLWISE &amp; S_col%8==0</text>
+  <rect x="34" y="140" width="232" height="54" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="150" y="172" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">(M + 31) // 32 &lt;= 65535</text>
+  <rect x="34" y="206" width="232" height="56" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+  <text x="150" y="239" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">IS_BWD &amp; SWIZZLED: N%128==0</text>
+
+  <g>
+    <line x1="284" y1="104" x2="334" y2="92" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)" />
+    <text x="309" y="84" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">pass</text>
+    <rect x="338" y="20" width="518" height="128" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+    <text x="597" y="48" text-anchor="middle" font-size="17" font-weight="bold" fill="#2e7d32">derive_swizzled_scale_layout -&gt; Pointer Offset</text>
+    <text x="597" y="82" text-anchor="middle" font-size="15">N % 128 == 0: mS_row1 = mS_row0 + row_offset(N)</text>
+    <text x="597" y="108" text-anchor="middle" font-size="15">mS_col1 = mS_col0 + col_offset(N); zero shared-mem copy</text>
+    <text x="597" y="134" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">Main [4096, 18432] + Compact [993, 7200] take G2RKernel</text>
+
+    <line x1="284" y1="226" x2="334" y2="226" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)" />
+    <text x="309" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">fail</text>
+    <rect x="338" y="168" width="518" height="112" rx="8" fill="#f5f5f5" stroke="#666" stroke-width="1.5" />
+    <text x="597" y="200" text-anchor="middle" font-size="17" font-weight="bold">preferred_kernels Fallback -&gt; G2SKernel</text>
+    <text x="597" y="230" text-anchor="middle" font-size="15">Swizzled bwd with N % 128 != 0 (e.g. [993, 7200])</text>
+    <text x="597" y="256" text-anchor="middle" font-size="14">Plus FP16/FP32, rowwise-only, unaligned S_col</text>
+  </g>
+
+</svg>
