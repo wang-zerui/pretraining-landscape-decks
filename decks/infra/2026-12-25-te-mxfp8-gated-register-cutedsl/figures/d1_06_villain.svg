@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="20" width="840" height="260" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="50" text-anchor="middle" font-size="19" font-weight="bold" fill="#cc0000">Root Cause: SMEM Round-Trips + Per-Element Sigmoid Guards</text>
+  <rect x="36" y="74" width="176" height="92" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="124" y="112" text-anchor="middle" font-size="16" font-weight="bold">Gated Inputs</text>
+  <text x="124" y="138" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">act, gate, grad</text>
+  <line x1="212" y1="120" x2="248" y2="120" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="252" y="74" width="196" height="92" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="350" y="108" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">1. IEEE rcp.rn</text>
+  <text x="350" y="132" text-anchor="middle" font-size="14">Per-elem range check</text>
+  <text x="350" y="152" text-anchor="middle" font-size="14">+ slow path branch</text>
+  <line x1="448" y1="120" x2="484" y2="120" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="488" y="74" width="196" height="92" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="586" y="108" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">2. SMEM Staging</text>
+  <text x="586" y="132" text-anchor="middle" font-size="14">Reg -&gt; SMEM -&gt; Reg</text>
+  <text x="586" y="152" text-anchor="middle" font-size="14">+ sync_threads</text>
+  <line x1="684" y1="120" x2="720" y2="120" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="724" y="74" width="112" height="92" rx="6" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="2"/>
+  <rect x="734" y="92" width="92" height="56" rx="4" fill="#fff" stroke="none"/>
+  <text x="780" y="114" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">2x in</text>
+  <text x="780" y="138" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">dSwiGLU</text>
+  <rect x="36" y="190" width="800" height="68" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="218" text-anchor="middle" font-size="16" font-weight="bold">Multi-band CTA walk + SMEM buffer pressure caps occupancy</text>
+  <text x="436" y="242" text-anchor="middle" font-size="14">Backward quantizes both [d_act | d_gate] halves through shared memory twice</text>
+
+</svg>

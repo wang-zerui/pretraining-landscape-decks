@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="328" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="44" text-anchor="middle" font-size="19" font-weight="bold" fill="#1F4E79">Gated MLP in MXFP8 Training</text>
+  <rect x="44" y="64" width="184" height="58" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="136" y="88" text-anchor="middle" font-size="16" font-weight="bold">act half [M, N]</text>
+  <text x="136" y="110" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">BF16 FC1 output</text>
+  <rect x="252" y="64" width="184" height="58" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="344" y="88" text-anchor="middle" font-size="16" font-weight="bold">gate half [M, N]</text>
+  <text x="344" y="110" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">BF16 FC1 output</text>
+  <line x1="136" y1="122" x2="210" y2="156" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="344" y1="122" x2="270" y2="156" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="52" y="160" width="376" height="68" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="240" y="188" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">Fused Gated Activation + MXFP8 Cast</text>
+  <text x="240" y="213" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">SwiGLU / GeGLU / SiTU-GLU / clamped</text>
+  <line x1="160" y1="228" x2="136" y2="262" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="320" y1="228" x2="344" y2="262" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="44" y="266" width="184" height="60" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="136" y="290" text-anchor="middle" font-size="16" font-weight="bold">Rowwise E4M3</text>
+  <text x="136" y="313" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">1x32 E8M0 (FC2 fwd)</text>
+  <rect x="252" y="266" width="184" height="60" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="344" y="290" text-anchor="middle" font-size="16" font-weight="bold">Colwise E4M3</text>
+  <text x="344" y="313" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">32x1 E8M0 (FC2 wgrad)</text>
+
+</svg>

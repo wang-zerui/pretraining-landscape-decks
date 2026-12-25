@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#e5a0a0" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="328" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="44" text-anchor="middle" font-size="18" font-weight="bold">Suitor 2: CuTeDSL G2SKernel (SMEM)</text>
+  <rect x="44" y="64" width="172" height="52" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="130" y="95" text-anchor="middle" font-size="15" font-weight="bold">TMA Load -&gt; SMEM</text>
+  <line x1="216" y1="90" x2="256" y2="90" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="260" y="64" width="176" height="52" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="348" y="95" text-anchor="middle" font-size="15" font-weight="bold">Reg Gated Op</text>
+  <line x1="348" y1="116" x2="348" y2="148" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="44" y="152" width="388" height="72" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="238" y="180" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">SMEM Write + Proxy Fence + Barriers</text>
+  <text x="238" y="205" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">sX_out -&gt; SMEM quantize -&gt; sO_row / sO_col</text>
+  <line x1="238" y1="224" x2="238" y2="256" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="44" y="260" width="388" height="64" rx="6" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="2"/>
+  <rect x="58" y="267" width="360" height="50" rx="4" fill="#fff" stroke="none"/>
+  <text x="238" y="288" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">TMA Store + Multi-Tile Walk</text>
+  <text x="238" y="310" text-anchor="middle" font-size="14">SMEM traffic + ptxas rcp checks stall kernel</text>
+<line x1="432" y1="178" x2="452" y2="198" stroke="#cc0000" stroke-width="3.5" /><line x1="432" y1="198" x2="452" y2="178" stroke="#cc0000" stroke-width="3.5" />
+</svg>
