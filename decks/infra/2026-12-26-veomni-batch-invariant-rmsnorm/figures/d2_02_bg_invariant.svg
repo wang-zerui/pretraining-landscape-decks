@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+  </defs>
+
+  <rect x="16" y="16" width="388" height="256" rx="8" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="210" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#000">Whole Batch (B = 8 rows)</text>
+  <rect x="40" y="72" width="340" height="44" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="210" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#1F4E79">Rows 0..2  -&gt;  PID 0..2</text>
+  <rect x="40" y="128" width="340" height="56" rx="4" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="210" y="162" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">Rows 3..7  -&gt;  PID 3..7</text>
+  <text x="210" y="220" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">1 CTA owns 1 full row (0..H-1)</text>
+  <text x="210" y="246" text-anchor="middle" font-size="14" fill="#555">Same BLOCK_SIZE &amp; num_warps</text>
+
+  <text x="436" y="152" text-anchor="middle" font-size="22" font-weight="bold" fill="#2e7d32">==</text>
+
+  <rect x="468" y="16" width="388" height="256" rx="8" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="662" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#000">Split Chunks (3 + 5 rows)</text>
+  <rect x="492" y="72" width="340" height="44" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="662" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#1F4E79">Chunk A (3)  -&gt;  PID 0..2</text>
+  <rect x="492" y="128" width="340" height="56" rx="4" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="662" y="162" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">Chunk B (5)  -&gt;  PID 0..4</text>
+  <text x="662" y="220" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">torch.equal(y_full, cat(ys))</text>
+  <text x="662" y="246" text-anchor="middle" font-size="14" fill="#2e7d32">torch.equal(dx_full, cat(dxs))</text>
+
+</svg>

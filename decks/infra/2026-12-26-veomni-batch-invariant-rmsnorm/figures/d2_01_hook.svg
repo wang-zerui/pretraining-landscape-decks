@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="328" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F4E79">Deterministic Training &amp; RL Rollouts</text>
+  <rect x="44" y="72" width="392" height="60" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="98" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Same Prompt / Same Weights</text>
+  <text x="240" y="120" text-anchor="middle" font-size="14" fill="#555">Full batch B=8 vs split chunks (3, 5)</text>
+  <line x1="240" y1="132" x2="240" y2="162" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="44" y="166" width="392" height="72" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="240" y="196" text-anchor="middle" font-size="17" font-weight="bold" fill="#1F4E79">Batch-Invariant RMSNorm</text>
+  <text x="240" y="220" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#000">rms_norm("standard", "triton")</text>
+  <line x1="240" y1="238" x2="240" y2="268" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="44" y="272" width="392" height="52" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="240" y="304" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">Bitwise-Equal Forward &amp; Gradients</text>
+
+</svg>

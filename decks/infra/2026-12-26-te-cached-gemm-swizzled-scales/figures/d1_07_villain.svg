@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#f0a8a8" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fafafa"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cccccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="256" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#cc0000">Villain: Uncached Layout Split Across Microbatches</text>
+
+  <rect x="36" y="72" width="210" height="106" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="141" y="102" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Primary Weight</text>
+  <text x="141" y="126" text-anchor="middle" font-size="15" fill="#555">Compact scales kept</text>
+  <text x="141" y="148" text-anchor="middle" font-size="14" fill="#555">for Opt / Comm / Ckpt</text>
+
+  <line x1="246" y1="125" x2="298" y2="125" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <text x="272" y="112" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">bypass</text>
+
+  <rect x="304" y="72" width="236" height="106" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="422" y="102" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">quantize_weight()</text>
+  <text x="422" y="126" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#000">if QuantizedTensor:</text>
+  <text x="422" y="148" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#cc0000">return tensor, None</text>
+
+  <line x1="540" y1="125" x2="592" y2="125" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <text x="566" y="112" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">4x</text>
+
+  <rect x="598" y="72" width="238" height="106" rx="6" fill="#fde8e8" stroke="#cc0000" stroke-width="2"/>
+  <text x="717" y="104" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Every GEMM Re-swizzles</text>
+  <text x="717" y="128" text-anchor="middle" font-size="15" fill="#000">mb0, mb1, mb2, mb3</text>
+  <text x="717" y="150" text-anchor="middle" font-size="14" fill="#555">Fwd + Dgrad both pay</text>
+
+  <rect x="36" y="198" width="800" height="54" rx="6" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+  <text x="436" y="231" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Same static weights + scales across step, yet zero scale-layout workspace caching</text>
+
+</svg>

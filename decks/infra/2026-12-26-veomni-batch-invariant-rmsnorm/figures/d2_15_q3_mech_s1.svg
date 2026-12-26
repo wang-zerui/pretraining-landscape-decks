@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+  </defs>
+
+  <rect x="16" y="16" width="388" height="256" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+  <text x="210" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#1F4E79">Block-Only Warp Table</text>
+  <rect x="36" y="72" width="348" height="104" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.5" />
+  <text x="210" y="100" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000">BLOCK &lt;= 2048  -&gt;  num_warps = 4</text>
+  <text x="210" y="128" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000">BLOCK &lt;= 4096  -&gt;  num_warps = 8</text>
+  <text x="210" y="156" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000">BLOCK &lt;= 8192  -&gt;  num_warps = 16</text>
+  <rect x="36" y="192" width="348" height="60" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5" />
+  <text x="210" y="218" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">Independent of batch N &amp; seqlen S</text>
+  <text x="210" y="240" text-anchor="middle" font-size="14" fill="#333">X_short=8 warps | X_dsv3=16 warps</text>
+
+  </svg>

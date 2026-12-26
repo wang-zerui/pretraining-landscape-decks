@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+  </defs>
+
+  <rect x="20" y="18" width="440" height="324" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#000">Baseline Two-Pass + PyTorch Bwd</text>
+  <rect x="44" y="68" width="392" height="72" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="96" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Forward: BLOCK_SIZE=1024 Loop</text>
+  <text x="240" y="120" text-anchor="middle" font-size="14" fill="#cc0000">Reads x from HBM twice (sum_sq, norm)</text>
+
+  <line x1="240" y1="140" x2="240" y2="168" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="44" y="172" width="392" height="148" rx="6" fill="#fde8e8" stroke="#cc0000" stroke-width="2"/>
+  <text x="240" y="204" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">X  Backward: Pure PyTorch Autograd</text>
+  <text x="240" y="232" text-anchor="middle" font-size="15" fill="#000">~10 separate kernel launches</text>
+  <text x="240" y="258" text-anchor="middle" font-size="15" fill="#000">~6 full (N, H) fp32 temp tensors</text>
+  <text x="240" y="286" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Recomputes rstd + wastes HBM BW</text>
+
+</svg>

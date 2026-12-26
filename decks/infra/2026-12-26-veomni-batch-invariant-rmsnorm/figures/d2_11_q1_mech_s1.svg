@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+  </defs>
+
+  <rect x="16" y="16" width="250" height="256" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+  <text x="141" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#000">HBM Input Row</text>
+  <rect x="34" y="74" width="214" height="68" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="141" y="104" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">x(row, 0..n_cols)</text>
+  <text x="141" y="126" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#555">BLOCK = next_pow2(H)</text>
+  <rect x="34" y="160" width="214" height="74" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="141" y="190" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">w(0..n_cols)</text>
+  <text x="141" y="214" text-anchor="middle" font-size="14" fill="#555">contiguous 1D vector</text>
+
+  </svg>

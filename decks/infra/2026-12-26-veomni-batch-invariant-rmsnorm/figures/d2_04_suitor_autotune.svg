@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+  </defs>
+
+  <rect x="20" y="18" width="440" height="324" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#000">Batch-Tuned / Multi-CTA Kernel</text>
+  <rect x="44" y="72" width="184" height="72" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="136" y="102" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">N = 8 (Full Batch)</text>
+  <text x="136" y="124" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">warps=16, tree A</text>
+  <rect x="252" y="72" width="184" height="72" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+  <text x="344" y="102" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">N = 3 (Split Chunk)</text>
+  <text x="344" y="124" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#d79b00">warps=4, tree B</text>
+
+  <line x1="136" y1="144" x2="210" y2="188" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <line x1="344" y1="144" x2="270" y2="188" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="44" y="194" width="392" height="126" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="240" y="226" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">X  Breaks Bitwise Batch Invariance</text>
+  <text x="240" y="256" text-anchor="middle" font-size="15" fill="#000">Different fp32 reduction tree per batch size</text>
+  <text x="240" y="284" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#cc0000">torch.equal(y_full, cat(ys)) == False</text>
+
+</svg>
