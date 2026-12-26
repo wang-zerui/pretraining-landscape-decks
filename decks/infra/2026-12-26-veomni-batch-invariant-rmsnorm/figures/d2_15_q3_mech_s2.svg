@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+  </defs>
+
+  <rect x="16" y="16" width="388" height="256" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+  <text x="210" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#1F4E79">Block-Only Warp Table</text>
+  <rect x="36" y="72" width="348" height="104" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.5" />
+  <text x="210" y="100" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000">BLOCK &lt;= 2048  -&gt;  num_warps = 4</text>
+  <text x="210" y="128" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000">BLOCK &lt;= 4096  -&gt;  num_warps = 8</text>
+  <text x="210" y="156" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000">BLOCK &lt;= 8192  -&gt;  num_warps = 16</text>
+  <rect x="36" y="192" width="348" height="60" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5" />
+  <text x="210" y="218" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">Independent of batch N &amp; seqlen S</text>
+  <text x="210" y="240" text-anchor="middle" font-size="14" fill="#333">X_short=8 warps | X_dsv3=16 warps</text>
+
+  <g>
+    <line x1="404" y1="144" x2="454" y2="144" stroke="#0066cc" stroke-width="3" marker-end="url(#arrBlue)" />
+    <circle cx="429" cy="118" r="12" fill="#0066cc" /><text x="429" y="124" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+    <rect x="460" y="16" width="396" height="256" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="3.5" />
+    <text x="658" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#000">Safety &amp; Fallback Gates</text>
+    <rect x="480" y="72" width="356" height="80" rx="6" fill="#fff" stroke="#d79b00" stroke-width="1.5" />
+    <text x="658" y="102" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">MAX_FUSED_COLS = 8192</text>
+    <text x="658" y="128" text-anchor="middle" font-size="14" fill="#555">X_wide (16384) -&gt; 2-pass BLOCK=1024</text>
+    <rect x="480" y="168" width="356" height="84" rx="6" fill="#fff" stroke="#d79b00" stroke-width="1.5" />
+    <text x="658" y="198" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">not torch.is_grad_enabled()</text>
+    <text x="658" y="224" text-anchor="middle" font-size="14" fill="#555">create_graph=True -&gt; diff PyTorch bwd</text>
+  </g>
+
+</svg>

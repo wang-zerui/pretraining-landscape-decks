@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#f0a8a8" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fafafa"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cccccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="46" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F4E79">End-to-End Microbatch Flow Across W_lin, W_grp, and W_nv4</text>
+
+  <text x="90" y="96" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">W_lin (Eager)</text>
+  <rect x="180" y="70" width="170" height="48" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="265" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">mb0: detach + swizzle</text>
+  <line x1="350" y1="94" x2="386" y2="94" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="392" y="70" width="230" height="48" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="507" y="99" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">mb1..3: reuse cached scales</text>
+  <line x1="622" y1="94" x2="658" y2="94" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="664" y="70" width="172" height="48" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="750" y="99" text-anchor="middle" font-size="14" fill="#000">Opt sees compact</text>
+
+  <text x="90" y="166" text-anchor="middle" font-size="16" font-weight="bold" fill="#1F4E79">W_grp (8 Exp)</text>
+  <rect x="180" y="140" width="170" height="48" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="265" y="169" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">mb0: batch / grouped</text>
+  <line x1="350" y1="164" x2="386" y2="164" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="392" y="140" width="230" height="48" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="507" y="169" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">mb1..3: single swizzle view</text>
+  <line x1="622" y1="164" x2="658" y2="164" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="664" y="140" width="172" height="48" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="750" y="169" text-anchor="middle" font-size="14" fill="#000">8 experts zero-copy</text>
+
+  <text x="90" y="236" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">W_nv4 (Graph)</text>
+  <rect x="180" y="210" width="170" height="48" rx="6" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.5"/>
+  <text x="265" y="239" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">mb0: noop=0 -&gt; out</text>
+  <line x1="350" y1="234" x2="386" y2="234" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="392" y="210" width="230" height="48" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="507" y="239" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">mb1..3: noop=1 early exit</text>
+  <line x1="622" y1="234" x2="658" y2="234" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="664" y="210" width="172" height="48" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="750" y="239" text-anchor="middle" font-size="14" fill="#000">Zero graph recapture</text>
+
+</svg>

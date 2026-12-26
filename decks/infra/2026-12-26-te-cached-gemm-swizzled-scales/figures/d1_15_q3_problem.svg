@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#f0a8a8" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fafafa"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cccccc" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="256" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#cc0000">Quest 3 Problem: Edge Cases Where Aliasing or Fallback Breaks</text>
+
+  <rect x="36" y="74" width="252" height="174" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="162" y="106" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">1. torch.compile Custom Op</text>
+  <text x="162" y="142" text-anchor="middle" font-size="15" fill="#000">Detached view aliases</text>
+  <text x="162" y="166" text-anchor="middle" font-size="15" fill="#000">primary weight storage</text>
+  <text x="162" y="204" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#cc0000">illegal custom-op alias</text>
+
+  <rect x="310" y="74" width="252" height="174" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="436" y="106" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">2. NVFP4 Missing Colwise</text>
+  <text x="436" y="142" text-anchor="middle" font-size="15" fill="#000">Backward needs compact</text>
+  <text x="436" y="166" text-anchor="middle" font-size="15" fill="#000">scales to transpose data</text>
+  <text x="436" y="204" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#cc0000">swizzled breaks bwd</text>
+
+  <rect x="584" y="74" width="252" height="174" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="710" y="106" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">3. Split GroupedTensor</text>
+  <text x="710" y="142" text-anchor="middle" font-size="15" fill="#000">Quantizer flag guessed</text>
+  <text x="710" y="166" text-anchor="middle" font-size="15" fill="#000">instead of actual state</text>
+  <text x="710" y="204" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#cc0000">double or skipped swizzle</text>
+
+</svg>

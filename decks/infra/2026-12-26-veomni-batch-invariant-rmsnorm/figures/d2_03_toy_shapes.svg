@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+  </defs>
+
+  <rect x="16" y="16" width="268" height="268" rx="8" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="150" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#000">X_short (RL Step)</text>
+  <rect x="34" y="68" width="232" height="52" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="150" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">(B=4, S=128, H=4096)</text>
+  <text x="150" y="112" text-anchor="middle" font-size="14" fill="#555">512 rows on 132 H100 SMs</text>
+  <rect x="34" y="134" width="232" height="62" rx="6" fill="#fff" stroke="#666" stroke-width="1.5"/>
+  <text x="150" y="160" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Short-Seq Regime</text>
+  <text x="150" y="182" text-anchor="middle" font-size="14" fill="#555">seqlen 100-200, launch-bound</text>
+  <text x="150" y="234" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F4E79">BLOCK = 4096, warps = 8</text>
+  <text x="150" y="258" text-anchor="middle" font-size="14" fill="#2e7d32">H &lt;= MAX_FUSED_COLS (8192)</text>
+
+  <rect x="302" y="16" width="268" height="268" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="436" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F4E79">X_dsv3 (DeepSeek-V3)</text>
+  <rect x="320" y="68" width="232" height="52" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">(B=8, S=1024, H=7168)</text>
+  <text x="436" y="112" text-anchor="middle" font-size="14" fill="#555">8192 rows, non-pow2 H</text>
+  <rect x="320" y="134" width="232" height="62" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="436" y="160" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Large-Row Pretraining</text>
+  <text x="436" y="182" text-anchor="middle" font-size="14" fill="#555">mask = col_idx &lt; 7168</text>
+  <text x="436" y="234" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F4E79">BLOCK = 8192, warps = 16</text>
+  <text x="436" y="258" text-anchor="middle" font-size="14" fill="#2e7d32">H &lt;= MAX_FUSED_COLS (8192)</text>
+
+  <rect x="588" y="16" width="268" height="268" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="722" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#cc0000">X_wide (Reg Cliff)</text>
+  <rect x="606" y="68" width="232" height="52" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="722" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">(B=4, S=512, H=16384)</text>
+  <text x="722" y="112" text-anchor="middle" font-size="14" fill="#555">H &gt; 8192 boundary test</text>
+  <rect x="606" y="134" width="232" height="62" rx="6" fill="#fff" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="722" y="160" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">65536-Reg SM Limit</text>
+  <text x="722" y="182" text-anchor="middle" font-size="14" fill="#555">512 threads x 128 regs</text>
+  <text x="722" y="234" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">Exceeds MAX_FUSED_COLS</text>
+  <text x="722" y="258" text-anchor="middle" font-size="14" fill="#333">Routes to 2-pass fallback</text>
+
+</svg>

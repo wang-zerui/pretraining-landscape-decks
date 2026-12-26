@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+  </defs>
+
+  <rect x="16" y="16" width="224" height="256" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+  <text x="128" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#000">Saved Inputs</text>
+  <rect x="32" y="74" width="192" height="48" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="128" y="104" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">x(row), go(row)</text>
+  <rect x="32" y="136" width="192" height="48" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="128" y="166" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">weight w(0..H)</text>
+  <text x="128" y="224" text-anchor="middle" font-size="14" fill="#555">Load x, go, w ONCE</text>
+
+  <g opacity="0.3">
+    <line x1="240" y1="144" x2="294" y2="144" stroke="#0066cc" stroke-width="3" marker-end="url(#arrBlue)" />
+    <circle cx="267" cy="118" r="12" fill="#0066cc" /><text x="267" y="124" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+    <rect x="300" y="16" width="308" height="256" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+    <text x="454" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#1F4E79">Fused Per-Row Bwd Kernel</text>
+    <rect x="318" y="70" width="272" height="54" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.5" />
+    <text x="454" y="94" text-anchor="middle" font-size="13" font-family="FreeMono, Menlo, monospace" fill="#000">normed = x * rsqrt(sum_sq/H+eps)</text>
+    <text x="454" y="114" text-anchor="middle" font-size="13" font-family="FreeMono, Menlo, monospace" fill="#0066cc">store prod = go * normed (fp32)</text>
+    <rect x="318" y="138" width="272" height="58" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.5" />
+    <text x="454" y="164" text-anchor="middle" font-size="13" font-family="FreeMono, Menlo, monospace" fill="#000">d = go * w; mean(d*normed)</text>
+    <text x="454" y="184" text-anchor="middle" font-size="13" font-family="FreeMono, Menlo, monospace" fill="#0066cc">store grad_input = inv_rms*(...)</text>
+    <text x="454" y="232" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F4E79">1 Triton launch, zero temp allocs</text>
+  </g>
+
+  <g>
+    <line x1="608" y1="144" x2="646" y2="144" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)" />
+    <rect x="652" y="16" width="204" height="256" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+    <text x="754" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#2e7d32">Exact Grad Outputs</text>
+    <rect x="668" y="74" width="172" height="68" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="1.5" />
+    <text x="754" y="102" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">grad_input</text>
+    <text x="754" y="124" text-anchor="middle" font-size="14" fill="#000">bitwise batch-inv</text>
+    <rect x="668" y="162" width="172" height="78" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="1.5" />
+    <text x="754" y="192" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">grad_weight</text>
+    <text x="754" y="216" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#000">prod.sum(0).to(w)</text>
+  </g>
+
+</svg>

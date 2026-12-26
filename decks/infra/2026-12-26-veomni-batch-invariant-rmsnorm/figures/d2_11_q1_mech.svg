@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+  </defs>
+
+  <rect x="16" y="16" width="250" height="256" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="141" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#000">HBM Input Row</text>
+  <rect x="34" y="74" width="214" height="68" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="141" y="104" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">x(row, 0..n_cols)</text>
+  <text x="141" y="126" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#555">BLOCK = next_pow2(H)</text>
+  <rect x="34" y="160" width="214" height="74" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="141" y="190" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">w(0..n_cols)</text>
+  <text x="141" y="214" text-anchor="middle" font-size="14" fill="#555">contiguous 1D vector</text>
+
+  <g data-build="2" data-dim-after="2">
+    <line x1="266" y1="144" x2="322" y2="144" stroke="#0066cc" stroke-width="3" marker-end="url(#arrBlue)"/>
+    <circle cx="294" cy="118" r="12" fill="#0066cc"/><text x="294" y="124" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+    <rect x="328" y="16" width="272" height="256" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" data-hot="2"/>
+    <text x="464" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#1F4E79">Register-Resident Tile</text>
+    <rect x="346" y="74" width="236" height="72" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.5"/>
+    <text x="464" y="104" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">1. Single Load -&gt; FP32</text>
+    <text x="464" y="128" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#000">vals_f32 = tl.load(mask)</text>
+    <rect x="346" y="162" width="236" height="72" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.5"/>
+    <text x="464" y="192" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">2. Reduce + Scale In-Reg</text>
+    <text x="464" y="216" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#000">inv_rms = rsqrt(mean+eps)</text>
+  </g>
+
+  <g data-build="3">
+    <line x1="600" y1="144" x2="640" y2="144" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+    <rect x="646" y="16" width="210" height="256" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+    <text x="751" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#2e7d32">Single HBM Store</text>
+    <rect x="662" y="74" width="178" height="72" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+    <text x="751" y="104" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">out(row, col_idx)</text>
+    <text x="751" y="128" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#000">(vals_f32*inv_rms*w)</text>
+    <rect x="662" y="162" width="178" height="72" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+    <text x="751" y="192" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Bitwise Invariant</text>
+    <text x="751" y="216" text-anchor="middle" font-size="14" fill="#555">no rstd buffer saved</text>
+  </g>
+
+</svg>

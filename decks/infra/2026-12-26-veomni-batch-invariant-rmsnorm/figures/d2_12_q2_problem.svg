@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="256" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="48" text-anchor="middle" font-size="20" font-weight="bold" fill="#cc0000">Quest 2 Problem: PyTorch Backward Spawns ~10 Kernels &amp; ~6 FP32 Buffers</text>
+  <rect x="36" y="76" width="144" height="72" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="108" y="106" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">x.float()</text>
+  <text x="108" y="128" text-anchor="middle" font-size="13" fill="#cc0000">(N, H) fp32</text>
+  <line x1="180" y1="112" x2="206" y2="112" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="212" y="76" width="160" height="72" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="292" y="106" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">pow / mean / rsqrt</text>
+  <text x="292" y="128" text-anchor="middle" font-size="13" fill="#cc0000">3+ launches</text>
+  <line x1="372" y1="112" x2="398" y2="112" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="404" y="76" width="184" height="72" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="496" y="106" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">normed, go*normed</text>
+  <text x="496" y="128" text-anchor="middle" font-size="13" fill="#cc0000">2 (N, H) fp32 writes</text>
+  <line x1="588" y1="112" x2="614" y2="112" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="620" y="76" width="214" height="72" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="727" y="106" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">d, d*normed, dx</text>
+  <text x="727" y="128" text-anchor="middle" font-size="13" fill="#cc0000">4+ more launches</text>
+
+  <rect x="36" y="170" width="798" height="76" rx="6" fill="#fde8e8" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="435" y="202" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Launch Latency + HBM Traffic Costs 16-31x the Forward Pass</text>
+  <text x="435" y="228" text-anchor="middle" font-size="15" fill="#000">In short-seq RL (512 rows), Python launch overhead alone dominates execution</text>
+
+</svg>

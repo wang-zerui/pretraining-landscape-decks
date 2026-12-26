@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff5f5" /><line x1="0" y1="0" x2="0" y2="8" stroke="#f0a8a8" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fafafa" /><line x1="0" y1="0" x2="0" y2="8" stroke="#cccccc" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="250" height="256" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+  <text x="141" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#000">Primary W_lin / W_grp</text>
+  <rect x="32" y="72" width="218" height="68" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="141" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Quantized Payload</text>
+  <text x="141" y="122" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#555">rowwise / colwise data</text>
+  <rect x="32" y="158" width="218" height="68" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5" />
+  <text x="141" y="186" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Compact Scale Inv</text>
+  <text x="141" y="208" text-anchor="middle" font-size="14" fill="#555">untouched for Opt/Ckpt</text>
+
+  <g>
+    <line x1="266" y1="106" x2="340" y2="106" stroke="#0066cc" stroke-width="3" marker-end="url(#arrBlue)" />
+    <text x="303" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">detach()</text>
+    <circle cx="303" cy="134" r="12" fill="#0066cc" /><text x="303" y="140" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+    <rect x="346" y="16" width="244" height="256" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="3.5" />
+    <text x="468" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#1F4E79">Detached Workspace</text>
+    <rect x="364" y="72" width="208" height="68" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.5" />
+    <text x="468" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">Zero-Copy Data Alias</text>
+    <text x="468" y="122" text-anchor="middle" font-size="14" fill="#555">points to primary payload</text>
+    <rect x="364" y="158" width="208" height="68" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5" />
+    <text x="468" y="186" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">New Swizzled Scales</text>
+    <text x="468" y="208" text-anchor="middle" font-size="14" fill="#333">fresh scale_inv buffer</text>
+  </g>
+
+  </svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+  </defs>
+
+  <rect x="16" y="16" width="224" height="256" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+  <text x="128" y="48" text-anchor="middle" font-size="19" font-weight="bold" fill="#000">Saved Inputs</text>
+  <rect x="32" y="74" width="192" height="48" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="128" y="104" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">x(row), go(row)</text>
+  <rect x="32" y="136" width="192" height="48" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="128" y="166" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">weight w(0..H)</text>
+  <text x="128" y="224" text-anchor="middle" font-size="14" fill="#555">Load x, go, w ONCE</text>
+
+  </svg>
