@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <rect x="20" y="30" width="236" height="240" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+  <circle cx="44" cy="60" r="12" fill="#000" /><text x="44" y="66" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">3</text>
+  <text x="64" y="66" text-anchor="start" font-size="16" font-weight="bold" fill="#0066cc">ops/_common.py</text>
+  <rect x="36" y="90" width="204" height="72" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.5" />
+  <text x="138" y="122" text-anchor="middle" font-size="14" font-weight="bold" font-family="FreeMono, Menlo, monospace">get_main_grad_buffers</text>
+  <text x="138" y="144" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">_for_group()</text>
+  <rect x="36" y="178" width="204" height="72" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.5" />
+  <text x="138" y="210" text-anchor="middle" font-size="14" font-weight="bold" font-family="FreeMono, Menlo, monospace">get_accumulate_flag</text>
+  <text x="138" y="232" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">_in_param()</text>
+
+  <line x1="256" y1="90" x2="316" y2="90" stroke="#0066cc" stroke-width="2" marker-end="url(#arrBlue)" />
+
+  <rect x="320" y="24" width="532" height="118" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+  <text x="586" y="58" text-anchor="middle" font-size="18" font-weight="bold" fill="#2e7d32">Path A: single_grouped_weight=True</text>
+  <text x="586" y="88" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace">view_main_grad_as_grouped_buffer(main_grads[0])</text>
+  <text x="586" y="118" text-anchor="middle" font-size="14" fill="#000">1 packed view [E, Out, In] shared by GroupedLinear &amp; GroupedMLP</text>
+
+  <g>
+    <line x1="256" y1="214" x2="316" y2="214" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)" />
+    <rect x="320" y="158" width="532" height="118" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="3.5" />
+    <text x="586" y="192" text-anchor="middle" font-size="18" font-weight="bold" fill="#2e7d32">Path B: Per-Expert List &amp; GroupedTensor</text>
+    <text x="586" y="222" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace">final_weight_grads = main_grads</text>
+    <text x="586" y="252" text-anchor="middle" font-size="14" fill="#000">Writes directly to [W0..W_{E-1}].grad_buffer(); overwrite=True</text>
+  </g>
+
+</svg>

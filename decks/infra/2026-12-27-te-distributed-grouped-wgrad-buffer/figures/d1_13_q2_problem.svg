@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="20" y="26" width="380" height="308" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="210" y="62" text-anchor="middle" font-size="20" font-weight="bold">Recycled grad_buffer() Lifecycle</text>
+  <rect x="44" y="88" width="332" height="64" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="210" y="118" text-anchor="middle" font-size="16" font-weight="bold">Iter t-1 Leftover Bytes</text>
+  <text x="210" y="140" text-anchor="middle" font-size="14" fill="#555">Transient RS buffer not zeroed</text>
+  <line x1="210" y1="152" x2="210" y2="188" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="44" y="192" width="332" height="64" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="210" y="222" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Iter t GEMM (accumulate=True)</text>
+  <text x="210" y="244" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">buf += dY^T @ X  (CORRUPT!)</text>
+  <text x="210" y="294" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Double-counts prior step gradients</text>
+
+  <line x1="400" y1="180" x2="460" y2="180" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="464" y="56" width="388" height="248" rx="8" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+  <text x="658" y="96" text-anchor="middle" font-size="19" font-weight="bold">Contrast: DDP vs DistWeight</text>
+  <rect x="488" y="120" width="340" height="72" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="658" y="150" text-anchor="middle" font-size="16" font-weight="bold">DDP main_grad</text>
+  <text x="658" y="174" text-anchor="middle" font-size="14" fill="#555">Zeroed once/step -&gt; accumulate=True</text>
+  <rect x="488" y="208" width="340" height="72" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="658" y="238" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">DistWeight grad_buffer()</text>
+  <text x="658" y="262" text-anchor="middle" font-size="14" fill="#000">Transient RS staging -&gt; must overwrite</text>
+
+</svg>

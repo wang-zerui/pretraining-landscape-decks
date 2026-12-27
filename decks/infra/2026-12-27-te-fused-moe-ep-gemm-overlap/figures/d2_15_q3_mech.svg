@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="20" width="412" height="260" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" data-hot="1"/>
+  <circle cx="40" cy="48" r="12" fill="#000"/><text x="40" y="54" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">3</text>
+  <text x="62" y="54" text-anchor="start" font-size="17" font-weight="bold" fill="#0066cc">Recipe _Operands</text>
+  <rect x="34" y="76" width="376" height="84" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="222" y="106" text-anchor="middle" font-size="16" font-weight="bold">_Bf16Operands</text>
+  <text x="222" y="132" text-anchor="middle" font-size="14">act_out = swiglu(gemm) * topk_w</text>
+  <text x="222" y="150" text-anchor="middle" font-size="13" fill="#555">Saves recv_tokens, gemm_out, act_out</text>
+
+  <rect x="34" y="176" width="376" height="88" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="222" y="206" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">_MXFP8Operands</text>
+  <text x="222" y="232" text-anchor="middle" font-size="14">FC2 applies topk_w; H%512, FFN%256</text>
+  <text x="222" y="250" text-anchor="middle" font-size="13" fill="#555">Skip saved wgrad slots if weight frozen</text>
+
+  <g data-build="2">
+    <rect x="444" y="20" width="412" height="260" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" data-hot="2"/>
+    <text x="650" y="54" text-anchor="middle" font-size="17" font-weight="bold" fill="#2e7d32">Graph, Offload &amp; Strict Guards</text>
+    <rect x="462" y="76" width="376" height="84" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+    <text x="650" y="106" text-anchor="middle" font-size="16" font-weight="bold">Capacity vs Eager Mode</text>
+    <text x="650" y="132" text-anchor="middle" font-size="14">recv_capacity_per_rank % 256 -&gt; Graph</text>
+    <text x="650" y="150" text-anchor="middle" font-size="13" fill="#555">Eager mode blocks graph capture cleanly</text>
+
+    <rect x="462" y="176" width="376" height="88" rx="6" fill="#fff" stroke="#2e7d32" stroke-width="1.5"/>
+    <text x="650" y="206" text-anchor="middle" font-size="16" font-weight="bold">NVTE_MOE_OVERLAP + Offload</text>
+    <text x="650" y="232" text-anchor="middle" font-size="14">Warns once &amp; runs unfused on static mismatch</text>
+    <text x="650" y="250" text-anchor="middle" font-size="13" fill="#555">CPU offload takes acts, keeps weights GPU</text>
+  </g>
+
+</svg>

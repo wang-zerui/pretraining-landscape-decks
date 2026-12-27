@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="20" width="268" height="320" rx="8" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="150" y="56" text-anchor="middle" font-size="20" font-weight="bold">E_single (Packed)</text>
+  <text x="150" y="84" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace">single_grouped_weight=True</text>
+  <rect x="38" y="108" width="224" height="106" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="150" y="142" text-anchor="middle" font-size="16" font-weight="bold">1 Tensor [E, Out, In]</text>
+  <text x="150" y="170" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">weights = [W_packed]</text>
+  <text x="150" y="196" text-anchor="middle" font-size="14" fill="#2e7d32" font-weight="bold">W.grad_buffer() -&gt; Tensor</text>
+  <rect x="38" y="232" width="224" height="84" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="150" y="266" text-anchor="middle" font-size="15" font-weight="bold">MoonEP / GTP MoE</text>
+  <text x="150" y="292" text-anchor="middle" font-size="14" fill="#555">82 layers, NVFP4</text>
+
+  <rect x="302" y="20" width="268" height="320" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="56" text-anchor="middle" font-size="20" font-weight="bold">E_list (Per-Expert)</text>
+  <text x="436" y="84" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace">single_grouped_weight=False</text>
+  <rect x="324" y="108" width="224" height="106" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="142" text-anchor="middle" font-size="16" font-weight="bold">E Tensors [Out, In]</text>
+  <text x="436" y="170" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">weights = [W0 .. W_{E-1}]</text>
+  <text x="436" y="196" text-anchor="middle" font-size="14" fill="#2e7d32" font-weight="bold">All Wi.grad_buffer() valid</text>
+  <rect x="324" y="232" width="224" height="84" rx="6" fill="#fff" stroke="#666" stroke-width="1.5"/>
+  <text x="436" y="266" text-anchor="middle" font-size="15" font-weight="bold">Each expert owns</text>
+  <text x="436" y="292" text-anchor="middle" font-size="14" fill="#555">reduce-scatter slot</text>
+
+  <rect x="588" y="20" width="268" height="320" rx="8" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+  <text x="722" y="56" text-anchor="middle" font-size="20" font-weight="bold">E_leader (Partial)</text>
+  <text x="722" y="84" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace">Leader-only DistWeight</text>
+  <rect x="610" y="108" width="224" height="106" rx="6" fill="#fff" stroke="#666" stroke-width="1.5"/>
+  <text x="722" y="142" text-anchor="middle" font-size="16" font-weight="bold">W0 + Followers W1..k</text>
+  <text x="722" y="170" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace">W0.grad_buffer() valid</text>
+  <text x="722" y="196" text-anchor="middle" font-size="14" fill="#cc0000" font-weight="bold">W1..k lack grad_buffer()</text>
+  <rect x="610" y="232" width="224" height="84" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="722" y="266" text-anchor="middle" font-size="15" font-weight="bold">Compatibility test</text>
+  <text x="722" y="292" text-anchor="middle" font-size="14" fill="#cc0000">Must fall back cleanly</text>
+
+</svg>

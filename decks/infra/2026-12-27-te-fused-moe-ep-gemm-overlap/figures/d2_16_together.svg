@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="18" width="840" height="252" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="48" text-anchor="middle" font-size="19" font-weight="bold">End-to-End 4-Call Schedule (SM10x + NCCL EP &gt;= 0.3.1)</text>
+
+  <text x="32" y="96" font-size="15" font-weight="bold" fill="#0066cc">Comm</text>
+  <rect x="108" y="70" width="170" height="44" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="193" y="97" text-anchor="middle" font-size="14" font-weight="bold">Disp Fwd</text>
+  <rect x="330" y="70" width="130" height="44" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="395" y="97" text-anchor="middle" font-size="14" font-weight="bold">Comb Fwd</text>
+  <rect x="478" y="70" width="140" height="44" rx="4" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="548" y="97" text-anchor="middle" font-size="14" font-weight="bold">Bwd Disp</text>
+  <rect x="698" y="70" width="142" height="44" rx="4" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="769" y="97" text-anchor="middle" font-size="14" font-weight="bold">Bwd Comb</text>
+
+  <text x="32" y="166" font-size="15" font-weight="bold">Compute</text>
+  <rect x="136" y="140" width="142" height="44" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="207" y="167" text-anchor="middle" font-size="14" font-weight="bold">FC1+GLU</text>
+  <rect x="284" y="140" width="150" height="44" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="359" y="167" text-anchor="middle" font-size="14" font-weight="bold">FC2 Fwd</text>
+  <rect x="500" y="140" width="140" height="44" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="570" y="167" text-anchor="middle" font-size="14" font-weight="bold">dGLU+dW2</text>
+  <rect x="646" y="140" width="194" height="44" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="743" y="167" text-anchor="middle" font-size="14" font-weight="bold">dX1 + dW1</text>
+
+  <line x1="470" y1="62" x2="470" y2="196" stroke="#666" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="290" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">Forward (2 calls)</text>
+  <text x="656" y="216" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">Backward (2 calls)</text>
+  <text x="436" y="246" text-anchor="middle" font-size="14" fill="#555">bench_moe_overlap.py: H=7168, FFN=2048, top-k=8, 64 local experts (speedup not measured yet)</text>
+
+</svg>

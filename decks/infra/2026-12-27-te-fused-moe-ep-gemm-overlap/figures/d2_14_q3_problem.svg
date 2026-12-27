@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="24" width="268" height="312" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="150" y="58" text-anchor="middle" font-size="18" font-weight="bold">Precision Traps</text>
+  <rect x="34" y="84" width="232" height="106" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="150" y="116" text-anchor="middle" font-size="16" font-weight="bold">BF16 vs MXFP8</text>
+  <text x="150" y="142" text-anchor="middle" font-size="14">Scale * weight placement</text>
+  <text x="150" y="166" text-anchor="middle" font-size="14">H%512 &amp; FFN%256</text>
+  <rect x="34" y="210" width="232" height="102" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="150" y="242" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">GLU Interleave</text>
+  <text x="150" y="268" text-anchor="middle" font-size="14">32-col alternating vs</text>
+  <text x="150" y="290" text-anchor="middle" font-size="14">gate-then-up (%128)</text>
+
+  <rect x="302" y="24" width="268" height="312" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="58" text-anchor="middle" font-size="18" font-weight="bold">Graph &amp; Sizing Traps</text>
+  <rect x="320" y="84" width="232" height="106" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="436" y="116" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Eager Recv Sizing</text>
+  <text x="436" y="142" text-anchor="middle" font-size="14">Host sync on recv total</text>
+  <text x="436" y="166" text-anchor="middle" font-size="14">Breaks CUDA graphs</text>
+  <rect x="320" y="210" width="232" height="102" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="242" text-anchor="middle" font-size="16" font-weight="bold">Frozen Weights</text>
+  <text x="436" y="268" text-anchor="middle" font-size="14">Skip saved wgrad tensors</text>
+  <text x="436" y="290" text-anchor="middle" font-size="14">All ranks must agree</text>
+
+  <rect x="588" y="24" width="268" height="312" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="722" y="58" text-anchor="middle" font-size="18" font-weight="bold">Runtime Traps</text>
+  <rect x="606" y="84" width="232" height="106" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="722" y="116" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Unsupported Window</text>
+  <text x="722" y="142" text-anchor="middle" font-size="14">Silent unfused fallback</text>
+  <text x="722" y="166" text-anchor="middle" font-size="14">hides config mistakes</text>
+  <rect x="606" y="210" width="232" height="102" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="722" y="242" text-anchor="middle" font-size="16" font-weight="bold">Deterministic / Offload</text>
+  <text x="722" y="268" text-anchor="middle" font-size="14">Extra workspace +</text>
+  <text x="722" y="290" text-anchor="middle" font-size="14">offload slot filtering</text>
+
+</svg>

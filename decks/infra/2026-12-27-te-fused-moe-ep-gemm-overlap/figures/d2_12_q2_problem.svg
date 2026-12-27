@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="24" width="400" height="312" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="216" y="60" text-anchor="middle" font-size="19" font-weight="bold">Combine &amp; Backward Inversion</text>
+  <rect x="40" y="88" width="352" height="72" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="216" y="118" text-anchor="middle" font-size="16" font-weight="bold">Combine Needs Full Rows</text>
+  <text x="216" y="144" text-anchor="middle" font-size="14" fill="#555">GEMM outputs columns incrementally</text>
+  <rect x="40" y="176" width="352" height="72" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="216" y="206" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Backward Flips Dependencies</text>
+  <text x="216" y="232" text-anchor="middle" font-size="14" fill="#000">FC2 bwd pairs with Dispatch; FC1 with Combine</text>
+  <text x="216" y="294" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">MXFP8 wgrad also needs requant pass</text>
+
+  <line x1="416" y1="180" x2="466" y2="180" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="470" y="48" width="386" height="264" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="663" y="90" text-anchor="middle" font-size="20" font-weight="bold" fill="#cc0000">Two Combine/Bwd Hazards</text>
+  <text x="663" y="138" text-anchor="middle" font-size="16" fill="#000">1. Combine cannot wait for all H=7168 cols</text>
+  <text x="663" y="164" text-anchor="middle" font-size="16" fill="#000">   of FC2 before pushing over NVLink</text>
+  <text x="663" y="216" text-anchor="middle" font-size="16" fill="#000">2. Weight grads read full slabs and cannot</text>
+  <text x="663" y="242" text-anchor="middle" font-size="16" fill="#000">   overlap until dgrad / requant finish</text>
+
+</svg>
