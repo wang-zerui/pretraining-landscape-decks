@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <rect x="16" y="20" width="840" height="82" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5" />
+  <circle cx="40" cy="46" r="12" fill="#000" /><text x="40" y="52" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">2</text>
+  <text x="62" y="52" text-anchor="start" font-size="16" font-weight="bold" fill="#0066cc">combine_gemm_fwd</text>
+  <rect x="240" y="32" width="160" height="58" rx="4" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="320" y="58" text-anchor="middle" font-size="14" font-weight="bold">FC2 C0 (all SMs)</text>
+  <text x="320" y="78" text-anchor="middle" font-size="13" font-family="FreeMono, Menlo, monospace">&lt;=1024 cols</text>
+  <line x1="400" y1="61" x2="430" y2="61" stroke="#0066cc" stroke-width="2" marker-end="url(#arrBlue)" />
+  <rect x="434" y="32" width="194" height="58" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+  <text x="531" y="58" text-anchor="middle" font-size="14" font-weight="bold">FC2 C1..C6 (other)</text>
+  <text x="531" y="78" text-anchor="middle" font-size="13">Runs beside push</text>
+  <rect x="644" y="32" width="196" height="58" rx="4" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+  <text x="742" y="58" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">Combine (comm_sms)</text>
+  <text x="742" y="78" text-anchor="middle" font-size="13">Pushes ready chunks</text>
+
+  </svg>

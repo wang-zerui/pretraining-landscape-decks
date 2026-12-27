@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="288pt" viewBox="0 0 872 288" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="20" width="210" height="248" rx="8" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="121" y="56" text-anchor="middle" font-size="18" font-weight="bold">Grouped Inputs</text>
+  <rect x="34" y="78" width="174" height="48" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="121" y="108" text-anchor="middle" font-size="15" font-weight="bold">E_single (Dist)</text>
+  <rect x="34" y="138" width="174" height="48" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="121" y="168" text-anchor="middle" font-size="15" font-weight="bold">E_list (Dist)</text>
+  <rect x="34" y="198" width="174" height="48" rx="6" fill="#fff" stroke="#666" stroke-width="1.5"/>
+  <text x="121" y="228" text-anchor="middle" font-size="15">DDP / FSDP</text>
+
+  <line x1="226" y1="102" x2="292" y2="128" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <line x1="226" y1="162" x2="292" y2="146" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <line x1="226" y1="222" x2="292" y2="210" stroke="#888" stroke-width="2" marker-end="url(#arrGray)"/>
+
+  <rect x="296" y="44" width="236" height="200" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="414" y="84" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Blanket Guard</text>
+  <text x="414" y="122" text-anchor="middle" font-size="15" font-weight="bold" font-family="FreeMono, Menlo, monospace">_accumulate_into_main</text>
+  <text x="414" y="146" text-anchor="middle" font-size="15" font-weight="bold" font-family="FreeMono, Menlo, monospace">and not is_dist_weight</text>
+  <text x="414" y="188" text-anchor="middle" font-size="14" fill="#000">Ignores grad_buffer()</text>
+  <text x="414" y="212" text-anchor="middle" font-size="14" fill="#cc0000">Forces scratch alloc</text>
+
+  <line x1="532" y1="112" x2="588" y2="86" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <line x1="532" y1="210" x2="588" y2="220" stroke="#888" stroke-width="2" marker-end="url(#arrGray)"/>
+
+  <rect x="592" y="26" width="264" height="128" rx="8" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="2"/>
+  <text x="724" y="64" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000" paint-order="stroke" stroke="#fff" stroke-width="6">Scratch + D2D Copy</text>
+  <text x="724" y="94" text-anchor="middle" font-size="15" fill="#000" paint-order="stroke" stroke="#fff" stroke-width="5">Allocates fresh [E,Out,In]</text>
+  <text x="724" y="120" text-anchor="middle" font-size="15" fill="#cc0000" paint-order="stroke" stroke="#fff" stroke-width="5">Copies into grad_buffer()</text>
+
+  <rect x="592" y="176" width="264" height="84" rx="8" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+  <text x="724" y="212" text-anchor="middle" font-size="16" font-weight="bold">Direct main_grad</text>
+  <text x="724" y="236" text-anchor="middle" font-size="14" fill="#555">Only for non-dist weights</text>
+
+</svg>
