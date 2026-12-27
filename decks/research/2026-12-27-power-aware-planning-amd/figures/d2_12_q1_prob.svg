@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+  </defs>
+  <rect width="872" height="290" fill="#ffffff"/>
+  <text x="436" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">One Static Power Number Breaks Across Clocks, Phases &amp; Memory Level</text>
+  <rect x="28" y="60" width="250" height="152" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="153.0" y="132.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">High Core Clock</text>
+  <text x="153.0" y="152.0" text-anchor="middle" font-size="14" fill="#444">above knee s_k</text>
+  <text x="153" y="174" text-anchor="middle" font-size="13.5" fill="#800">V(s) ramps up sharply</text>
+  <text x="153" y="196" text-anchor="middle" font-size="13.5" fill="#800">s^gamma dominates P</text>
+  <rect x="311" y="60" width="250" height="152" rx="5" fill="#fff2cc" stroke="#d79b00" stroke-width="1.8"/>
+  <text x="436.0" y="132.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Wait / Comm Phase</text>
+  <text x="436.0" y="152.0" text-anchor="middle" font-size="14" fill="#444">All-Reduce / decode stall</text>
+  <text x="436" y="174" text-anchor="middle" font-size="13.5" fill="#664400">low core activity u_b</text>
+  <text x="436" y="196" text-anchor="middle" font-size="13.5" fill="#664400">rate terms stay active</text>
+  <rect x="594" y="60" width="250" height="152" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8"/>
+  <text x="719.0" y="132.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">MI325X Mem Clock</text>
+  <text x="719.0" y="152.0" text-anchor="middle" font-size="14" fill="#444">variable lambda in [0,1]</text>
+  <text x="719" y="174" text-anchor="middle" font-size="13.5" fill="#004080">mem/fabric shifts P</text>
+  <text x="719" y="196" text-anchor="middle" font-size="13.5" fill="#004080">cap shifts s unpredictably</text>
+  <rect x="28" y="230" width="816" height="44" rx="5" fill="#fafafa" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="436.0" y="257.2" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Need a phase-level model predicting BOTH clock s(P) and board power P(s) across caps</text>
+</svg>

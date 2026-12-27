@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchBlue" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#0066cc" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+  <rect width="872" height="290" fill="#ffffff"/>
+  <text x="436" y="32" text-anchor="middle" font-size="18" font-weight="bold">End-to-End Trace on Toy State x_l (S0-S3) Through Sub-layer l</text>
+  <rect x="24" y="54" width="140" height="198" rx="6" fill="#fff" stroke="#000" stroke-width="1.4"/>
+  <text x="94" y="78" text-anchor="middle" font-size="15" font-weight="bold">x_l (input)</text>
+  <rect x="42" y="92" width="104" height="28" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1.1"/>
+  <text x="94.0" y="110.9" text-anchor="middle" font-size="14" fill="#000">S0</text>
+  <rect x="42" y="128" width="104" height="28" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1.1"/>
+  <text x="94.0" y="146.9" text-anchor="middle" font-size="14" fill="#000">S1</text>
+  <rect x="42" y="164" width="104" height="28" rx="3" fill="#ffe6cc" stroke="#000" stroke-width="1.1"/>
+  <text x="94.0" y="182.9" text-anchor="middle" font-size="14" fill="#000">S2</text>
+  <rect x="42" y="200" width="104" height="28" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1.1"/>
+  <text x="94.0" y="218.9" text-anchor="middle" font-size="14" fill="#000">S3</text>
+  <text x="94" y="274" text-anchor="middle" font-size="14" font-weight="bold" fill="#555">common + rem</text>
+  <line x1="164" y1="152" x2="194" y2="152" stroke="#0066cc" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <rect x="194" y="54" width="140" height="198" rx="6" fill="#fff" stroke="#000" stroke-width="1.4"/>
+  <text x="264" y="78" text-anchor="middle" font-size="15" font-weight="bold">y_l = B_l x_l</text>
+  <rect x="212" y="92" width="104" height="28" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1.1"/>
+  <text x="264.0" y="110.9" text-anchor="middle" font-size="14" fill="#000">S0</text>
+  <rect x="212" y="128" width="104" height="28" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1.1"/>
+  <text x="264.0" y="146.9" text-anchor="middle" font-size="14" fill="#000">S1</text>
+  <rect x="212" y="164" width="104" height="28" rx="3" fill="#ffe6cc" stroke="#000" stroke-width="1.1"/>
+  <text x="264.0" y="182.9" text-anchor="middle" font-size="14" fill="#000">S2</text>
+  <rect x="212" y="200" width="104" height="28" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1.1"/>
+  <text x="264.0" y="218.9" text-anchor="middle" font-size="14" fill="#000">S3</text>
+  <text x="264" y="274" text-anchor="middle" font-size="14" font-weight="bold" fill="#555">mixed</text>
+  <line x1="334" y1="152" x2="364" y2="152" stroke="#0066cc" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <rect x="364" y="54" width="140" height="198" rx="6" fill="#fff" stroke="#000" stroke-width="1.4"/>
+  <text x="434" y="78" text-anchor="middle" font-size="15" font-weight="bold">a_l y_l</text>
+  <rect x="382" y="92" width="104" height="28" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1.1"/>
+  <text x="434.0" y="110.9" text-anchor="middle" font-size="14" fill="#000">S0</text>
+  <rect x="382" y="128" width="104" height="28" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1.1"/>
+  <text x="434.0" y="146.9" text-anchor="middle" font-size="14" fill="#000">S1</text>
+  <rect x="382" y="164" width="104" height="28" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1.1"/>
+  <text x="434.0" y="182.9" text-anchor="middle" font-size="14" fill="#000">S2</text>
+  <rect x="382" y="200" width="104" height="28" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1.1"/>
+  <text x="434.0" y="218.9" text-anchor="middle" font-size="14" fill="#000">S3</text>
+  <text x="434" y="274" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">1  decay</text>
+  <line x1="504" y1="152" x2="534" y2="152" stroke="#0066cc" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <rect x="534" y="54" width="140" height="198" rx="6" fill="#fff" stroke="#000" stroke-width="1.4"/>
+  <text x="604" y="78" text-anchor="middle" font-size="15" font-weight="bold">a_l E_l y_l</text>
+  <rect x="552" y="92" width="104" height="28" rx="3" fill="#d5e8d4" stroke="#000" stroke-width="1.1"/>
+  <text x="604.0" y="110.9" text-anchor="middle" font-size="14" fill="#000">S0</text>
+  <rect x="552" y="128" width="104" height="28" rx="3" fill="#d5e8d4" stroke="#000" stroke-width="1.1"/>
+  <text x="604.0" y="146.9" text-anchor="middle" font-size="14" fill="#000">S1</text>
+  <rect x="552" y="164" width="104" height="28" rx="3" fill="#f8cecc" stroke="#000" stroke-width="1.1"/>
+  <text x="604.0" y="182.9" text-anchor="middle" font-size="14" fill="#000">S2</text>
+  <rect x="552" y="200" width="104" height="28" rx="3" fill="#d5e8d4" stroke="#000" stroke-width="1.1"/>
+  <text x="604.0" y="218.9" text-anchor="middle" font-size="14" fill="#000">S3</text>
+  <text x="604" y="274" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">2  erase S2</text>
+  <line x1="674" y1="152" x2="704" y2="152" stroke="#0066cc" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <rect x="704" y="54" width="140" height="198" rx="6" fill="#fff" stroke="#000" stroke-width="1.4"/>
+  <text x="774" y="78" text-anchor="middle" font-size="15" font-weight="bold">x_{l+1}</text>
+  <rect x="722" y="92" width="104" height="28" rx="3" fill="#d5e8d4" stroke="#000" stroke-width="1.1"/>
+  <text x="774.0" y="110.9" text-anchor="middle" font-size="14" fill="#000">S0</text>
+  <rect x="722" y="128" width="104" height="28" rx="3" fill="#d5e8d4" stroke="#000" stroke-width="1.1"/>
+  <text x="774.0" y="146.9" text-anchor="middle" font-size="14" fill="#000">S1</text>
+  <rect x="722" y="164" width="104" height="28" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1.1"/>
+  <text x="774.0" y="182.9" text-anchor="middle" font-size="14" fill="#000">S2</text>
+  <rect x="722" y="200" width="104" height="28" rx="3" fill="#d5e8d4" stroke="#000" stroke-width="1.1"/>
+  <text x="774.0" y="218.9" text-anchor="middle" font-size="14" fill="#000">S3</text>
+  <text x="774" y="274" text-anchor="middle" font-size="14" font-weight="bold" fill="#006000">3  + write w_l v_l</text>
+</svg>

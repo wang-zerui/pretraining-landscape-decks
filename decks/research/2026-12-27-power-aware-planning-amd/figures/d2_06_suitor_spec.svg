@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="340pt" viewBox="0 0 480 340" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+  </defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="20" y="20" width="440" height="298" rx="8" fill="#fff" stroke="#999" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="240" y="50" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Suitor 3: Datasheet / Linear MFU Models</text>
+  <line x1="78" y1="208" x2="404" y2="208" stroke="#000" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="78" y1="208" x2="78" y2="76" stroke="#000" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="240" y="226" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000">Clock / Power Fraction</text>
+  <text x="52" y="142" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">P</text>
+  <line x1="78" y1="196" x2="386" y2="90" stroke="#666" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="208" y="122" text-anchor="middle" font-size="13.5" fill="#555">Linear spec</text>
+  <path d="M 78 202 Q 260 198 386 86" fill="none" stroke="#cc0000" stroke-width="2.8"/>
+  <line x1="286" y1="78" x2="286" y2="208" stroke="#0066cc" stroke-width="1.4" stroke-dasharray="3,3"/>
+  <text x="286" y="74" text-anchor="middle" font-size="13" font-weight="bold" fill="#0066cc">knee s_k</text>
+  <text x="342" y="170" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#cc0000">real s^gamma</text>
+  <rect x="44" y="240" width="392" height="58" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="240.0" y="265.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">X  Misses superlinear power knee &amp; comm wait</text>
+  <text x="240.0" y="285.0" text-anchor="middle" font-size="13" fill="#444">misranks GPU count N and cap c</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchBlue" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#0066cc" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+  <rect width="872" height="290" fill="#ffffff"/>
+  <text x="436" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Without Decay (a_l = 1), Common Mode Compounds Across 36 Sub-layers</text>
+  <rect x="38" y="62" width="160" height="146" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="118" y="86" text-anchor="middle" font-size="16" font-weight="bold">l = 1</text>
+  <rect x="66" y="168" width="104" height="24" rx="2" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="118.0" y="185.2" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">xbar</text>
+  <line x1="198" y1="135" x2="222" y2="135" stroke="#cc0000" stroke-width="2.2" marker-end="url(#arrRed)"/>
+  <text x="210" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">1.0</text>
+  <rect x="224" y="62" width="160" height="146" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="304" y="86" text-anchor="middle" font-size="16" font-weight="bold">l = 12</text>
+  <rect x="252" y="144" width="104" height="48" rx="2" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="304.0" y="173.2" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">xbar</text>
+  <line x1="384" y1="135" x2="408" y2="135" stroke="#cc0000" stroke-width="2.2" marker-end="url(#arrRed)"/>
+  <text x="396" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">1.0</text>
+  <rect x="410" y="62" width="160" height="146" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="490" y="86" text-anchor="middle" font-size="16" font-weight="bold">l = 24</text>
+  <rect x="438" y="120" width="104" height="72" rx="2" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="490.0" y="161.2" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">xbar</text>
+  <line x1="570" y1="135" x2="594" y2="135" stroke="#cc0000" stroke-width="2.2" marker-end="url(#arrRed)"/>
+  <text x="582" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">1.0</text>
+  <rect x="596" y="62" width="160" height="146" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="676" y="86" text-anchor="middle" font-size="16" font-weight="bold">l = 36</text>
+  <rect x="624" y="96" width="104" height="96" rx="2" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="676.0" y="149.2" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">xbar</text>
+  <rect x="38" y="226" width="718" height="46" rx="5" fill="#fff2cc" stroke="#d79b00" stroke-width="1.6"/>
+  <text x="397.0" y="254.6" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Factor comparison over 36 sub-layers:   0.9975^36 = 0.914   vs   0.95^36 = 0.158</text>
+</svg>
