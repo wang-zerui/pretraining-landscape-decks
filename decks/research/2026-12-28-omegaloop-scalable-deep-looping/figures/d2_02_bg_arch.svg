@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+
+  <text x="24" y="34" font-size="19" font-weight="bold">OmegaLM 11-Layer Running Example (4.8B total, 0.46B active MoE, H = 1024)</text>
+
+  <!-- Prelude -->
+  <rect x="24" y="72" width="66" height="110" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="57" y="114" text-anchor="middle" font-size="16" font-weight="bold">L1</text>
+  <text x="57" y="138" text-anchor="middle" font-size="13">CSA+</text>
+  <text x="57" y="156" text-anchor="middle" font-size="13">SWA</text>
+  <text x="57" y="206" text-anchor="middle" font-size="14" font-weight="bold">Prelude</text>
+
+  <line x1="90" y1="127" x2="112" y2="127" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Shared Core container L2-L9 -->
+  <rect x="114" y="54" width="590" height="148" rx="8" fill="#eaf1f8" stroke="#0066cc" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="409" y="78" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">Shared Core F_theta (L2 - L9, repeated k times, own KV cache per loop)</text>
+  <rect x="128" y="92" width="60" height="94" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="158" y="126" text-anchor="middle" font-size="16" font-weight="bold">L2</text>
+  <text x="158" y="158" text-anchor="middle" font-size="13" fill="#555">SWA</text>
+  <rect x="199" y="92" width="60" height="94" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="229" y="126" text-anchor="middle" font-size="16" font-weight="bold">L3</text>
+  <text x="229" y="158" text-anchor="middle" font-size="13" fill="#555">SWA</text>
+  <rect x="270" y="92" width="60" height="94" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="300" y="126" text-anchor="middle" font-size="16" font-weight="bold">L4</text>
+  <text x="300" y="158" text-anchor="middle" font-size="13" fill="#555">SWA</text>
+  <rect x="341" y="92" width="60" height="94" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="371" y="126" text-anchor="middle" font-size="16" font-weight="bold">L5</text>
+  <text x="371" y="150" text-anchor="middle" font-size="12.5" fill="#0066cc">CSA+</text>
+  <text x="371" y="167" text-anchor="middle" font-size="12.5" fill="#0066cc">SWA</text>
+  <rect x="412" y="92" width="60" height="94" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="442" y="126" text-anchor="middle" font-size="16" font-weight="bold">L6</text>
+  <text x="442" y="158" text-anchor="middle" font-size="13" fill="#555">SWA</text>
+  <rect x="483" y="92" width="60" height="94" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="513" y="126" text-anchor="middle" font-size="16" font-weight="bold">L7</text>
+  <text x="513" y="158" text-anchor="middle" font-size="13" fill="#555">SWA</text>
+  <rect x="554" y="92" width="60" height="94" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="584" y="126" text-anchor="middle" font-size="16" font-weight="bold">L8</text>
+  <text x="584" y="158" text-anchor="middle" font-size="13" fill="#555">SWA</text>
+  <rect x="625" y="92" width="60" height="94" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="655" y="126" text-anchor="middle" font-size="16" font-weight="bold">L9</text>
+  <text x="655" y="150" text-anchor="middle" font-size="12.5" fill="#0066cc">CSA+</text>
+  <text x="655" y="167" text-anchor="middle" font-size="12.5" fill="#0066cc">SWA</text>
+
+  <line x1="704" y1="127" x2="726" y2="127" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Coda L10-L11 -->
+  <rect x="726" y="72" width="56" height="110" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="754" y="114" text-anchor="middle" font-size="16" font-weight="bold">L10</text>
+  <text x="754" y="150" text-anchor="middle" font-size="13" fill="#555">SWA</text>
+  <rect x="790" y="72" width="66" height="110" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="823" y="114" text-anchor="middle" font-size="16" font-weight="bold">L11</text>
+  <text x="823" y="138" text-anchor="middle" font-size="12.5" fill="#0066cc">CSA+</text>
+  <text x="823" y="156" text-anchor="middle" font-size="12.5" fill="#0066cc">SWA</text>
+  <text x="791" y="206" text-anchor="middle" font-size="14" font-weight="bold">Coda O</text>
+
+  <!-- Depth table strip -->
+  <rect x="24" y="226" width="830" height="54" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+  <text x="150" y="259" text-anchor="middle" font-size="15" font-weight="bold">k=1: D=11 layers</text>
+  <text x="340" y="259" text-anchor="middle" font-size="15" font-weight="bold">k=2: D=19 (6 CSA)</text>
+  <text x="545" y="259" text-anchor="middle" font-size="15" font-weight="bold">k=3: D=27 layers</text>
+  <text x="740" y="259" text-anchor="middle" font-size="15" font-weight="bold">k=4: D=35 layers</text>
+
+</svg>

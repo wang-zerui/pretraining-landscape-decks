@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="285pt" viewBox="0 0 872 285" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="872" height="285" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+
+  <rect x="20" y="28" width="248" height="196" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="144" y="58" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">Pretrain (100B tok)</text>
+  <rect x="38" y="76" width="212" height="58" rx="6" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="144" y="102" text-anchor="middle" font-size="15" font-weight="bold">CLR residual</text>
+  <text x="144" y="123" text-anchor="middle" font-size="13.5">s(k) = h_in + sum r(j)</text>
+  <rect x="38" y="148" width="212" height="58" rx="6" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="144" y="174" text-anchor="middle" font-size="15" font-weight="bold">Stratified batch</text>
+  <text x="144" y="195" text-anchor="middle" font-size="13.5">(28,16,12,8) = 128 passes</text>
+
+  <line x1="268" y1="126" x2="314" y2="90" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <line x1="268" y1="126" x2="314" y2="176" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+
+  <rect x="316" y="24" width="536" height="106" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="342" y="54" font-size="17" font-weight="bold" fill="#2e7d32">Path A: Lossless Serving via ASD (same ckpt)</text>
+  <text x="342" y="84" font-size="15">MTP drafter (stop-grad, +0.70% params) + d=1 check + joint verify</text>
+  <text x="342" y="110" font-size="14" fill="#333">Exact target output at any chosen k* in {2, 3, 4}</text>
+
+  <rect x="316" y="146" width="536" height="106" rx="8" fill="#eaf1f8" stroke="#0066cc" stroke-width="2"/>
+  <text x="342" y="176" font-size="17" font-weight="bold" fill="#1F4E79">Path B: Low-Latency Parallel Core via SRP (retrained)</text>
+  <text x="342" y="206" font-size="15">Shifted prior-token input + same-position CLR residual sum</text>
+  <text x="342" y="232" font-size="14" fill="#333">1 batched F_theta call per token (per-loop KV caches retained)</text>
+  <g ><circle cx="38" cy="80" r="13" fill="#0066cc"/><text x="38" y="85" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text></g>
+  <g ><circle cx="38" cy="152" r="13" fill="#0066cc"/><text x="38" y="157" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text></g>
+  <g ><circle cx="832" cy="46" r="13" fill="#2e7d32"/><text x="832" y="51" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text></g>
+  <g ><circle cx="832" cy="168" r="13" fill="#0066cc"/><text x="832" y="173" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">4</text></g>
+
+</svg>

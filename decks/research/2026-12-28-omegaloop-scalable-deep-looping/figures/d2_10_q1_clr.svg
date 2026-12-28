@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="872" height="295" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+
+  <rect x="20" y="112" width="110" height="62" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="75" y="140" text-anchor="middle" font-size="16" font-weight="bold">s(0) = h_in</text>
+  <text x="75" y="161" text-anchor="middle" font-size="13" fill="#555">from L1</text>
+
+  <!-- Pass 1 -->
+  <g data-dim-after="1">
+    <line x1="130" y1="143" x2="178" y2="143" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+    <rect x="180" y="106" width="110" height="74" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+    <text x="235" y="136" text-anchor="middle" font-size="16" font-weight="bold">Core F</text>
+    <text x="235" y="158" text-anchor="middle" font-size="13.5">reads N(s(0))</text>
+    <line x1="290" y1="143" x2="328" y2="143" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+    <circle cx="346" cy="143" r="18" fill="#eaf1f8" stroke="#0066cc" stroke-width="2"/>
+    <text x="346" y="150" text-anchor="middle" font-size="22" font-weight="bold" fill="#0066cc">+</text>
+    <!-- outer residual bypass 1 -->
+    <path d="M150,143 L150,58 L346,58 L346,125" fill="none" stroke="#0066cc" stroke-width="3" marker-end="url(#arrBlue)"/>
+    <text x="248" y="48" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0066cc">unnormalized bypass (weight 1)</text>
+    <text x="346" y="192" text-anchor="middle" font-size="14.5" font-weight="bold">s(1) = h_in + r(1)</text>
+  </g>
+  <g data-dim-after="1"><circle cx="248" cy="82" r="13" fill="#0066cc"/><text x="248" y="87" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text></g>
+
+  <!-- Pass 2 -->
+  <g data-build="2" data-dim-after="2">
+    <line x1="364" y1="143" x2="432" y2="143" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+    <rect x="434" y="106" width="110" height="74" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+    <text x="489" y="136" text-anchor="middle" font-size="16" font-weight="bold">Core F</text>
+    <text x="489" y="158" text-anchor="middle" font-size="13.5">reads N(s(1))</text>
+    <line x1="544" y1="143" x2="582" y2="143" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+    <circle cx="600" cy="143" r="18" fill="#eaf1f8" stroke="#0066cc" stroke-width="2"/>
+    <text x="600" y="150" text-anchor="middle" font-size="22" font-weight="bold" fill="#0066cc">+</text>
+    <path d="M398,143 L398,58 L600,58 L600,125" fill="none" stroke="#0066cc" stroke-width="3" marker-end="url(#arrBlue)"/>
+    <text x="600" y="192" text-anchor="middle" font-size="14.5" font-weight="bold">s(2) = s(1) + r(2)</text>
+  </g>
+
+  <!-- Step 3: readout from any state + unrolled sum -->
+  <g data-build="3">
+    <line x1="618" y1="143" x2="682" y2="143" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+    <rect x="684" y="106" width="164" height="74" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+    <text x="766" y="136" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">Shared Coda O</text>
+    <text x="766" y="158" text-anchor="middle" font-size="14">z(k) = O(s(k))</text>
+    <line x1="346" y1="161" x2="346" y2="216" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="346" y1="216" x2="766" y2="216" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="766" y1="216" x2="766" y2="182" stroke="#2e7d32" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrGreen)"/>
+    <rect x="148" y="232" width="576" height="44" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+    <text x="436" y="260" text-anchor="middle" font-size="16" font-weight="bold">Unrolled: s(k) = h_in + sum_{j=1..k} r(j)   (Jacobian contains I)</text>
+  </g>
+
+</svg>
