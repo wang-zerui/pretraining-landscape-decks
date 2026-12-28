@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="436" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Co-Designed Gradient Fan-In Across Megatron-Core (#9522) &amp; TE (#4067)</text>
+
+  <rect x="16" y="48" width="272" height="244" rx="8" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <circle cx="36" cy="70" r="12" fill="#000"/>
+<text x="36" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+  <text x="162" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">MCore Multi-Read Norm</text>
+  <text x="152" y="110" text-anchor="middle" font-size="14.5" font-family="FreeMono, Menlo, monospace" fill="#000">moe_fuse_input_grad</text>
+  <rect x="32" y="128" width="240" height="68" rx="6" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="152" y="154" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">_MultiReadRMSNorm</text>
+  <text x="152" y="178" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">2/3 views (+ residual)</text>
+  <rect x="32" y="208" width="240" height="68" rx="6" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="152" y="234" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Triton bwd kernel</text>
+  <text x="152" y="258" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">g0+g1+g2+res in FP32</text>
+
+  <rect x="302" y="48" width="272" height="244" rx="8" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <circle cx="322" cy="70" r="12" fill="#000"/>
+<text x="322" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+  <text x="448" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">TE Passthrough Modules</text>
+  <text x="438" y="110" text-anchor="middle" font-size="14.5" font-family="FreeMono, Menlo, monospace" fill="#000">return_input=True</text>
+  <rect x="318" y="128" width="240" height="68" rx="6" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="438" y="154" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">te.Linear</text>
+  <text x="438" y="178" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">dgrad GEMM accumulate</text>
+  <rect x="318" y="208" width="240" height="68" rx="6" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="438" y="234" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">te.LayerNormLinear</text>
+  <text x="438" y="258" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">tex.rmsnorm_bwd_add</text>
+
+  <rect x="588" y="48" width="268" height="244" rx="8" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <circle cx="608" cy="70" r="12" fill="#000"/>
+<text x="608" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+  <text x="732" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Guards &amp; Fallbacks</text>
+  <rect x="604" y="106" width="236" height="82" rx="6" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="722" y="132" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">MCore Config Validator</text>
+  <text x="722" y="156" text-anchor="middle" font-size="13.5" fill="#333">Rejects full/moe recompute,</text>
+  <text x="722" y="176" text-anchor="middle" font-size="13.5" fill="#333">mHC, megakernel, EP overlap</text>
+  <rect x="604" y="202" width="236" height="74" rx="6" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="722" y="228" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">TE Safe Fallback</text>
+  <text x="722" y="254" text-anchor="middle" font-size="13.5" fill="#333">Col-TP, UB, FP8 dgrad, compile</text>
+
+</svg>

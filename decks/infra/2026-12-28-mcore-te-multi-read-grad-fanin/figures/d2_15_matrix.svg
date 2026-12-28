@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="436" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Analytical Backward Savings &amp; Status (Wall-Clock Not Measured Yet)</text>
+
+  <rect x="16" y="48" width="840" height="44" rx="4" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="150" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Layer Pattern</text>
+  <text x="380" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Default Autograd</text>
+  <text x="600" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">With #9522 / #4067</text>
+  <text x="770" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Extra Adds Saved</text>
+
+  <rect x="16" y="92" width="840" height="58" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="150" y="126" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">MoE + Shared Expert</text>
+  <text x="380" y="126" text-anchor="middle" font-size="14.5" font-family="FreeMono, Menlo, monospace" fill="#cc0000">g0+g1, (g01)+g2, +res</text>
+  <text x="600" y="126" text-anchor="middle" font-size="14.5" font-family="FreeMono, Menlo, monospace" fill="#2e7d32">_MultiReadRMSNorm (3)</text>
+  <text x="770" y="126" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#2e7d32">2 [T, H] adds</text>
+
+  <rect x="16" y="150" width="840" height="58" fill="#fafafa" stroke="#000" stroke-width="1"/>
+  <text x="150" y="184" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">MoE (no shared / overlap)</text>
+  <text x="380" y="184" text-anchor="middle" font-size="14.5" font-family="FreeMono, Menlo, monospace" fill="#cc0000">g0 + g1 before norm</text>
+  <text x="600" y="184" text-anchor="middle" font-size="14.5" font-family="FreeMono, Menlo, monospace" fill="#2e7d32">_MultiReadRMSNorm (2)</text>
+  <text x="770" y="184" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#2e7d32">1 [T, H] add</text>
+
+  <rect x="16" y="208" width="840" height="58" fill="#fff" stroke="#000" stroke-width="1"/>
+  <text x="150" y="242" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">TE Linear / NormLinear</text>
+  <text x="380" y="242" text-anchor="middle" font-size="14.5" font-family="FreeMono, Menlo, monospace" fill="#cc0000">dgrad + d_other outside</text>
+  <text x="600" y="242" text-anchor="middle" font-size="14.5" font-family="FreeMono, Menlo, monospace" fill="#2e7d32">return_input=True</text>
+  <text x="770" y="242" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#2e7d32">1 [T, H] add/edge</text>
+
+  <text x="436" y="294" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#cc0000">Note: Unit &amp; determinism tests pass; kernel latency &amp; step speedup NOT measured yet in #9522 / #4067</text>
+
+</svg>

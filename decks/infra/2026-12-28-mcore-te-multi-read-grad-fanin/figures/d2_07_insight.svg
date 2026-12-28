@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="396" height="278" rx="8" fill="#fafafa" stroke="#000" stroke-width="1.5"/>
+  <text x="214" y="46" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Existing: Single-Output Fan-Out</text>
+  <rect x="38" y="72" width="352" height="58" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="214" y="98" text-anchor="middle" font-size="16" fill="#000">One Y returned in forward</text>
+  <text x="214" y="118" text-anchor="middle" font-size="14" fill="#666">Autograd sums g0, g1, g2 externally</text>
+  <rect x="38" y="148" width="352" height="58" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="214" y="174" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Up to 2 extra [T, H] adds + HBM traffic</text>
+  <text x="214" y="194" text-anchor="middle" font-size="14" fill="#000">Plus separate residual add on attention</text>
+  <rect x="38" y="222" width="352" height="52" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="214" y="254" text-anchor="middle" font-size="15" fill="#444">Then RMSNorm / dgrad GEMM runs</text>
+
+  <polygon points="424,142 448,142 448,128 468,155 448,182 448,168 424,168" fill="#fff" stroke="#000" stroke-width="1.5"/>
+
+  <rect x="478" y="16" width="378" height="278" rx="8" fill="#f5fbf5" stroke="#2e7d32" stroke-width="2"/>
+  <text x="667" y="46" text-anchor="middle" font-size="18" font-weight="bold" fill="#2e7d32">Ours: Aliasing / Passthrough Fan-In</text>
+  <rect x="500" y="72" width="334" height="58" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="667" y="98" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Return 1 view per consumer in fwd</text>
+  <text x="667" y="118" text-anchor="middle" font-size="14" fill="#333">Zero extra forward HBM allocation</text>
+  <rect x="500" y="148" width="334" height="58" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="667" y="174" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Autograd routes grads separately</text>
+  <text x="667" y="194" text-anchor="middle" font-size="14" fill="#333">Full graph ordering &amp; autograd safety</text>
+  <rect x="500" y="222" width="334" height="52" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="667" y="254" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Folded into RMSNorm bwd &amp; GEMM epilogue</text>
+
+</svg>

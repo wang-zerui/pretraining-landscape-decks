@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="330pt" viewBox="0 0 872 330" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="436" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Mechanism 1: _MultiReadRMSNorm + _rmsnorm_bwd_multi_read_kernel (MCore #9522)</text>
+
+  <!-- Step 1: Forward aliasing views -->
+  <g data-dim-after="1">
+    <rect x="16" y="48" width="268" height="262" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" data-hot="1"/>
+    <circle cx="36" cy="70" r="12" fill="#000"/>
+<text x="36" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+    <text x="158" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">1 Storage, N Views (Fwd)</text>
+    <text x="150" y="108" text-anchor="middle" font-size="14.5" font-family="FreeMono, Menlo, monospace" fill="#000">_rmsnorm_fwd_kernel(x)</text>
+    <rect x="34" y="124" width="232" height="72" rx="6" fill="#fff" stroke="#000" stroke-width="1"/>
+    <text x="150" y="150" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">One Y Tensor in HBM</text>
+    <text x="150" y="176" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">y.view() x num_reads (2|3)</text>
+    <rect x="34" y="208" width="232" height="84" rx="6" fill="#ffe6cc" stroke="#000" stroke-width="1"/>
+    <text x="150" y="234" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#000">Separate MoELayer Inputs</text>
+    <text x="150" y="258" text-anchor="middle" font-size="13.5" font-family="FreeMono, Menlo, monospace" fill="#333">router_input, shared_input</text>
+    <text x="150" y="280" text-anchor="middle" font-size="13.5" font-family="FreeMono, Menlo, monospace" fill="#333">(+ residual view of X)</text>
+  </g>
+
+  <!-- Step 2: Autograd delivers separate grads -->
+  <g data-build="2" data-dim-after="2">
+    <line x1="284" y1="179" x2="312" y2="179" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+    <rect x="316" y="48" width="246" height="262" rx="8" fill="#dae8fc" stroke="#000" stroke-width="1.5" data-hot="2"/>
+    <circle cx="336" cy="70" r="12" fill="#0066cc"/>
+<text x="336" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+    <text x="448" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Separate Grads (Bwd)</text>
+    <rect x="332" y="102" width="214" height="44" rx="5" fill="#fff" stroke="#000" stroke-width="1"/>
+    <text x="439" y="130" text-anchor="middle" font-size="14.5" font-family="FreeMono, Menlo, monospace" fill="#000">g0 = grad(dispatch)</text>
+    <rect x="332" y="156" width="214" height="44" rx="5" fill="#fff" stroke="#000" stroke-width="1"/>
+    <text x="439" y="184" text-anchor="middle" font-size="14.5" font-family="FreeMono, Menlo, monospace" fill="#000">g1 = grad(router)</text>
+    <rect x="332" y="210" width="214" height="44" rx="5" fill="#fff" stroke="#000" stroke-width="1"/>
+    <text x="439" y="238" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#000">g2=grad(shar) (+res)</text>
+    <text x="439" y="286" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0066cc">0 autograd add kernels!</text>
+  </g>
+
+  <!-- Step 3: Persistent Triton fused backward -->
+  <g data-build="3">
+    <line x1="562" y1="179" x2="590" y2="179" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+    <rect x="594" y="48" width="262" height="262" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" data-hot="3"/>
+    <circle cx="614" cy="70" r="12" fill="#2e7d32"/>
+<text x="614" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+    <text x="734" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Single Persistent Kernel</text>
+    <text x="725" y="108" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#000">grid = min(rows, 2 * SMs)</text>
+    <rect x="610" y="126" width="230" height="82" rx="6" fill="#fff" stroke="#000" stroke-width="1"/>
+    <text x="725" y="152" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#000">FP32 Register Sum</text>
+    <text x="725" y="176" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">g = g0 + g1 [+ g2]</text>
+    <text x="725" y="198" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">dx = rstd*(...) [+ res]</text>
+    <rect x="610" y="220" width="230" height="72" rx="6" fill="#fff" stroke="#000" stroke-width="1"/>
+    <text x="725" y="246" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#000">Deterministic dw</text>
+    <text x="725" y="272" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#2e7d32">dw_partial.sum(dim=0)</text>
+  </g>
+
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="330pt" viewBox="0 0 872 330" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <text x="436" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Mechanism 2: TE return_input=True Autograd Passthrough (TE #4067)</text>
+
+  <g opacity="0.3">
+    <rect x="16" y="48" width="380" height="262" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+    <circle cx="38" cy="70" r="12" fill="#000" />
+<text x="38" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+    <text x="214" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Forward: Passthrough Output</text>
+    <rect x="34" y="98" width="344" height="72" rx="6" fill="#fff" stroke="#000" stroke-width="1" />
+    <text x="206" y="124" text-anchor="middle" font-size="15" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#000">out, ..., ret_inp = mod(inp)</text>
+    <text x="206" y="150" text-anchor="middle" font-size="14" fill="#333">Other consumers use ret_inp instead of inp</text>
+    <rect x="34" y="184" width="344" height="108" rx="6" fill="#ffe6cc" stroke="#000" stroke-width="1" />
+    <text x="206" y="212" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Autograd View Ownership</text>
+    <text x="206" y="238" text-anchor="middle" font-size="14" fill="#333">Autograd routes other consumers' grad</text>
+    <text x="206" y="264" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">into bwd_args.grad_returned_input</text>
+  </g>
+
+  <g>
+    <line x1="396" y1="179" x2="434" y2="179" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)" />
+    <rect x="438" y="48" width="418" height="262" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="3.5" />
+    <circle cx="460" cy="70" r="12" fill="#2e7d32" />
+<text x="460" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+    <text x="654" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Backward: Fused Add in Existing Kernel</text>
+    <rect x="456" y="98" width="382" height="90" rx="6" fill="#fff" stroke="#000" stroke-width="1" />
+    <text x="647" y="124" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">te.Linear (gemm.cpp C tensor)</text>
+    <text x="647" y="150" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">general_gemm(..., accumulate=True, C=grad_ret)</text>
+    <text x="647" y="174" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">D = alpha * op(A)op(B) + beta * C</text>
+    <rect x="456" y="200" width="382" height="92" rx="6" fill="#fff" stroke="#000" stroke-width="1" />
+    <text x="647" y="226" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">te.LayerNormLinear (RMSNorm)</text>
+    <text x="647" y="252" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#2e7d32">tex.rmsnorm_bwd_add(dgrad, x, grad_ret, ...)</text>
+    <text x="647" y="276" text-anchor="middle" font-size="14" fill="#333">cuDNN &gt;= 9.21 or TE norm backend</text>
+  </g>
+
+</svg>

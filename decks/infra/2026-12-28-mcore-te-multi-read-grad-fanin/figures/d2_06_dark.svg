@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="20" width="400" height="260" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="216" y="52" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">(a) Stay Inside Standard Autograd</text>
+  <rect x="44" y="80" width="344" height="78" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="216" y="114" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">One output tensor Y per op</text>
+  <text x="216" y="138" text-anchor="middle" font-size="14" fill="#333">Safe dependency graph &amp; recompute</text>
+  <rect x="44" y="180" width="344" height="76" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="216" y="212" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">X Forces extra [T, H] adds</text>
+  <text x="216" y="236" text-anchor="middle" font-size="14" fill="#000">before RMSNorm / GEMM backward</text>
+
+  <rect x="456" y="20" width="400" height="260" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="656" y="52" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">(b) Mutate Shared Buffer Out-of-Band</text>
+  <rect x="484" y="80" width="344" height="78" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="656" y="114" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Consumers write to shared ptr</text>
+  <text x="656" y="138" text-anchor="middle" font-size="14" fill="#333">Avoids autograd fan-in adds</text>
+  <rect x="484" y="180" width="344" height="76" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="656" y="212" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">X Breaks autograd tracking</text>
+  <text x="656" y="236" text-anchor="middle" font-size="14" fill="#000">and aliased-storage safety</text>
+
+</svg>
