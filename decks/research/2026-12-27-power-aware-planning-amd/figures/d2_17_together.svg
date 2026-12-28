@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+  </defs>
+  <rect width="872" height="290" fill="#ffffff"/>
+  <text x="436" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">End-to-End Trace on 8-GPU Node G0-G7 Under Shared Power Budget B</text>
+  <rect x="24" y="62" width="184" height="154" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8"/>
+  <text x="116.0" y="135.0" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#0066cc">1  Fit G0-G7</text>
+  <text x="116.0" y="155.0" text-anchor="middle" font-size="13.5" fill="#444">phase P(s) + T</text>
+  <text x="116" y="174" text-anchor="middle" font-size="13" fill="#004080">20 ms amd-smi</text>
+  <text x="116" y="196" text-anchor="middle" font-size="13" fill="#004080">separate cool/warm</text>
+  <line x1="208" y1="139" x2="236" y2="139" stroke="#0066cc" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <rect x="240" y="62" width="200" height="154" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8"/>
+  <text x="340.0" y="135.0" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#0066cc">2  Plan (N,c,P)</text>
+  <text x="340.0" y="155.0" text-anchor="middle" font-size="13.5" fill="#444">skew caps or drop 1</text>
+  <text x="340" y="174" text-anchor="middle" font-size="13" fill="#004080">train: 7 GPUs @40%</text>
+  <text x="340" y="196" text-anchor="middle" font-size="13" fill="#004080">serve: 2P@70%, 4D@75%</text>
+  <line x1="440" y1="139" x2="468" y2="139" stroke="#0066cc" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <rect x="472" y="62" width="180" height="154" rx="5" fill="#fff2cc" stroke="#d79b00" stroke-width="1.8"/>
+  <text x="562.0" y="135.0" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#000">2b  3 s Control</text>
+  <text x="562.0" y="155.0" text-anchor="middle" font-size="13.5" fill="#444">live phi anchor</text>
+  <text x="562" y="174" text-anchor="middle" font-size="13" fill="#664400">shift Watts on burst</text>
+  <text x="562" y="196" text-anchor="middle" font-size="13" fill="#664400">stay &lt;= budget B</text>
+  <line x1="652" y1="139" x2="680" y2="139" stroke="#008000" stroke-width="2.4" marker-end="url(#arrGreen)"/>
+  <rect x="684" y="62" width="164" height="154" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.8"/>
+  <text x="766.0" y="135.0" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#006000">3  KernelForge</text>
+  <text x="766.0" y="155.0" text-anchor="middle" font-size="13.5" fill="#444">EDP / capped time</text>
+  <text x="766" y="174" text-anchor="middle" font-size="13" fill="#005000">6 s replay</text>
+  <text x="766" y="196" text-anchor="middle" font-size="13" fill="#005000">feed (tau, phi)</text>
+  <path d="M 766 216 L 766 254 L 340 254 L 340 220" fill="none" stroke="#008000" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrGreen)"/>
+  <text x="553" y="274" text-anchor="middle" font-size="14" font-weight="bold" fill="#006000">closed-loop update of (tau, phi) for next power-budget plan</text>
+</svg>

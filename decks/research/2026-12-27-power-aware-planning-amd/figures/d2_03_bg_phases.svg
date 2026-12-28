@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+  </defs>
+  <rect width="872" height="290" fill="#ffffff"/>
+  <text x="436" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Board Power Splits Across 5 Training Phases &amp; 4 Component Terms</text>
+  <rect x="24" y="52" width="412" height="176" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="230" y="78" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Training Phase Sequence (or 1 s Serve Mix)</text>
+  <rect x="42" y="108" width="66" height="56" rx="4" fill="#dae8fc" stroke="#000" stroke-width="1.4"/>
+  <text x="75.0" y="140.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">Fwd</text>
+  <line x1="108" y1="136" x2="118" y2="136" stroke="#000" stroke-width="1.6"/>
+  <rect x="118" y="108" width="66" height="56" rx="4" fill="#dae8fc" stroke="#000" stroke-width="1.4"/>
+  <text x="151.0" y="140.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">Bwd</text>
+  <line x1="184" y1="136" x2="194" y2="136" stroke="#000" stroke-width="1.6"/>
+  <rect x="194" y="108" width="66" height="56" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.4"/>
+  <text x="227.0" y="140.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">All-Red</text>
+  <line x1="260" y1="136" x2="270" y2="136" stroke="#000" stroke-width="1.6"/>
+  <rect x="270" y="108" width="66" height="56" rx="4" fill="#d5e8d4" stroke="#000" stroke-width="1.4"/>
+  <text x="303.0" y="140.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">Opt</text>
+  <line x1="336" y1="136" x2="346" y2="136" stroke="#000" stroke-width="1.6"/>
+  <rect x="346" y="108" width="66" height="56" rx="4" fill="#f5f5f5" stroke="#000" stroke-width="1.4"/>
+  <text x="379.0" y="140.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">Idle</text>
+  <text x="230" y="196" text-anchor="middle" font-size="14" font-style="italic" fill="#444">Each phase has its own clock s &amp; activity mix u</text>
+  <line x1="436" y1="140" x2="468" y2="140" stroke="#0066cc" stroke-width="2.4" marker-end="url(#arrBlue)"/>
+  <rect x="472" y="52" width="376" height="176" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.8"/>
+  <text x="660" y="78" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">GPU Board Power P(s)</text>
+  <rect x="492" y="92" width="336" height="34" rx="3" fill="#f5f5f5" stroke="#444" stroke-width="1.2"/>
+  <text x="660.0" y="113.7" text-anchor="middle" font-size="13.5" fill="#000">P_idle</text>
+  <rect x="492" y="134" width="336" height="34" rx="3" fill="#dae8fc" stroke="#444" stroke-width="1.2"/>
+  <text x="660.0" y="155.7" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000">phi*g(s)*(C_b u_b + C_m u_m)</text>
+  <rect x="492" y="176" width="336" height="34" rx="3" fill="#d5e8d4" stroke="#444" stroke-width="1.2"/>
+  <text x="660.0" y="197.7" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000">(C_h u_h + C_l u_l) / r(s)</text>
+  <rect x="24" y="240" width="824" height="38" rx="5" fill="#fafafa" stroke="#aaa" stroke-width="1"/>
+  <text x="436.0" y="264.1" text-anchor="middle" font-size="14.5" fill="#000">Collected rootlessly via 20 ms amd-smi telemetry + clock/cap sweeps (core clock s, MI325X mem lambda)</text>
+</svg>

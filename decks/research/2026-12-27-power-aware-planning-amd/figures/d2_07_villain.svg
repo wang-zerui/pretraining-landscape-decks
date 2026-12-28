@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+  </defs>
+  <rect width="872" height="290" fill="#ffffff"/>
+  <text x="436" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Why Static Planning Fails: Superlinear Power + Node Heterogeneity</text>
+  <rect x="24" y="54" width="258" height="168" rx="6" fill="#fff" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="153" y="82" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">1. Voltage-Clock Knee</text>
+  <rect x="46" y="100" width="214" height="50" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="153.0" y="130.6" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">g(s) = s^gamma</text>
+  <text x="153" y="180" text-anchor="middle" font-size="14" fill="#444">gamma in [1, 4] above s_k</text>
+  <text x="153" y="202" text-anchor="middle" font-size="14" fill="#444">small cut frees big Watts</text>
+  <rect x="307" y="54" width="258" height="168" rx="6" fill="#fff" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="436" y="82" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">2. Thermal Asymmetry</text>
+  <rect x="329" y="100" width="100" height="50" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="379.0" y="121.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">G0-G3</text>
+  <text x="379.0" y="141.0" text-anchor="middle" font-size="13" fill="#444">cool</text>
+  <rect x="443" y="100" width="100" height="50" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="493.0" y="121.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">G4-G7</text>
+  <text x="493.0" y="141.0" text-anchor="middle" font-size="13" fill="#444">warm</text>
+  <text x="436" y="180" text-anchor="middle" font-size="14" fill="#444">rear hits T_max sooner</text>
+  <text x="436" y="202" text-anchor="middle" font-size="14" fill="#444">clocks drift inside node</text>
+  <rect x="590" y="54" width="258" height="168" rx="6" fill="#fff" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="719" y="82" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">3. Phase &amp; Kernel Shift</text>
+  <rect x="612" y="100" width="214" height="50" rx="5" fill="#fff2cc" stroke="#d79b00" stroke-width="1.5"/>
+  <text x="719.0" y="130.1" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#000">Compute vs Comm/HBM</text>
+  <text x="719" y="180" text-anchor="middle" font-size="14" fill="#444">power ratio shifts per op</text>
+  <text x="719" y="202" text-anchor="middle" font-size="14" fill="#444">uncapped kernels hit wall</text>
+  <rect x="24" y="236" width="824" height="40" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="436.0" y="261.2" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Combined effect: linear spreadsheets cannot tell when to spread work across more capped GPUs</text>
+</svg>

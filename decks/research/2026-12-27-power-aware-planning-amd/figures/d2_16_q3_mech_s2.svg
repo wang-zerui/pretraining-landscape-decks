@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888" />
+    </marker>
+  </defs>
+  <rect width="872" height="300" fill="#ffffff" />
+  <text x="436" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Power-Aware KernelForge: Optimize for Capped vs Uncapped Regimes</text>
+  <rect x="26" y="58" width="376" height="158" rx="6" fill="#fff" stroke="#000" stroke-width="1.6" />
+  <text x="214" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Cap Regime Detector</text>
+  <text x="214" y="110" text-anchor="middle" font-size="13.5" fill="#444">P_full &gt;= 0.9 P_TBP  or  s &lt; 0.995</text>
+  <g>
+  <rect x="48" y="134" width="158" height="66" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8" />
+  <text x="127.0" y="163.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">&gt;=50% Capped</text>
+  <text x="127.0" y="183.0" text-anchor="middle" font-size="13" fill="#444">sustained time</text>
+  <rect x="222" y="134" width="158" height="66" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.8" />
+  <text x="301.0" y="163.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#006000">&lt;50% Capped</text>
+  <text x="301.0" y="183.0" text-anchor="middle" font-size="13" fill="#444">minimize EDP</text>
+  <circle cx="30" cy="58" r="12" fill="#008000" stroke="#000" stroke-width="1" />
+  <text x="30" y="63.5" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">3</text>
+  </g>
+  <rect x="436" y="58" width="410" height="158" rx="6" fill="#fff" stroke="#0066cc" stroke-width="1.8" />
+  <text x="641" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">6 s Kernel Replay Harness</text>
+  <text x="641" y="110" text-anchor="middle" font-size="13.5" fill="#444">discard first 2 s warmup</text>
+  <g>
+  <rect x="462" y="134" width="170" height="66" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.6" />
+  <text x="547.0" y="163.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">Read Energy Counter</text>
+  <text x="547.0" y="183.0" text-anchor="middle" font-size="13" fill="#444">steady-state J &amp; s</text>
+  <line x1="632" y1="167" x2="660" y2="167" stroke="#008000" stroke-width="2.2" marker-end="url(#arrGreen)" />
+  <rect x="664" y="134" width="156" height="66" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.8" />
+  <text x="742.0" y="163.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#006000">Feed (tau, phi)</text>
+  <text x="742.0" y="183.0" text-anchor="middle" font-size="13" fill="#444">back to planner</text>
+  </g>
+  <rect x="26" y="232" width="820" height="42" rx="5" fill="#fafafa" stroke="#008000" stroke-width="1.4" />
+  <text x="436.0" y="258.1" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#006000">Closed loop: winning kernels update phase timing tau and power scale phi for cluster re-planning</text>
+</svg>

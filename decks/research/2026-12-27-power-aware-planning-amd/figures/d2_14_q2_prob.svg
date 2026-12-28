@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+  </defs>
+  <rect width="872" height="290" fill="#ffffff"/>
+  <text x="436" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Equal Caps Stall Lockstep Training on the Slowest Warm GPU</text>
+  <rect x="44" y="62" width="86" height="46" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.6"/>
+  <text x="87.0" y="89.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">G0 cool</text>
+  <rect x="44" y="128" width="86" height="46" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.4"/>
+  <text x="87.0" y="155.9" text-anchor="middle" font-size="14" fill="#006000">done</text>
+  <rect x="144" y="62" width="86" height="46" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.6"/>
+  <text x="187.0" y="89.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">G1 cool</text>
+  <rect x="144" y="128" width="86" height="46" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.4"/>
+  <text x="187.0" y="155.9" text-anchor="middle" font-size="14" fill="#006000">done</text>
+  <rect x="244" y="62" width="86" height="46" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.6"/>
+  <text x="287.0" y="89.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">G2 cool</text>
+  <rect x="244" y="128" width="86" height="46" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.4"/>
+  <text x="287.0" y="155.9" text-anchor="middle" font-size="14" fill="#006000">done</text>
+  <rect x="344" y="62" width="86" height="46" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.6"/>
+  <text x="387.0" y="89.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">G3 cool</text>
+  <rect x="344" y="128" width="86" height="46" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.4"/>
+  <text x="387.0" y="155.9" text-anchor="middle" font-size="14" fill="#006000">done</text>
+  <rect x="444" y="62" width="86" height="46" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.6"/>
+  <text x="487.0" y="89.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">G4 warm</text>
+  <rect x="444" y="128" width="86" height="46" rx="5" fill="#fff2cc" stroke="#d79b00" stroke-width="1.6"/>
+  <text x="487.0" y="155.9" text-anchor="middle" font-size="14" fill="#664400">wait</text>
+  <rect x="544" y="62" width="86" height="46" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.6"/>
+  <text x="587.0" y="89.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">G5 warm</text>
+  <rect x="544" y="128" width="86" height="46" rx="5" fill="#fff2cc" stroke="#d79b00" stroke-width="1.6"/>
+  <text x="587.0" y="155.9" text-anchor="middle" font-size="14" fill="#664400">wait</text>
+  <rect x="644" y="62" width="86" height="46" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.6"/>
+  <text x="687.0" y="89.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">G6 warm</text>
+  <rect x="644" y="128" width="86" height="46" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.6"/>
+  <text x="687.0" y="155.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">SLOW</text>
+  <rect x="744" y="62" width="86" height="46" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.6"/>
+  <text x="787.0" y="89.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">G7 warm</text>
+  <rect x="744" y="128" width="86" height="46" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.6"/>
+  <text x="787.0" y="155.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">SLOW</text>
+  <rect x="44" y="198" width="786" height="36" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="437.0" y="221.2" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Collective Barrier (All-Reduce)  -&gt;  G0-G3 idle waiting for warm rear GPUs G6-G7</text>
+  <rect x="44" y="246" width="786" height="34" rx="5" fill="#fff2cc" stroke="#d79b00" stroke-width="1.3"/>
+  <text x="437.0" y="267.9" text-anchor="middle" font-size="14" fill="#000">Serving analog: uniform cap hurts decode TPOT even when prefill still has slack</text>
+</svg>

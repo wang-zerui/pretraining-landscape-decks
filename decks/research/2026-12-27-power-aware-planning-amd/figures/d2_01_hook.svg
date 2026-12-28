@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="340pt" viewBox="0 0 480 340" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+  </defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="20" y="22" width="440" height="296" rx="8" fill="#fff" stroke="#999" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="240" y="52" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Power Wall in Modern GPU Nodes</text>
+  <rect x="44" y="78" width="392" height="66" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="240.0" y="107.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Facility Power Envelope (Budget B)</text>
+  <text x="240.0" y="127.0" text-anchor="middle" font-size="14" fill="#444">MI325X: 1000W TBP  |  MI355X: 1400W TBP</text>
+  <line x1="120" y1="144" x2="120" y2="174" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="240" y1="144" x2="240" y2="174" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="360" y1="144" x2="360" y2="174" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="44" y="178" width="122" height="60" rx="5" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+  <text x="105.0" y="204.0" text-anchor="middle" font-size="14" fill="#000">Host / CPUs</text>
+  <text x="105.0" y="224.0" text-anchor="middle" font-size="13" fill="#444">2x360W + 800W</text>
+  <rect x="179" y="178" width="122" height="60" rx="5" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+  <text x="240.0" y="204.0" text-anchor="middle" font-size="14" fill="#000">NICs / Switch</text>
+  <text x="240.0" y="224.0" text-anchor="middle" font-size="13" fill="#444">9x25W + 1500W/64</text>
+  <rect x="314" y="178" width="122" height="60" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8"/>
+  <text x="375.0" y="204.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">8x GPUs</text>
+  <text x="375.0" y="224.0" text-anchor="middle" font-size="13" fill="#444">PSU eff = 0.94</text>
+  <rect x="44" y="254" width="392" height="46" rx="5" fill="#fff2cc" stroke="#d79b00" stroke-width="1.5"/>
+  <text x="240.0" y="281.9" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">Design knobs: GPU count N, cap c, placement P</text>
+</svg>

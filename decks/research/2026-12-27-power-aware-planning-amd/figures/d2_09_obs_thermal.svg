@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="340pt" viewBox="0 0 480 340" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+  </defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="20" y="20" width="440" height="298" rx="8" fill="#fff" stroke="#999" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="240" y="50" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Thermal Bound Eq. 5 Inside One Node</text>
+  <text x="94" y="88" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">Front (Cool)</text>
+  <text x="240" y="88" text-anchor="middle" font-size="13" fill="#666">Airflow -&gt;</text>
+  <text x="386" y="88" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">Rear (Warm)</text>
+  <rect x="44" y="104" width="118" height="25" rx="3" fill="#dae8fc" stroke="#0066cc" stroke-width="1.4"/>
+  <text x="103.0" y="121.0" text-anchor="middle" font-size="13" fill="#0066cc">G0  cap-bound</text>
+  <line x1="166" y1="116" x2="310" y2="116" stroke="#999" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrGray)"/>
+  <rect x="316" y="104" width="122" height="25" rx="3" fill="#f8cecc" stroke="#cc0000" stroke-width="1.4"/>
+  <text x="377.0" y="120.9" text-anchor="middle" font-size="12.5" fill="#800">G4  therm-bound</text>
+  <rect x="44" y="136" width="118" height="25" rx="3" fill="#dae8fc" stroke="#0066cc" stroke-width="1.4"/>
+  <text x="103.0" y="153.1" text-anchor="middle" font-size="13" fill="#0066cc">G1  cap-bound</text>
+  <line x1="166" y1="148" x2="310" y2="148" stroke="#999" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrGray)"/>
+  <rect x="316" y="136" width="122" height="25" rx="3" fill="#f8cecc" stroke="#cc0000" stroke-width="1.4"/>
+  <text x="377.0" y="152.9" text-anchor="middle" font-size="12.5" fill="#800">G5  therm-bound</text>
+  <rect x="44" y="168" width="118" height="25" rx="3" fill="#dae8fc" stroke="#0066cc" stroke-width="1.4"/>
+  <text x="103.0" y="185.1" text-anchor="middle" font-size="13" fill="#0066cc">G2  cap-bound</text>
+  <line x1="166" y1="180" x2="310" y2="180" stroke="#999" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrGray)"/>
+  <rect x="316" y="168" width="122" height="25" rx="3" fill="#f8cecc" stroke="#cc0000" stroke-width="1.4"/>
+  <text x="377.0" y="184.9" text-anchor="middle" font-size="12.5" fill="#800">G6  therm-bound</text>
+  <rect x="44" y="200" width="118" height="25" rx="3" fill="#dae8fc" stroke="#0066cc" stroke-width="1.4"/>
+  <text x="103.0" y="217.1" text-anchor="middle" font-size="13" fill="#0066cc">G3  cap-bound</text>
+  <line x1="166" y1="212" x2="310" y2="212" stroke="#999" stroke-width="1.2" stroke-dasharray="3,3" marker-end="url(#arrGray)"/>
+  <rect x="316" y="200" width="122" height="25" rx="3" fill="#fff2cc" stroke="#d79b00" stroke-width="1.4"/>
+  <text x="377.0" y="216.9" text-anchor="middle" font-size="12.5" fill="#7a5200">G7  borderline</text>
+  <rect x="44" y="240" width="394" height="58" rx="5" fill="#fff2cc" stroke="#d79b00" stroke-width="1.6"/>
+  <text x="241.0" y="265.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">T_j &lt;= T_max  =&gt;  P_therm = (T_max - T_inlet) / R_th</text>
+  <text x="241.0" y="285.0" text-anchor="middle" font-size="13" fill="#444">identifies active bound on 7/7 limited GPUs</text>
+</svg>

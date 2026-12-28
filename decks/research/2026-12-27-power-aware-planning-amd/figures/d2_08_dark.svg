@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+  </defs>
+  <rect width="872" height="290" fill="#ffffff"/>
+  <rect x="24" y="30" width="396" height="232" rx="8" fill="#fff" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="222" y="60" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">(a) Cap Too Tight / Too Few GPUs</text>
+  <rect x="58" y="86" width="328" height="56" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.5"/>
+  <text x="222.0" y="110.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#006000">Safe power envelope</text>
+  <text x="222.0" y="130.0" text-anchor="middle" font-size="13" fill="#444">zero budget violations</text>
+  <line x1="222" y1="142" x2="222" y2="170" stroke="#cc0000" stroke-width="2.2" marker-end="url(#arrRed)"/>
+  <rect x="58" y="174" width="328" height="60" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="222.0" y="200.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Starved Throughput / Missed SLA</text>
+  <text x="222.0" y="220.0" text-anchor="middle" font-size="13" fill="#444">stragglers or idle GPUs waste budget</text>
+  <text x="436" y="152" text-anchor="middle" font-size="22" font-weight="bold" fill="#555">vs</text>
+  <rect x="452" y="30" width="396" height="232" rx="8" fill="#fff" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="650" y="60" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">(b) Leave Uncapped / Spec Model</text>
+  <rect x="486" y="86" width="328" height="56" rx="5" fill="#fff2cc" stroke="#d79b00" stroke-width="1.5"/>
+  <text x="650.0" y="110.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Burst to TBP during heavy phases</text>
+  <text x="650.0" y="130.0" text-anchor="middle" font-size="13" fill="#444">prefill / GEMM spikes</text>
+  <line x1="650" y1="142" x2="650" y2="170" stroke="#cc0000" stroke-width="2.2" marker-end="url(#arrRed)"/>
+  <rect x="486" y="174" width="328" height="60" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="650.0" y="200.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Frequent Budget Violations</text>
+  <text x="650.0" y="220.0" text-anchor="middle" font-size="13" fill="#444">thermal/breaker trip risk in shared racks</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#008000" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888" />
+    </marker>
+  </defs>
+  <rect width="872" height="300" fill="#ffffff" />
+  <text x="436" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Joint (N, c, P) Capacity Planner + 3 s Live Cap Controller</text>
+  <rect x="26" y="62" width="248" height="148" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.6" />
+  <text x="150.0" y="132.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Search (N, c, P)</text>
+  <text x="150.0" y="152.0" text-anchor="middle" font-size="14" fill="#444">active GPUs, caps, layout</text>
+  <text x="150" y="174" text-anchor="middle" font-size="13.5" fill="#444">node power incl. host/NIC</text>
+  <text x="150" y="196" text-anchor="middle" font-size="13.5" fill="#444">M/D/1 bound u* for SLA</text>
+  <g>
+  <rect x="26" y="228" width="820" height="46" rx="5" fill="#fff2cc" stroke="#d79b00" stroke-width="1.5" />
+  <text x="436.0" y="256.2" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Step 1: Enumerate valid GPU counts N, per-GPU caps c, and P/D or DP/TP placements P</text>
+  </g>
+  </svg>
