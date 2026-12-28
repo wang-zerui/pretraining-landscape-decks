@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="872" height="295" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+
+  <rect x="16" y="20" width="840" height="252" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="36" y="50" font-size="19" font-weight="bold">Measuring Post-Training as a Horizontal Compute Shift</text>
+
+  <line x1="88" y1="224" x2="800" y2="224" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="88" y1="224" x2="88" y2="76" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="795" y="250" text-anchor="end" font-size="15">log2(Compute C)</text>
+  <text x="74" y="88" text-anchor="end" font-size="15">theta</text>
+
+  <!-- SFT ladder line -->
+  <line x1="130" y1="204" x2="730" y2="112" stroke="#666" stroke-width="3"/>
+  <circle cx="190" cy="195" r="7" fill="#666"/>
+  <circle cx="330" cy="173" r="7" fill="#666"/>
+  <circle cx="470" cy="152" r="7" fill="#666"/>
+  <circle cx="620" cy="129" r="7" fill="#666"/>
+  <text x="735" y="118" font-size="15" font-weight="bold" fill="#555">SFT line</text>
+
+  <!-- Step 2: GRPO points + vertical & horizontal shift arrows -->
+  <g data-build="2">
+    <line x1="190" y1="195" x2="190" y2="164" stroke="#0066cc" stroke-width="2" marker-end="url(#arrBlue)"/>
+    <line x1="330" y1="173" x2="330" y2="142" stroke="#0066cc" stroke-width="2" marker-end="url(#arrBlue)"/>
+    <line x1="470" y1="152" x2="470" y2="121" stroke="#0066cc" stroke-width="2" marker-end="url(#arrBlue)"/>
+    <line x1="620" y1="129" x2="620" y2="108" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+
+    <circle cx="190" cy="158" r="7" fill="#0066cc"/>
+    <circle cx="330" cy="136" r="7" fill="#0066cc"/>
+    <circle cx="470" cy="115" r="7" fill="#0066cc"/>
+    <polygon points="620,94 628,103 620,112 612,103" fill="#cc0000"/>
+    <text x="640" y="96" font-size="14" font-weight="bold" fill="#cc0000">8B early stop</text>
+
+    <line x1="130" y1="167" x2="600" y2="95" stroke="#0066cc" stroke-width="2" stroke-dasharray="6,4"/>
+    <line x1="330" y1="136" x2="510" y2="136" stroke="#2e7d32" stroke-width="3" marker-end="url(#arrGreen)"/>
+    <rect x="336" y="143" width="166" height="22" rx="3" fill="#fff" opacity="0.92"/>
+    <text x="419" y="159" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#2e7d32">compute multiplier</text>
+  </g>
+  <g data-build="2"><circle cx="260" cy="128" r="13" fill="#0066cc"/><text x="260" y="133" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text></g>
+
+</svg>

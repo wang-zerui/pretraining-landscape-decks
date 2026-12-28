@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="285pt" viewBox="0 0 872 285" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="872" height="285" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+
+  <rect x="20" y="20" width="404" height="240" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="222" y="48" text-anchor="middle" font-size="18" font-weight="bold">Normal Item (G1 / M1)</text>
+  <line x1="66" y1="210" x2="386" y2="210" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="66" y1="210" x2="66" y2="74" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M84,200 C175,196 225,96 360,82" fill="none" stroke="#2e7d32" stroke-width="3"/>
+  <text x="226" y="236" text-anchor="middle" font-size="15">Model capability theta</text>
+  <text x="366" y="138" text-anchor="end" font-size="15" font-weight="bold" fill="#2e7d32">slope b_i &gt; 0</text>
+
+  <rect x="448" y="20" width="404" height="240" rx="8" fill="#fff" stroke="#cc0000" stroke-width="2"/>
+  <text x="650" y="48" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Broken / Inverted Item (X1)</text>
+  <line x1="494" y1="210" x2="814" y2="210" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="494" y1="210" x2="494" y2="74" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M512,92 C600,104 660,180 788,200" fill="none" stroke="#cc0000" stroke-width="3"/>
+  <text x="654" y="236" text-anchor="middle" font-size="15">Model capability theta</text>
+  <rect x="590" y="88" width="210" height="46" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="695" y="116" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">X pass rate drops</text>
+
+</svg>

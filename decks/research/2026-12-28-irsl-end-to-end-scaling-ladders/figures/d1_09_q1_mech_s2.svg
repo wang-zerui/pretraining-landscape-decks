@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="872" height="295" fill="#ffffff" />
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+
+  
+  <rect x="16" y="18" width="840" height="256" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="36" y="48" font-size="19" font-weight="bold">Shared Latent Capability Axis (theta)</text>
+  <line x1="60" y1="210" x2="812" y2="210" stroke="#000" stroke-width="2" marker-end="url(#arr)" />
+  <text x="812" y="236" text-anchor="end" font-size="15" font-weight="bold">theta (skill)</text>
+
+  
+  <g opacity="0.3">
+    <circle cx="150" cy="210" r="10" fill="#f5f5f5" stroke="#000" stroke-width="1.5" />
+    <text x="150" y="242" text-anchor="middle" font-size="15">470M</text>
+    <circle cx="290" cy="210" r="10" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+    <text x="290" y="242" text-anchor="middle" font-size="15" font-weight="bold">1.2B@40 (0)</text>
+    <circle cx="440" cy="210" r="10" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+    <text x="440" y="242" text-anchor="middle" font-size="15" font-weight="bold">2.1B@40 (1)</text>
+    <circle cx="590" cy="210" r="10" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+    <text x="590" y="242" text-anchor="middle" font-size="15">4.0B</text>
+    <circle cx="715" cy="210" r="10" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+    <text x="715" y="242" text-anchor="middle" font-size="15">8B</text>
+  </g>
+
+  
+  <g>
+    <path d="M90,198 C170,196 200,82 280,76 L460,76" fill="none" stroke="#2e7d32" stroke-width="2.5" />
+    <text x="220" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">G1 (d_G1)</text>
+    <path d="M230,198 C330,196 365,86 460,76 L620,76" fill="none" stroke="#0066cc" stroke-width="2.5" />
+    <text x="395" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">M1 (d_M1)</text>
+    <path d="M410,198 C515,196 565,92 660,76 L795,76" fill="none" stroke="#d79b00" stroke-width="2.5" />
+    <text x="615" y="72" text-anchor="middle" font-size="15" font-weight="bold" fill="#b37400">C1 (d_C1)</text>
+    <line x1="205" y1="138" x2="205" y2="210" stroke="#2e7d32" stroke-width="1.2" stroke-dasharray="4,3" />
+    <line x1="382" y1="138" x2="382" y2="210" stroke="#0066cc" stroke-width="1.2" stroke-dasharray="4,3" />
+    <line x1="560" y1="138" x2="560" y2="210" stroke="#d79b00" stroke-width="1.2" stroke-dasharray="4,3" />
+  </g>
+  <g><circle cx="205" cy="138" r="13" fill="#0066cc" /><text x="205" y="143" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text></g>
+
+  
+  </svg>
