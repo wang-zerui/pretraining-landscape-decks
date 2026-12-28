@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="872" height="295" fill="#ffffff" />
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+
+  <rect x="16" y="24" width="248" height="244" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+  <text x="140" y="54" text-anchor="middle" font-size="18" font-weight="bold">Raw Pool (16 Benches)</text>
+  <text x="140" y="80" text-anchor="middle" font-size="15" fill="#444">13,036 total items</text>
+  <rect x="40" y="100" width="200" height="34" rx="5" fill="#d5e8d4" stroke="#000" stroke-width="1" />
+  <text x="140" y="122" text-anchor="middle" font-size="15">G1  GSM8K (1,000)</text>
+  <rect x="40" y="142" width="200" height="34" rx="5" fill="#dae8fc" stroke="#000" stroke-width="1" />
+  <text x="140" y="164" text-anchor="middle" font-size="15">M1  MATH-500 (500)</text>
+  <rect x="40" y="184" width="200" height="34" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5" />
+  <text x="140" y="206" text-anchor="middle" font-size="15" fill="#cc0000">X1  broken / unclear</text>
+  <text x="140" y="244" text-anchor="middle" font-size="14" fill="#555">+ MMLU-Redux (1,000)</text>
+
+  </svg>

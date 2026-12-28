@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460pt" height="300pt" viewBox="0 0 460 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="460" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+
+  <rect x="20" y="135" width="90" height="72" rx="8" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="65" y="166" text-anchor="middle" font-size="17" font-weight="bold">Prelude</text>
+  <text x="65" y="189" text-anchor="middle" font-size="14" fill="#555">L1 (once)</text>
+
+  <line x1="110" y1="171" x2="146" y2="171" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Omega loop arc -->
+  <path d="M168,132 C168,28 292,28 292,132" fill="none" stroke="#0066cc" stroke-width="3.5" marker-end="url(#arrBlue)"/>
+  <text x="230" y="42" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">repeat k times (same weights)</text>
+
+  <rect x="148" y="135" width="164" height="72" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="230" y="166" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">Shared Core</text>
+  <text x="230" y="189" text-anchor="middle" font-size="14" fill="#1F4E79">L2-L9 (MoE)</text>
+
+  <line x1="312" y1="171" x2="348" y2="171" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="350" y="135" width="90" height="72" rx="8" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="395" y="166" text-anchor="middle" font-size="17" font-weight="bold">Coda O</text>
+  <text x="395" y="189" text-anchor="middle" font-size="14" fill="#555">L10-L11</text>
+
+  <rect x="85" y="232" width="290" height="44" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+  <text x="230" y="260" text-anchor="middle" font-size="16" font-weight="bold">D(k) = 1 + 8k + 2 layers</text>
+
+</svg>
