@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="436" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Putting It Together: Zero External Fan-In Add Kernels in Transformer Backward</text>
+
+  <rect x="16" y="52" width="404" height="228" rx="8" fill="#fafafa" stroke="#000" stroke-width="1.5"/>
+  <text x="218" y="80" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">TE Attention / Projection Block</text>
+  <rect x="38" y="100" width="160" height="62" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="118" y="128" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Residual Branch</text>
+  <text x="118" y="148" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">d_res [T, H]</text>
+
+  <rect x="234" y="100" width="164" height="62" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="316" y="128" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">QKV / Proj Out</text>
+  <text x="316" y="148" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">d_qkv [T, H]</text>
+
+  <line x1="118" y1="162" x2="178" y2="200" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <line x1="316" y1="162" x2="256" y2="200" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="38" y="204" width="360" height="58" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <circle cx="60" cy="233" r="12" fill="#2e7d32"/>
+<text x="60" y="239" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+  <text x="230" y="229" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">rmsnorm_bwd_add / GEMM(C)</text>
+  <text x="230" y="250" text-anchor="middle" font-size="13.5" fill="#2e7d32">0 external residual add kernels</text>
+
+  <line x1="420" y1="166" x2="450" y2="166" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="454" y="52" width="402" height="228" rx="8" fill="#fafafa" stroke="#000" stroke-width="1.5"/>
+  <text x="655" y="80" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">MCore MoE Pre-MLP Block</text>
+  <rect x="474" y="100" width="110" height="62" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="529" y="128" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#000">Dispatch</text>
+  <text x="529" y="148" text-anchor="middle" font-size="13.5" font-family="FreeMono, Menlo, monospace" fill="#333">g0</text>
+
+  <rect x="600" y="100" width="110" height="62" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="655" y="128" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#000">Router</text>
+  <text x="655" y="148" text-anchor="middle" font-size="13.5" font-family="FreeMono, Menlo, monospace" fill="#333">g1</text>
+
+  <rect x="726" y="100" width="110" height="62" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="781" y="128" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#000">Shared</text>
+  <text x="781" y="148" text-anchor="middle" font-size="13.5" font-family="FreeMono, Menlo, monospace" fill="#333">g2</text>
+
+  <line x1="529" y1="162" x2="600" y2="200" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <line x1="655" y1="162" x2="655" y2="200" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <line x1="781" y1="162" x2="710" y2="200" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="474" y="204" width="362" height="58" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <circle cx="496" cy="233" r="12" fill="#2e7d32"/>
+<text x="496" y="239" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+  <text x="667" y="229" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">_rmsnorm_bwd_multi_read_kernel</text>
+  <text x="667" y="250" text-anchor="middle" font-size="13.5" fill="#2e7d32">0 external fan-in add kernels (+res)</text>
+
+</svg>

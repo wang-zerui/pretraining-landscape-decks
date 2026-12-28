@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="330pt" viewBox="0 0 872 330" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <text x="436" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Mechanism 1: Persistent 2D-UB Tiled Triton kv_round (_triton_kernels_asc.py)</text>
+
+  
+  <g>
+    <rect x="16" y="48" width="262" height="262" rx="8" fill="#fff2cc" stroke="#000" stroke-width="3" />
+    <circle cx="36" cy="70" r="12" fill="#000" />
+<text x="36" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+    <text x="156" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Query Chip &amp; Tile</text>
+    <text x="147" y="112" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000">_get_num_vector_cores()</text>
+    <text x="147" y="138" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000">_get_ubuf_size_bytes()</text>
+    <rect x="32" y="158" width="230" height="134" rx="6" fill="#fff" stroke="#000" stroke-width="1" />
+    <text x="147" y="184" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">_select_groups_per_tile</text>
+    <text x="147" y="210" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">192KiB FP8: 2048/1024</text>
+    <text x="147" y="234" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">192KiB FP4: 1024/512</text>
+    <text x="147" y="258" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">UB &gt; 192KiB (950):</text>
+    <text x="147" y="280" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">up to 4096 / 8192 elems</text>
+  </g>
+
+  
+  </svg>

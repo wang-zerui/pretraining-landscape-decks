@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="436" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Putting It Together: One 40L DeepSeek-V4.1 Layer on 64x Ascend 950DT</text>
+
+  <rect x="16" y="52" width="150" height="190" rx="6" fill="#e1d5e7" stroke="#000" stroke-width="1.5"/>
+  <circle cx="36" cy="74" r="12" fill="#000"/>
+<text x="36" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+  <text x="91" y="106" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Packed Input</text>
+  <text x="91" y="136" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">_unit_stride</text>
+  <text x="91" y="158" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">SequenceShard</text>
+  <text x="91" y="182" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">CP=16 | emb=128</text>
+  <text x="91" y="216" text-anchor="middle" font-size="14" fill="#0066cc">Engram + mHC</text>
+
+  <line x1="166" y1="147" x2="196" y2="147" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="200" y="52" width="210" height="190" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <circle cx="220" cy="74" r="12" fill="#000"/>
+<text x="220" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+  <text x="305" y="106" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">DSA + kv_round</text>
+  <text x="305" y="136" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">CANN RoPE + Indexer</text>
+  <text x="305" y="160" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">sparse_flash_mla</text>
+  <text x="305" y="186" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">Triton 2D-UB kv_round</text>
+  <text x="305" y="216" text-anchor="middle" font-size="14" fill="#2e7d32">FP8 win + FP4 idx</text>
+
+  <line x1="410" y1="147" x2="440" y2="147" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="444" y="52" width="210" height="190" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <circle cx="464" cy="74" r="12" fill="#000"/>
+<text x="464" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+  <text x="549" y="106" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">QAT Linear / MoE</text>
+  <text x="549" y="136" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">TileLang moe_router</text>
+  <text x="549" y="160" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">quant_asc (FP8/FP4)</text>
+  <text x="549" y="186" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">32B-DMA UB tiles</text>
+  <text x="549" y="216" text-anchor="middle" font-size="14" fill="#2e7d32">EP=32 fused_npu</text>
+
+  <line x1="654" y1="147" x2="684" y2="147" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="688" y="52" width="168" height="190" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="772" y="106" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Loss &amp; Export</text>
+  <text x="772" y="136" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">chunk_loss CE</text>
+  <text x="772" y="162" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">Muon optimizer</text>
+  <text x="772" y="188" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">HF FP4/FP8</text>
+  <text x="772" y="216" text-anchor="middle" font-size="14" fill="#000">Flat 76.75 GiB</text>
+
+  <rect x="16" y="256" width="840" height="40" rx="6" fill="#fafafa" stroke="#000" stroke-width="1"/>
+  <text x="436" y="282" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Bitwise parity vs eager/CPU across kv_round, TileLang QAT, mHC, and CANN DSA tests</text>
+
+</svg>

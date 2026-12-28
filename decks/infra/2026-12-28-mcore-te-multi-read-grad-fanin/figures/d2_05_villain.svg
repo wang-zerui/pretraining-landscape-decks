@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="436" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Structural Villain: Consumer-Blind Autograd Fan-Out</text>
+
+  <rect x="16" y="52" width="404" height="226" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="218" y="82" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">What Autograd Assumes</text>
+  <rect x="38" y="102" width="360" height="72" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="218" y="132" text-anchor="middle" font-size="16" fill="#000">Node produces ONE tensor Y</text>
+  <text x="218" y="156" text-anchor="middle" font-size="14" fill="#444">All consumers share one backward edge</text>
+  <rect x="38" y="190" width="360" height="68" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="218" y="220" text-anchor="middle" font-size="16" fill="#000">Autograd sums all consumer grads</text>
+  <text x="218" y="242" text-anchor="middle" font-size="14" fill="#cc0000">BEFORE producer backward runs</text>
+
+  <line x1="420" y1="165" x2="462" y2="165" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="466" y="52" width="390" height="226" rx="8" fill="#fff" stroke="#cc0000" stroke-width="2"/>
+  <text x="661" y="82" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">The Memory-Bound Tax</text>
+  <rect x="488" y="102" width="346" height="72" rx="6" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="661" y="132" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000" paint-order="stroke" stroke="#fff" stroke-width="4">2-3 separate [T, H] elementwise adds</text>
+  <text x="661" y="156" text-anchor="middle" font-size="14" fill="#000" paint-order="stroke" stroke="#fff" stroke-width="4">Write sum to HBM, then norm_bwd re-reads it</text>
+  <rect x="488" y="190" width="346" height="68" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="661" y="220" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Yet norm_bwd &amp; dgrad GEMM</text>
+  <text x="661" y="242" text-anchor="middle" font-size="14" fill="#000">ALREADY touch every [T, H] element!</text>
+
+</svg>

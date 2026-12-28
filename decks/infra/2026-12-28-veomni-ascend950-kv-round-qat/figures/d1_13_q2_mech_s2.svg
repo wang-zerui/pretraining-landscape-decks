@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="330pt" viewBox="0 0 872 330" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <text x="436" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Mechanism 2: TileLang Ascend QAT with DMA-Aligned UB &amp; Bitwise Amax (quant_asc.py)</text>
+
+  
+  <g opacity="0.3">
+    <rect x="16" y="48" width="408" height="262" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+    <circle cx="38" cy="70" r="12" fill="#000" />
+<text x="38" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+    <text x="230" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">DMA-Aligned UB Tiling</text>
+    <rect x="34" y="98" width="372" height="58" rx="6" fill="#fff" stroke="#000" stroke-width="1" />
+    <text x="220" y="122" text-anchor="middle" font-size="15" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#000">quant.py -&gt; quant_cuda / quant_asc</text>
+    <text x="220" y="144" text-anchor="middle" font-size="14" fill="#444">Lazy facade avoids NPU/CUDA import clash</text>
+    <rect x="34" y="170" width="372" height="122" rx="6" fill="#ffe6cc" stroke="#000" stroke-width="1" />
+    <text x="220" y="196" text-anchor="middle" font-size="15" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#000">_select_row_tile_groups()</text>
+    <text x="220" y="220" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#000">_ROW_UB_BUDGET = 32 KiB</text>
+    <text x="220" y="244" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#000">_BLOCK_UB_BUDGET = 96 KiB</text>
+    <text x="220" y="272" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">Fast T.copy DMA when bytes % 32 == 0</text>
+  </g>
+
+  
+  <g>
+    <line x1="424" y1="179" x2="462" y2="179" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)" />
+    <rect x="466" y="48" width="390" height="262" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="3.5" />
+    <circle cx="488" cy="70" r="12" fill="#2e7d32" />
+<text x="488" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+    <text x="670" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Bitwise NaN-Safe Vector Kernel</text>
+    <rect x="484" y="98" width="354" height="86" rx="6" fill="#fff" stroke="#000" stroke-width="1" />
+    <text x="661" y="124" text-anchor="middle" font-size="15" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#000">_abs_fp32_bits() &amp; 0x7FFFFFFF</text>
+    <text x="661" y="148" text-anchor="middle" font-size="14" fill="#333">IEEE-754 positive mags order as uint32</text>
+    <text x="661" y="170" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#2e7d32">NaN &gt; 0x7F800000 -&gt; T.max propagates NaN</text>
+    <rect x="484" y="198" width="354" height="94" rx="6" fill="#fff" stroke="#000" stroke-width="1" />
+    <text x="661" y="224" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Fused E8M0 Scale + Cast in T.SimtVF</text>
+    <text x="661" y="248" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">act_quant / fp8_weight_quant (128x128)</text>
+    <text x="661" y="272" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">fp4_act_quant -&gt; packed float4_e2m1fn_x2</text>
+  </g>
+
+</svg>

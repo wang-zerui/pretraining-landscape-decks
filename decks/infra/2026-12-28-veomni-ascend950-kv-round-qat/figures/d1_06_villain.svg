@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="436" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Structural Villain: Three Hardware-Hostile Mismatches in GPU-Ported Stacks</text>
+
+  <rect x="16" y="52" width="268" height="238" rx="8" fill="#fff" stroke="#cc0000" stroke-width="2"/>
+  <rect x="16" y="52" width="268" height="42" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="150" y="79" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">1. UB-Blind Tile Sizing</text>
+  <text x="150" y="130" text-anchor="middle" font-size="16" fill="#000">Hardcoded CUDA block sizes</text>
+  <text x="150" y="156" text-anchor="middle" font-size="16" fill="#000">ignore chip ubuf_size</text>
+  <rect x="34" y="186" width="232" height="84" rx="6" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="150" y="224" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000" paint-order="stroke" stroke="#fff" stroke-width="4">192 KiB spill OR</text>
+  <text x="150" y="248" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000" paint-order="stroke" stroke="#fff" stroke-width="4">under-sized on 950</text>
+
+  <rect x="302" y="52" width="268" height="238" rx="8" fill="#fff" stroke="#cc0000" stroke-width="2"/>
+  <rect x="302" y="52" width="268" height="42" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="436" y="79" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">2. Unaligned QAT &amp; NaN</text>
+  <text x="436" y="130" text-anchor="middle" font-size="16" fill="#000">Non-32B DMA bursts stall</text>
+  <text x="436" y="156" text-anchor="middle" font-size="16" fill="#000">Float max drops NaNs</text>
+  <rect x="320" y="186" width="232" height="84" rx="6" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="436" y="224" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000" paint-order="stroke" stroke="#fff" stroke-width="4">Slow elementwise</text>
+  <text x="436" y="248" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000" paint-order="stroke" stroke="#fff" stroke-width="4">scalar fallback</text>
+
+  <rect x="588" y="52" width="268" height="238" rx="8" fill="#fff" stroke="#cc0000" stroke-width="2"/>
+  <rect x="588" y="52" width="268" height="42" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="722" y="79" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">3. Unstamped Packed Slices</text>
+  <text x="722" y="130" text-anchor="middle" font-size="16" fill="#000">Packed position_ids lack</text>
+  <text x="722" y="156" text-anchor="middle" font-size="16" fill="#000">_unit_stride_slices flag</text>
+  <rect x="606" y="186" width="232" height="84" rx="6" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="722" y="224" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000" paint-order="stroke" stroke="#fff" stroke-width="4">CANN DSA silently</text>
+  <text x="722" y="248" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000" paint-order="stroke" stroke="#fff" stroke-width="4">falls back to eager</text>
+
+</svg>

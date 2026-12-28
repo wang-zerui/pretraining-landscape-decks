@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="330pt" viewBox="0 0 872 330" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <text x="436" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Mechanism 1: Persistent 2D-UB Tiled Triton kv_round (_triton_kernels_asc.py)</text>
+
+  
+  <g opacity="0.3">
+    <rect x="16" y="48" width="262" height="262" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+    <circle cx="36" cy="70" r="12" fill="#000" />
+<text x="36" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+    <text x="156" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Query Chip &amp; Tile</text>
+    <text x="147" y="112" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000">_get_num_vector_cores()</text>
+    <text x="147" y="138" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000">_get_ubuf_size_bytes()</text>
+    <rect x="32" y="158" width="230" height="134" rx="6" fill="#fff" stroke="#000" stroke-width="1" />
+    <text x="147" y="184" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">_select_groups_per_tile</text>
+    <text x="147" y="210" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">192KiB FP8: 2048/1024</text>
+    <text x="147" y="234" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">192KiB FP4: 1024/512</text>
+    <text x="147" y="258" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">UB &gt; 192KiB (950):</text>
+    <text x="147" y="280" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">up to 4096 / 8192 elems</text>
+  </g>
+
+  
+  <g opacity="0.3">
+    <line x1="278" y1="179" x2="306" y2="179" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)" />
+    <rect x="310" y="48" width="256" height="262" rx="8" fill="#dae8fc" stroke="#000" stroke-width="1.5" />
+    <circle cx="330" cy="70" r="12" fill="#0066cc" />
+<text x="330" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+    <text x="448" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Persistent Core Grid</text>
+    <text x="438" y="112" text-anchor="middle" font-size="15" font-family="FreeMono, Menlo, monospace" fill="#000">grid = (min(tiles, N_VC),)</text>
+    <rect x="326" y="132" width="224" height="74" rx="6" fill="#fff" stroke="#000" stroke-width="1" />
+    <text x="438" y="158" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">2D UB Tile [GROUPS x BLK]</text>
+    <text x="438" y="182" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">IS_CONTIGUOUS fast offset</text>
+    <text x="438" y="200" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">or strided (row, col_blk)</text>
+    <rect x="326" y="218" width="224" height="74" rx="6" fill="#ffe6cc" stroke="#000" stroke-width="1" />
+    <text x="438" y="246" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">multibuffer=True</text>
+    <text x="438" y="272" text-anchor="middle" font-size="14" fill="#333">Overlaps DMA &amp; vector loop</text>
+  </g>
+
+  
+  <g>
+    <line x1="566" y1="179" x2="594" y2="179" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)" />
+    <rect x="598" y="48" width="258" height="262" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="3.5" />
+    <circle cx="618" cy="70" r="12" fill="#2e7d32" />
+<text x="618" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+    <text x="736" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Bitwise Round-Trip</text>
+    <rect x="614" y="100" width="226" height="90" rx="6" fill="#fff" stroke="#000" stroke-width="1" />
+    <text x="727" y="126" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">FP8 / UE8M0 Scale</text>
+    <text x="727" y="150" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">ceil_pow2(amax/448)</text>
+    <text x="727" y="174" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">_triton_round_e4m3_bits</text>
+    <rect x="614" y="204" width="226" height="88" rx="6" fill="#fff" stroke="#000" stroke-width="1" />
+    <text x="727" y="230" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">FP4 E2M1 + Scale</text>
+    <text x="727" y="254" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#333">E4M3 or UE8M0 scale</text>
+    <text x="727" y="278" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#2e7d32">Exact -0.0 &amp; RNE grid</text>
+  </g>
+
+</svg>

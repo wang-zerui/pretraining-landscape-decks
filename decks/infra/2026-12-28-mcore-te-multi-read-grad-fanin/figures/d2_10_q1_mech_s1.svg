@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="330pt" viewBox="0 0 872 330" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <text x="436" y="26" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Mechanism 1: _MultiReadRMSNorm + _rmsnorm_bwd_multi_read_kernel (MCore #9522)</text>
+
+  
+  <g>
+    <rect x="16" y="48" width="268" height="262" rx="8" fill="#fff2cc" stroke="#000" stroke-width="3" />
+    <circle cx="36" cy="70" r="12" fill="#000" />
+<text x="36" y="76" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+    <text x="158" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">1 Storage, N Views (Fwd)</text>
+    <text x="150" y="108" text-anchor="middle" font-size="14.5" font-family="FreeMono, Menlo, monospace" fill="#000">_rmsnorm_fwd_kernel(x)</text>
+    <rect x="34" y="124" width="232" height="72" rx="6" fill="#fff" stroke="#000" stroke-width="1" />
+    <text x="150" y="150" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">One Y Tensor in HBM</text>
+    <text x="150" y="176" text-anchor="middle" font-size="14" font-family="FreeMono, Menlo, monospace" fill="#0066cc">y.view() x num_reads (2|3)</text>
+    <rect x="34" y="208" width="232" height="84" rx="6" fill="#ffe6cc" stroke="#000" stroke-width="1" />
+    <text x="150" y="234" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#000">Separate MoELayer Inputs</text>
+    <text x="150" y="258" text-anchor="middle" font-size="13.5" font-family="FreeMono, Menlo, monospace" fill="#333">router_input, shared_input</text>
+    <text x="150" y="280" text-anchor="middle" font-size="13.5" font-family="FreeMono, Menlo, monospace" fill="#333">(+ residual view of X)</text>
+  </g>
+
+  
+  </svg>
