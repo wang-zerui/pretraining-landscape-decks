@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="436" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Evaluation Boundaries &amp; Fallback Paths</text>
+
+  <rect x="16" y="50" width="268" height="220" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="150" y="80" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Triton kv_round</text>
+  <text x="150" y="116" text-anchor="middle" font-size="15" fill="#333">Transposed out fallback</text>
+  <text x="150" y="144" text-anchor="middle" font-size="15" fill="#333">192 KiB cap: 512-2048 elems</text>
+  <text x="150" y="172" text-anchor="middle" font-size="15" fill="#333">950PR microbench only</text>
+  <text x="150" y="204" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">No 910B/C timing disclosed</text>
+
+  <rect x="302" y="50" width="268" height="220" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="80" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">TileLang QAT &amp; Stage-1</text>
+  <text x="436" y="116" text-anchor="middle" font-size="15" fill="#333">Unaligned DMA -&gt; elementwise</text>
+  <text x="436" y="144" text-anchor="middle" font-size="15" fill="#333">engram_gate: hc=4, H%128==0</text>
+  <text x="436" y="172" text-anchor="middle" font-size="15" fill="#333">5-step QAT E2E only</text>
+  <text x="436" y="204" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">No isolated QAT TFLOPS</text>
+
+  <rect x="588" y="50" width="268" height="220" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="722" y="80" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Model &amp; Runtime Scope</text>
+  <text x="722" y="116" text-anchor="middle" font-size="15" fill="#333">SFT / RL training + export</text>
+  <text x="722" y="144" text-anchor="middle" font-size="15" fill="#333">Non-unit-stride -&gt; eager DSA</text>
+  <text x="722" y="172" text-anchor="middle" font-size="15" fill="#333">No step-time vs GPU 64x</text>
+  <text x="722" y="204" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">No generation graph yet</text>
+
+</svg>

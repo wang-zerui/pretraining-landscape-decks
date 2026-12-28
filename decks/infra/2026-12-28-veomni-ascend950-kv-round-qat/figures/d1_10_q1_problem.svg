@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="328" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="46" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Quest 1 Problem: kv_round Constraints</text>
+
+  <rect x="38" y="70" width="404" height="72" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="98" text-anchor="middle" font-size="14.5" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#000">K_win (FP8, blk=32/64) &amp; K_idxQ (FP4, blk=32)</text>
+  <text x="240" y="122" text-anchor="middle" font-size="15" fill="#444">Contiguous OR non-contiguous strided slice</text>
+
+  <rect x="38" y="160" width="192" height="162" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="134" y="190" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">UB Limit Trap</text>
+  <text x="134" y="222" text-anchor="middle" font-size="15" fill="#000">multibuffer=True</text>
+  <text x="134" y="246" text-anchor="middle" font-size="15" fill="#000">doubles UB footprint</text>
+  <text x="134" y="274" text-anchor="middle" font-size="15" fill="#cc0000">910B/C = 192 KiB</text>
+  <text x="134" y="298" text-anchor="middle" font-size="15" fill="#000">950 = larger UB</text>
+
+  <rect x="250" y="160" width="192" height="162" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="346" y="190" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Bitwise Parity</text>
+  <text x="346" y="222" text-anchor="middle" font-size="15" fill="#000">Must match CPU</text>
+  <text x="346" y="246" text-anchor="middle" font-size="15" fill="#000">e4m3 / ue8m0 bits</text>
+  <text x="346" y="274" text-anchor="middle" font-size="15" fill="#cc0000">Preserve -0.0 signbit</text>
+  <text x="346" y="298" text-anchor="middle" font-size="15" fill="#000">&amp; NaN propagation</text>
+
+</svg>

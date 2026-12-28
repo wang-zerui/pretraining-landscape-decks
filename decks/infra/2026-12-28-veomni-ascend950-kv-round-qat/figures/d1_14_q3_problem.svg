@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="328" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="46" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Quest 3 Problem: Packed DSA &amp; Ops</text>
+
+  <rect x="38" y="72" width="404" height="68" rx="6" fill="#e1d5e7" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="100" text-anchor="middle" font-size="16" font-weight="bold" font-family="FreeMono, Menlo, monospace" fill="#000">Packed pos_ids [0..3071 | 0..5119]</text>
+  <text x="240" y="124" text-anchor="middle" font-size="14" fill="#333">Under CP=16, gathered across ranks</text>
+
+  <line x1="240" y1="140" x2="240" y2="180" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="38" y="184" width="404" height="64" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="240" y="212" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">No _unit_stride_slices Flag</text>
+  <text x="240" y="236" text-anchor="middle" font-size="15" fill="#000">CANN indexer &amp; MLA fall back to eager!</text>
+
+  <rect x="38" y="264" width="404" height="62" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="292" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Plus GPU-only mHC, SwiGLU, Engram, Router</text>
+  <text x="240" y="314" text-anchor="middle" font-size="14" fill="#666">Missing Ascend 950 TileKernels bindings</text>
+
+</svg>
