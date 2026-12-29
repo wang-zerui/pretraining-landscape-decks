@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="328" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="46" font-size="20" font-weight="bold">Suitor 1: SDMA All-Gather Only</text>
+
+  <rect x="32" y="74" width="416" height="96" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="240" y="106" text-anchor="middle" font-size="18" font-weight="bold" fill="#2E7D32">All-Gather (Forward &amp; Backward)</text>
+  <text x="240" y="134" text-anchor="middle" font-size="15" fill="#333">Uses SymmMemAllGather -&gt; Copy Engine</text>
+  <text x="240" y="156" text-anchor="middle" font-size="14" fill="#2E7D32">Zero CU CTAs, bit-identical</text>
+
+  <rect x="32" y="192" width="416" height="130" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="240" y="226" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Reduce-Scatter Left on RCCL CUs</text>
+  <text x="240" y="256" text-anchor="middle" font-size="15" fill="#333">Backward gradient reduce-scatter still</text>
+  <text x="240" y="280" text-anchor="middle" font-size="15" fill="#cc0000">launches RCCL compute kernels</text>
+  <text x="240" y="306" text-anchor="middle" font-size="14" fill="#cc0000">Leaves half of FSDP2 traffic on CUs</text>
+
+</svg>

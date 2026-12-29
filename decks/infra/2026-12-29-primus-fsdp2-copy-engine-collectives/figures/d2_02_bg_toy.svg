@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="18" width="412" height="324" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="34" y="48" font-size="20" font-weight="bold">FSDP2 Model Hierarchy (58 Units)</text>
+
+  <rect x="34" y="70" width="376" height="58" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="222" y="96" text-anchor="middle" font-size="17" font-weight="bold">root FSDPState (_lazy_init)</text>
+  <text x="222" y="118" text-anchor="middle" font-size="14" fill="#555">Keeps root collectives on RCCL kernels</text>
+
+  <rect x="34" y="150" width="176" height="72" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="122" y="180" text-anchor="middle" font-size="17" font-weight="bold">Unit U1 (Block 0)</text>
+  <text x="122" y="206" text-anchor="middle" font-size="14" fill="#333">1 param group (BF16)</text>
+
+  <rect x="234" y="150" width="176" height="72" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="322" y="180" text-anchor="middle" font-size="17" font-weight="bold">Unit U2..U57</text>
+  <text x="322" y="206" text-anchor="middle" font-size="14" fill="#333">all_gather + reduce_scatter</text>
+
+  <path d="M150,128 L122,146" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M294,128 L322,146" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="34" y="246" width="376" height="74" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="222" y="276" text-anchor="middle" font-size="17" font-weight="bold">1-Node 8x MI355X (Rank 0 .. Rank 7)</text>
+  <text x="222" y="302" text-anchor="middle" font-size="15" fill="#333">xGMI fabric + symm_mem pool + HIP queues</text>
+
+  <rect x="448" y="18" width="408" height="324" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="466" y="48" font-size="20" font-weight="bold">Per-GPU Engines on Rank r</text>
+
+  <rect x="466" y="74" width="372" height="106" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="652" y="106" text-anchor="middle" font-size="18" font-weight="bold">Compute Units (CUs)</text>
+  <text x="652" y="136" text-anchor="middle" font-size="15" fill="#333">FLUX.1-schnell BF16 GEMMs &amp; Attention</text>
+  <text x="652" y="162" text-anchor="middle" font-size="15" fill="#cc0000" font-weight="bold">Also runs RCCL kernel CTAs by default</text>
+
+  <rect x="466" y="206" width="372" height="114" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="652" y="238" text-anchor="middle" font-size="18" font-weight="bold">Hardware Copy Engines (SDMA)</text>
+  <text x="652" y="268" text-anchor="middle" font-size="15" fill="#2E7D32" font-weight="bold">Zero-CTA peer copies (NCCL_CTA_POLICY=2)</text>
+  <text x="652" y="294" text-anchor="middle" font-size="15" fill="#333">Needs symm_mem + TORCH_DIST_USE_NCCL2=1</text>
+
+</svg>

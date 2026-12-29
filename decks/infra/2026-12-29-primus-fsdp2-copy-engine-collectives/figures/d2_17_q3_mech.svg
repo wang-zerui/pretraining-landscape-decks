@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="36" y="48" font-size="20" font-weight="bold">Single-Staging-Buffer Reduce-Scatter (ce_reduce_scatter.py)</text>
+
+  <!-- Step 1: Wait event + grow uint8 symm_mem staging + all_to_all_single -->
+  <rect x="36" y="74" width="250" height="106" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5" data-dim-after="2"/>
+  <text x="161" y="104" text-anchor="middle" font-size="17" font-weight="bold" data-dim-after="2">1. Guarded _staging</text>
+  <text x="161" y="132" text-anchor="middle" font-size="14" fill="#333" data-dim-after="2">wait_event(_staging_free)</text>
+  <text x="161" y="156" text-anchor="middle" font-size="14" fill="#0066cc" data-dim-after="2">1 symm_mem uint8 buf/PG</text>
+
+  <!-- Step 2: SDMA all_to_all_single -->
+  <g data-build="2" data-dim-after="2">
+    <path d="M288,127 L338,127" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+    <g ><circle cx="313" cy="127" r="12" fill="#0066cc"/><text x="313" y="133" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text></g>
+    <rect x="342" y="74" width="236" height="106" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="2"/>
+    <text x="460" y="104" text-anchor="middle" font-size="17" font-weight="bold" fill="#2E7D32">2. SDMA All-to-All</text>
+    <text x="460" y="132" text-anchor="middle" font-size="14" fill="#333">all_to_all_single(staging, in)</text>
+    <text x="460" y="156" text-anchor="middle" font-size="14" fill="#2E7D32">Copies rank chunks via CE</text>
+  </g>
+
+  <!-- Step 3: Local FP32 reduction into ordinary output_tensor + record event -->
+  <g data-build="3">
+    <path d="M580,127 L624,127" fill="none" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+    <rect x="628" y="74" width="208" height="106" rx="6" fill="#fff2cc" stroke="#000" stroke-width="2"/>
+    <text x="732" y="104" text-anchor="middle" font-size="17" font-weight="bold">3. FP32 Reduce -&gt; Out</text>
+    <text x="732" y="132" text-anchor="middle" font-size="14" fill="#333">mean / sum / premul_sum</text>
+    <text x="732" y="156" text-anchor="middle" font-size="14" fill="#2E7D32">Rounds once; record event</text>
+  </g>
+
+  <rect x="36" y="202" width="800" height="60" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="228" text-anchor="middle" font-size="15" font-weight="bold">output_tensor stays ordinary memory (no FD leak); staging.record_stream(stream) guards growth</text>
+  <text x="436" y="250" text-anchor="middle" font-size="14" fill="#555">Async calls &amp; other ops fall back to RCCL; debug_check_calls validates against RCCL</text>
+
+</svg>

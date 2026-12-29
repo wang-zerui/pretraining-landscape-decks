@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="258" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="36" y="48" font-size="20" font-weight="bold">Structural Culprits: CU-Contending Kernels &amp; Fragile Symm-Mem Setup</text>
+
+  <rect x="36" y="72" width="250" height="176" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="161" y="104" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">1. Compute-CTA RCCL</text>
+  <text x="161" y="136" text-anchor="middle" font-size="15" fill="#333">AG + RS steal GPU CUs</text>
+  <text x="161" y="166" text-anchor="middle" font-size="15" fill="#333">Legacy ProcessGroupNCCL</text>
+  <text x="161" y="196" text-anchor="middle" font-size="15" fill="#cc0000">blocks symm_mem export</text>
+
+  <rect x="311" y="72" width="250" height="176" rx="6" fill="#ffe6cc" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="104" text-anchor="middle" font-size="18" font-weight="bold">2. Output-Owner Trap</text>
+  <text x="436" y="136" text-anchor="middle" font-size="15" fill="#333">RS output becomes .grad</text>
+  <text x="436" y="166" text-anchor="middle" font-size="15" fill="#333">Allocating in symm_pool</text>
+  <text x="436" y="196" text-anchor="middle" font-size="15" fill="#cc0000">leaks per-unit cuMem FDs</text>
+
+  <rect x="586" y="72" width="250" height="176" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="711" y="104" text-anchor="middle" font-size="18" font-weight="bold">3. Rank &amp; Queue Skew</text>
+  <text x="711" y="136" text-anchor="middle" font-size="15" fill="#333">One unready rank hangs</text>
+  <text x="711" y="166" text-anchor="middle" font-size="15" fill="#333">GPU_MAX_HW_QUEUES=2</text>
+  <text x="711" y="196" text-anchor="middle" font-size="15" fill="#cc0000">stalls compute behind CE</text>
+
+</svg>
