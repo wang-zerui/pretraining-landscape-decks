@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="328" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="46" font-size="20" font-weight="bold">Suitor 2: Queue Without Recycling</text>
+
+  <rect x="32" y="72" width="416" height="68" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="100" text-anchor="middle" font-size="17" font-weight="bold">L0.fc2 asks symm_pool for B_fc2</text>
+  <text x="240" y="124" text-anchor="middle" font-size="15" fill="#444">L1.fc2 still queued -> has_free() is False</text>
+
+  <path d="M140,142 L140,188" fill="none" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <path d="M340,142 L340,188" fill="none" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="32" y="192" width="196" height="128" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="130" y="222" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Option A: Drain</text>
+  <text x="130" y="250" text-anchor="middle" font-size="15" fill="#333">_drain_own_rs()</text>
+  <text x="130" y="274" text-anchor="middle" font-size="15" fill="#cc0000">Flushes entire queue</text>
+  <text x="130" y="298" text-anchor="middle" font-size="15" fill="#cc0000">Kills overlap</text>
+
+  <rect x="252" y="192" width="196" height="128" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="350" y="222" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Option B: Alloc New</text>
+  <text x="350" y="250" text-anchor="middle" font-size="15" fill="#333">symm_pool grows</text>
+  <text x="350" y="274" text-anchor="middle" font-size="15" fill="#cc0000">Pool never shrinks</text>
+  <text x="350" y="298" text-anchor="middle" font-size="15" fill="#cc0000">Permanent HBM leak</text>
+
+</svg>

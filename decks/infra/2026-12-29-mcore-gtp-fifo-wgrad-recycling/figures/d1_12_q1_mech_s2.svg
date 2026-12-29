@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  
+  <rect x="16" y="16" width="840" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="36" y="48" font-size="20" font-weight="bold">Bounded FIFO Queue: _INFLIGHT_WGRAD_RS[dense]</text>
+
+  <g id="q_boxes">
+    <rect x="36" y="74" width="150" height="62" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5" />
+    <text x="111" y="104" text-anchor="middle" font-size="17" font-weight="bold">0: L1.fc2</text>
+    <text x="111" y="126" text-anchor="middle" font-size="14" fill="#333">oldest in FIFO</text>
+
+    <rect x="198" y="74" width="150" height="62" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5" />
+    <text x="273" y="104" text-anchor="middle" font-size="17" font-weight="bold">1: L1.fc1</text>
+    <text x="273" y="126" text-anchor="middle" font-size="14" fill="#333">in flight</text>
+
+    <rect x="360" y="74" width="150" height="62" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+    <text x="435" y="104" text-anchor="middle" font-size="17" font-weight="bold">2: L1.proj</text>
+    <text x="435" y="126" text-anchor="middle" font-size="14" fill="#333">in flight</text>
+
+    <rect x="522" y="74" width="150" height="62" rx="6" fill="#e1d5e7" stroke="#000" stroke-width="1.5" />
+    <text x="597" y="104" text-anchor="middle" font-size="17" font-weight="bold">3: L1.qkv</text>
+    <text x="597" y="126" text-anchor="middle" font-size="14" fill="#333">in flight</text>
+  </g>
+
+  
+  <g>
+    <rect x="688" y="74" width="148" height="62" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2.5" />
+    <text x="762" y="104" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">4: L0.fc2</text>
+    <text x="762" y="126" text-anchor="middle" font-size="14" fill="#0066cc">len=5 &gt; depth=4</text>
+    <g><circle cx="688" cy="74" r="12" fill="#0066cc" /><text x="688" y="80" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text></g>
+  </g>
+
+  
+  </svg>

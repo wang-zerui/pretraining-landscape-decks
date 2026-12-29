@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="36" y="48" font-size="20" font-weight="bold">Problem 2: Full symm_pool Blocks Depth-4 Overlap</text>
+
+  <rect x="36" y="74" width="230" height="106" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="151" y="106" text-anchor="middle" font-size="18" font-weight="bold">L0.fc2 Checkout</text>
+  <text x="151" y="134" text-anchor="middle" font-size="15" fill="#333">Needs [H, 4H] send buf</text>
+  <text x="151" y="160" text-anchor="middle" font-size="15" fill="#cc0000" font-weight="bold">has_free() == False</text>
+
+  <path d="M268,127 L328,127" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="332" y="74" width="250" height="106" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="457" y="106" text-anchor="middle" font-size="18" font-weight="bold">symm_pool State</text>
+  <text x="457" y="134" text-anchor="middle" font-size="15" fill="#333">B_fc2 held by L1.fc2</text>
+  <text x="457" y="160" text-anchor="middle" font-size="15" fill="#555">(still queued in FIFO)</text>
+
+  <path d="M584,127 L644,127" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="648" y="74" width="188" height="106" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="742" y="106" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Fallback Fails</text>
+  <text x="742" y="134" text-anchor="middle" font-size="15" fill="#cc0000">Drain stalls CPU/GPU</text>
+  <text x="742" y="160" text-anchor="middle" font-size="15" fill="#cc0000">or pool grows forever</text>
+
+  <rect x="36" y="204" width="800" height="58" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="239" text-anchor="middle" font-size="16" font-weight="bold">Note: L1.fc2's NCCL RS already finished on the wire, only its CPU queue pop was deferred</text>
+
+</svg>

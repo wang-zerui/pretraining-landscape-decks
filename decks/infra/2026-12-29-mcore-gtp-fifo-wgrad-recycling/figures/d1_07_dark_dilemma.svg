@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="406" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="34" y="48" font-size="20" font-weight="bold" fill="#cc0000">(a) Keep Lag-1 Fence (d = 1)</text>
+  <rect x="34" y="72" width="110" height="44" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="89" y="100" text-anchor="middle" font-size="16">fc2 wgrad</text>
+  <rect x="150" y="72" width="90" height="44" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="195" y="100" text-anchor="middle" font-size="16">fc1</text>
+  <rect x="246" y="72" width="156" height="44" rx="5" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="2"/>
+  <text x="324" y="100" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">STALL on fc2 RS</text>
+  <rect x="34" y="142" width="368" height="122" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="218" y="182" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Zero extra HBM</text>
+  <text x="218" y="216" text-anchor="middle" font-size="16" fill="#333">Every RS exceeding 1 GEMM</text>
+  <text x="218" y="242" text-anchor="middle" font-size="16" fill="#cc0000">exposes RDMA tail on critical path</text>
+
+  <rect x="450" y="16" width="406" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="468" y="48" font-size="20" font-weight="bold" fill="#cc0000">(b) Deepen Uniformly (d = 4..16)</text>
+  <rect x="468" y="72" width="84" height="44" rx="5" fill="#ffe6cc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="510" y="100" text-anchor="middle" font-size="15">MoE d0</text>
+  <rect x="560" y="72" width="84" height="44" rx="5" fill="#ffe6cc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="602" y="100" text-anchor="middle" font-size="15">MoE d1</text>
+  <rect x="652" y="72" width="84" height="44" rx="5" fill="#ffe6cc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="694" y="100" text-anchor="middle" font-size="15">MoE d2</text>
+  <rect x="744" y="72" width="92" height="44" rx="5" fill="#ffe6cc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="790" y="100" text-anchor="middle" font-size="15">MoE d3..</text>
+  <rect x="468" y="142" width="368" height="122" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="652" y="182" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Linear HBM Explosion</text>
+  <text x="652" y="216" text-anchor="middle" font-size="16" fill="#333">Identical MoE shapes accumulate</text>
+  <text x="652" y="242" text-anchor="middle" font-size="16" fill="#cc0000">Non-recycled symm_pool bloats</text>
+
+</svg>
