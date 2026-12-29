@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="290" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="20" y="18" width="832" height="254" rx="10" fill="#fff5f5" stroke="#cc0000" stroke-width="2"/>
+  <text x="436" y="50" text-anchor="middle" font-size="20" font-weight="bold" fill="#cc0000">Structural Villain: Scale-Blind Fixed Updates Under Growing Weights</text>
+
+  <rect x="46" y="80" width="242" height="106" rx="8" fill="#ffffff" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="167" y="110" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Muon Fixes ||dW||</text>
+  <text x="167" y="136" text-anchor="middle" font-size="14">Newton-Schulz sets ||Y||</text>
+  <text x="167" y="158" text-anchor="middle" font-size="14">eta_t fixes absolute length</text>
+
+  <rect x="315" y="80" width="242" height="106" rx="8" fill="#ffffff" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="436" y="110" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Weights Keep Growing</text>
+  <text x="436" y="136" text-anchor="middle" font-size="14">Each matrix drifts at</text>
+  <text x="436" y="158" text-anchor="middle" font-size="14">its own unknown rate</text>
+
+  <rect x="584" y="80" width="242" height="106" rx="8" fill="#ffffff" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="705" y="110" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">No Norm Feedback</text>
+  <text x="705" y="136" text-anchor="middle" font-size="14">Optimizer never reads ||W||</text>
+  <text x="705" y="158" text-anchor="middle" font-size="14">before scaling update dW</text>
+
+  <line x1="167" y1="186" x2="167" y2="214" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <line x1="436" y1="186" x2="436" y2="214" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <line x1="705" y1="186" x2="705" y2="214" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="84" y="218" width="704" height="38" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="436" y="242" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Result: weight growth silently overrides the practitioner's LR schedule</text>
+
+</svg>

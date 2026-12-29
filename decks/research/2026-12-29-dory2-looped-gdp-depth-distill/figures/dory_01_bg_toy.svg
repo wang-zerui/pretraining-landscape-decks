@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="330pt" viewBox="0 0 872 330" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="330" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="20" y="24" width="832" height="282" rx="10" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+  <text x="40" y="56" font-size="20" font-weight="bold">Running Example: Dory2.0 4B Dense Hybrid (52 Physical Layers)</text>
+
+  <!-- Token x_t -->
+  <rect x="40" y="128" width="76" height="68" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="78" y="158" text-anchor="middle" font-size="17" font-weight="bold">Token</text>
+  <text x="78" y="180" text-anchor="middle" font-size="15">x_t</text>
+
+  <line x1="116" y1="162" x2="152" y2="162" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Block I -->
+  <rect x="156" y="96" width="156" height="132" rx="8" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="234" y="126" text-anchor="middle" font-size="19" font-weight="bold">Input Block I</text>
+  <text x="234" y="150" text-anchor="middle" font-size="15" fill="#333">14 layers (run once)</text>
+  <text x="234" y="174" text-anchor="middle" font-size="14" fill="#555">No loop conditioning</text>
+  <rect x="176" y="190" width="116" height="24" rx="4" fill="#fff2cc" stroke="#666" stroke-width="1"/>
+  <text x="234" y="207" text-anchor="middle" font-size="14">Shared I-KV</text>
+
+  <!-- h_in arrow -->
+  <line x1="312" y1="162" x2="362" y2="162" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="337" y="148" text-anchor="middle" font-size="15" font-weight="bold">h_in</text>
+
+  <!-- Block R_theta (dashed container showing shared weights) -->
+  <rect x="366" y="84" width="212" height="156" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="472" y="114" text-anchor="middle" font-size="19" font-weight="bold" fill="#0066cc">Recurrent Block R</text>
+  <text x="472" y="138" text-anchor="middle" font-size="15" fill="#1f4e79">24 shared layers (theta)</text>
+  <rect x="386" y="152" width="172" height="32" rx="4" fill="#ffffff" stroke="#0066cc" stroke-width="1.2"/>
+  <text x="472" y="173" text-anchor="middle" font-size="15">Loop pass i = 1..k</text>
+  <text x="472" y="208" text-anchor="middle" font-size="14" fill="#1f4e79">3 Full Attn + GDP + MLP</text>
+  <text x="472" y="227" text-anchor="middle" font-size="14" fill="#1f4e79">State s_i updated each pass</text>
+
+  <!-- Return loop arrow -->
+  <path d="M538,240 L538,274 L406,274 L406,244" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <text x="472" y="294" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">repeat k times (s_i -> next pass)</text>
+
+  <!-- s_k arrow -->
+  <line x1="578" y1="162" x2="628" y2="162" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="603" y="148" text-anchor="middle" font-size="15" font-weight="bold">s_k</text>
+
+  <!-- Block O -->
+  <rect x="632" y="96" width="156" height="132" rx="8" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="710" y="126" text-anchor="middle" font-size="19" font-weight="bold">Output Block O</text>
+  <text x="710" y="150" text-anchor="middle" font-size="15" fill="#333">14 layers (run once)</text>
+  <text x="710" y="174" text-anchor="middle" font-size="14" fill="#555">Conditioned on c_k</text>
+  <rect x="652" y="190" width="116" height="24" rx="4" fill="#fff2cc" stroke="#666" stroke-width="1"/>
+  <text x="710" y="207" text-anchor="middle" font-size="14">LM Head</text>
+
+  <line x1="788" y1="162" x2="816" y2="162" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="828" y="167" text-anchor="middle" font-size="15" font-weight="bold">y</text>
+
+  <!-- Formula ribbon bottom-left & right -->
+  <text x="40" y="286" font-size="15" fill="#333">Effective depth: D(k) = 28 + 24k</text>
+  <text x="640" y="286" font-size="15" fill="#333">Up to 256K context (EN)</text>
+
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="330pt" viewBox="0 0 480 330" font-family="Helvetica, Arial, sans-serif">
+  <rect width="480" height="330" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="298" rx="8" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="46" text-anchor="middle" font-size="19" font-weight="bold">Weight Decay Controls Step Indirectly</text>
+
+  <!-- Knob lambda -->
+  <rect x="120" y="70" width="240" height="52" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="102" text-anchor="middle" font-size="17" font-weight="bold">Raise decay lambda</text>
+
+  <line x1="170" y1="122" x2="120" y2="164" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="310" y1="122" x2="360" y2="164" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="34" y="168" width="184" height="72" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.4"/>
+  <text x="126" y="198" text-anchor="middle" font-size="15" font-weight="bold">Shrinks ||W||_F</text>
+  <text x="126" y="220" text-anchor="middle" font-size="14">sets equilibrium floor</text>
+
+  <rect x="262" y="168" width="184" height="72" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/>
+  <text x="354" y="198" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Over-regularizes W</text>
+  <text x="354" y="220" text-anchor="middle" font-size="14" fill="#cc0000">couples reg &amp; step</text>
+
+  <rect x="44" y="258" width="392" height="40" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.2"/>
+  <text x="240" y="283" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">Cannot prescribe a desired decay curve over time</text>
+  <path d="M429,87 L443,101 M443,87 L429,101" stroke="#cc0000" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

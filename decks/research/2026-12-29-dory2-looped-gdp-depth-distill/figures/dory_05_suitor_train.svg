@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="330pt" viewBox="0 0 480 330" font-family="Helvetica, Arial, sans-serif">
+  <rect width="480" height="330" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="298" rx="8" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="46" text-anchor="middle" font-size="19" font-weight="bold">Naive Training From Token 0</text>
+
+  <!-- Row 1: mixed from 0 -->
+  <text x="34" y="92" font-size="15" font-weight="bold">All k in {1..4}</text>
+  <rect x="34" y="104" width="412" height="48" rx="5" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <rect x="108" y="114" width="264" height="28" rx="4" fill="#ffffff" stroke="#cc0000" stroke-width="0.9"/>
+  <text x="240" y="133" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Extra loop FLOPs from token 0</text>
+
+  <!-- Token axis -->
+  <line x1="34" y1="168" x2="446" y2="168" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="40" y="188" font-size="14">0T</text>
+  <text x="234" y="188" text-anchor="middle" font-size="14">3.5T</text>
+  <text x="434" y="188" text-anchor="end" font-size="14">7T tok</text>
+
+  <!-- Row 2: RL without distillation -->
+  <text x="34" y="226" font-size="15" font-weight="bold">RLVR only (no teacher)</text>
+  <rect x="34" y="238" width="160" height="42" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="114" y="264" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">k=1 lags far behind</text>
+  <rect x="286" y="238" width="160" height="42" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.5"/>
+  <text x="366" y="264" text-anchor="middle" font-size="15" font-weight="bold" fill="#008000">k=4 strong</text>
+  <line x1="198" y1="259" x2="282" y2="259" stroke="#cc0000" stroke-width="2" stroke-dasharray="4,2" marker-start="url(#arrRed)" marker-end="url(#arrRed)"/>
+  <text x="240" y="250" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">wide gap</text>
+  <text x="240" y="302" text-anchor="middle" font-size="14" fill="#cc0000">No cross-depth transfer signal</text>
+
+</svg>

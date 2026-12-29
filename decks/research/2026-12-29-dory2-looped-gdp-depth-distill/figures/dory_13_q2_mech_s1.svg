@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="310" fill="#ffffff" />
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="278" rx="10" fill="#ffffff" stroke="#000" stroke-width="1.5" />
+  <text x="40" y="48" font-size="19" font-weight="bold">7T-Token Pretraining Schedule and FSDP2 Root Ownership</text>
+
+  
+  <rect x="40" y="76" width="286" height="84" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5" />
+  <text x="183" y="108" text-anchor="middle" font-size="17" font-weight="bold">Phase 1: k = 1 Only</text>
+  <text x="183" y="132" text-anchor="middle" font-size="14">0T to 3.5T tokens (8K seq)</text>
+  <text x="183" y="150" text-anchor="middle" font-size="14" fill="#555">No extra loop FLOPs</text>
+
+  
+  </svg>

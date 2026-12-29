@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="270pt" viewBox="0 0 872 270" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="270" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="20" y="22" width="376" height="226" rx="8" fill="#f8cecc" fill-opacity="0.25" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="208" y="54" text-anchor="middle" font-size="19" font-weight="bold" fill="#cc0000">Standard Muon: Implicit Decay</text>
+  <rect x="44" y="78" width="328" height="48" rx="6" fill="#ffffff" stroke="#cc0000" stroke-width="1.2"/>
+  <text x="208" y="108" text-anchor="middle" font-size="16" font-weight="bold">dW = -c_i * eta_t * Y</text>
+  <rect x="44" y="140" width="328" height="42" rx="5" fill="#ffffff" stroke="#cc0000" stroke-width="1.2"/>
+  <text x="208" y="166" text-anchor="middle" font-size="15">Actual r_t = ||dW|| / ||W|| drifts</text>
+  <text x="208" y="216" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Schedule hijacked by ||W|| growth</text>
+
+  <polygon points="410,122 442,122 442,108 466,135 442,162 442,148 410,148" fill="#ffffff" stroke="#0066cc" stroke-width="2"/>
+
+  <rect x="478" y="22" width="374" height="226" rx="8" fill="#dae8fc" fill-opacity="0.35" stroke="#0066cc" stroke-width="2"/>
+  <text x="665" y="54" text-anchor="middle" font-size="19" font-weight="bold" fill="#0066cc">ASM: Explicit Angular Schedule</text>
+  <rect x="502" y="78" width="326" height="48" rx="6" fill="#d5e8d4" stroke="#008000" stroke-width="1.5"/>
+  <text x="665" y="108" text-anchor="middle" font-size="16" font-weight="bold" fill="#1b5e20">dW = -theta_t * (||W||/||Y||) * Y</text>
+  <rect x="502" y="140" width="326" height="42" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.2"/>
+  <text x="665" y="166" text-anchor="middle" font-size="15" font-weight="bold">||dW|| / ||W|| = theta_t exactly</text>
+  <text x="665" y="216" text-anchor="middle" font-size="15" font-weight="bold" fill="#008000">Same Y direction, zero extra NS</text>
+
+</svg>

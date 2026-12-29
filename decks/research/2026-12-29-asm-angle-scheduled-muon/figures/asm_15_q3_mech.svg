@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="268" rx="10" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+  <text x="40" y="48" font-size="19" font-weight="bold">CUDA Graph Replay: Fuse Launches While Preserving Exact Matrix Order</text>
+
+  <!-- Step 1: Capture once -->
+  <rect x="40" y="84" width="232" height="118" rx="8" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.8" data-dim-after="1"/>
+  <text x="156" y="114" text-anchor="middle" font-size="16" font-weight="bold">1. Capture Once</text>
+  <text x="156" y="140" text-anchor="middle" font-size="14">before epoch 0</text>
+  <text x="156" y="162" text-anchor="middle" font-size="14">all 48 mat ops in exact</text>
+  <text x="156" y="182" text-anchor="middle" font-size="14">serial order (FP32)</text>
+
+  <!-- Step 2: Per-step inputs -->
+  <g data-build="2" data-dim-after="2">
+    <line x1="272" y1="143" x2="314" y2="143" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+    <rect x="318" y="84" width="236" height="118" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" data-hot="2"/>
+    <text x="436" y="114" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">2. Update &amp; Replay</text>
+    <text x="436" y="140" text-anchor="middle" font-size="14">copy fresh grads g_t</text>
+    <text x="436" y="162" text-anchor="middle" font-size="14">copy scalar theta_t</text>
+    <text x="436" y="184" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">single graph.replay()</text>
+    <circle cx="436" cy="74" r="12" fill="#0066cc"/>
+    <text x="436" y="79" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">3</text>
+  </g>
+
+  <!-- Step 3: Bitwise exact match + scope note -->
+  <g data-build="3">
+    <line x1="554" y1="143" x2="596" y2="143" stroke="#008000" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+    <rect x="600" y="84" width="232" height="118" rx="8" fill="#d5e8d4" stroke="#008000" stroke-width="2"/>
+    <text x="716" y="114" text-anchor="middle" font-size="16" font-weight="bold" fill="#008000">3. Exact Parity</text>
+    <text x="716" y="140" text-anchor="middle" font-size="14">0 max abs diff vs serial</text>
+    <text x="716" y="162" text-anchor="middle" font-size="14">in synthetic 300-step test</text>
+    <text x="716" y="184" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b5e20">600 epochs matched</text>
+
+    <rect x="40" y="220" width="792" height="44" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+    <text x="436" y="247" text-anchor="middle" font-size="14" font-weight="bold">Scope limit: single GPU, fixed contiguous FP32 matrices, dense grads (not FSDP-sharded yet)</text>
+  </g>
+
+</svg>
