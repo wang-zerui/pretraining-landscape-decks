@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff" />
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="268" rx="10" fill="#ffffff" stroke="#000" stroke-width="1.5" />
+  <text x="40" y="48" font-size="19" font-weight="bold">Explicit Schedule: theta_t = theta_peak * (q(t)/q(t_p)) * power(t/t_p)</text>
+
+  
+  <line x1="72" y1="224" x2="536" y2="224" stroke="#000" stroke-width="1.8" marker-end="url(#arr)" />
+  <line x1="72" y1="224" x2="72" y2="74" stroke="#000" stroke-width="1.8" marker-end="url(#arr)" />
+  <text x="330" y="260" text-anchor="middle" font-size="14">Training step t (t_p marks transition)</text>
+  <text x="40" y="148" text-anchor="middle" font-size="14" transform="rotate(-90 40 148)">Target theta_t</text>
+
+  
+  <path d="M72,220 L106,104 L416,104 L516,220" fill="none" stroke="#888888" stroke-width="2" stroke-dasharray="5,4" />
+  <text x="310" y="96" text-anchor="middle" font-size="14" fill="#666">recipe LR shape q(t) (WSD or cosine)</text>
+
+  
+  </svg>

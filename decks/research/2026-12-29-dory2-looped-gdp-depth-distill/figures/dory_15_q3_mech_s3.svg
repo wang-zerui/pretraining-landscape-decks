@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="310" fill="#ffffff" />
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000" /></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="278" rx="10" fill="#ffffff" stroke="#000" stroke-width="1.5" />
+  <text x="40" y="48" font-size="19" font-weight="bold">Depth Distillation: On-Policy Self-Teaching Across Loop Counts</text>
+
+  
+  <rect x="38" y="88" width="166" height="90" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+  <text x="121" y="118" text-anchor="middle" font-size="16" font-weight="bold">Math + Code</text>
+  <text x="121" y="140" text-anchor="middle" font-size="14">prompts only</text>
+  <text x="121" y="160" text-anchor="middle" font-size="14" fill="#555">no verifier / RM</text>
+
+  <line x1="204" y1="133" x2="248" y2="133" stroke="#000" stroke-width="2" marker-end="url(#arr)" />
+
+  <rect x="252" y="88" width="192" height="90" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8" />
+  <text x="348" y="118" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">Student (lower k)</text>
+  <text x="348" y="142" text-anchor="middle" font-size="14">generates own tokens</text>
+  <text x="348" y="162" text-anchor="middle" font-size="14" fill="#1f4e79">y_1, y_2, ..., y_T</text>
+
+  
+  <g opacity="0.3">
+    <line x1="444" y1="133" x2="494" y2="133" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)" />
+    <text x="469" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">y_1..T</text>
+
+    <rect x="498" y="88" width="210" height="90" rx="6" fill="#e1d5e7" stroke="#9673a6" stroke-width="2" />
+    <text x="603" y="116" text-anchor="middle" font-size="17" font-weight="bold">Teacher (higher k)</text>
+    <text x="603" y="140" text-anchor="middle" font-size="14">SAME weights theta</text>
+    <text x="603" y="162" text-anchor="middle" font-size="14">scores every token y_t</text>
+    <circle cx="603" cy="76" r="12" fill="#0066cc" />
+    <text x="603" y="81" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">3</text>
+  </g>
+
+  
+  <g>
+    <rect x="738" y="88" width="96" height="90" rx="6" fill="#d5e8d4" stroke="#008000" stroke-width="2" />
+    <text x="786" y="124" text-anchor="middle" font-size="15" font-weight="bold" fill="#008000">Dense</text>
+    <text x="786" y="144" text-anchor="middle" font-size="15" font-weight="bold" fill="#008000">token</text>
+    <text x="786" y="164" text-anchor="middle" font-size="15" font-weight="bold" fill="#008000">signal</text>
+    <line x1="708" y1="133" x2="735" y2="133" stroke="#008000" stroke-width="2.5" marker-end="url(#arrGreen)" />
+
+    <path d="M786,178 L786,238 L348,238 L348,182" fill="none" stroke="#008000" stroke-width="2.5" marker-end="url(#arrGreen)" />
+    <rect x="436" y="216" width="286" height="44" rx="6" fill="#d5e8d4" stroke="#008000" stroke-width="1.5" />
+    <text x="579" y="243" text-anchor="middle" font-size="15" font-weight="bold" fill="#1b5e20">Shared theta lifts k=4 too!</text>
+
+    <rect x="38" y="216" width="268" height="44" rx="6" fill="#f5f5f5" stroke="#666" stroke-width="1.2" />
+    <text x="172" y="243" text-anchor="middle" font-size="14">k=4 never acts as student</text>
+  </g>
+
+</svg>

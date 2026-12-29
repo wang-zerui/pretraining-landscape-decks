@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="330pt" viewBox="0 0 872 330" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="330" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="18" width="840" height="294" rx="10" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+  <text x="40" y="48" font-size="20" font-weight="bold">Dory2.0 End-to-End Pipeline: Elastic Depth Distillation</text>
+
+  <!-- Stage 1: Architecture -->
+  <rect x="38" y="84" width="180" height="148" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8"/>
+  <text x="128" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">GDP-Hybrid Loop</text>
+  <text x="128" y="140" text-anchor="middle" font-size="14">I(14) + R(24xk) + O(14)</text>
+  <text x="128" y="162" text-anchor="middle" font-size="14">Adaptive-delta gate</text>
+  <text x="128" y="184" text-anchor="middle" font-size="14">c_i(i/k, k/K) cond.</text>
+  <text x="128" y="212" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">23 GDP + 6 Attn</text>
+  <circle cx="128" cy="72" r="12" fill="#000"/>
+  <text x="128" y="77" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">1</text>
+
+  <line x1="218" y1="158" x2="246" y2="158" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Stage 2: Pretraining -->
+  <rect x="250" y="84" width="176" height="148" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8"/>
+  <text x="338" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">Delayed Mixed</text>
+  <text x="338" y="140" text-anchor="middle" font-size="14">3.5T tok at k=1</text>
+  <text x="338" y="162" text-anchor="middle" font-size="14">3.5T tok k in {1..4}</text>
+  <text x="338" y="184" text-anchor="middle" font-size="14">10% DP k=1 override</text>
+  <text x="338" y="212" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">Zero-init switch</text>
+  <circle cx="338" cy="72" r="12" fill="#000"/>
+  <text x="338" y="77" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">2</text>
+
+  <line x1="426" y1="158" x2="454" y2="158" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Stage 3: Post-train + DD -->
+  <rect x="458" y="84" width="176" height="148" rx="8" fill="#d5e8d4" stroke="#008000" stroke-width="1.8"/>
+  <text x="546" y="114" text-anchor="middle" font-size="17" font-weight="bold" fill="#008000">Depth Distill</text>
+  <text x="546" y="140" text-anchor="middle" font-size="14">SFT 256K packed</text>
+  <text x="546" y="162" text-anchor="middle" font-size="14">GRPO (4:1:1:1)</text>
+  <text x="546" y="184" text-anchor="middle" font-size="14">OPD: high-k -> low-k</text>
+  <text x="546" y="212" text-anchor="middle" font-size="14" font-weight="bold" fill="#1b5e20">No RM / verifier</text>
+  <circle cx="546" cy="72" r="12" fill="#000"/>
+  <text x="546" y="77" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">3</text>
+
+  <line x1="634" y1="158" x2="662" y2="158" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Stage 4: Serving -->
+  <rect x="666" y="84" width="168" height="148" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8"/>
+  <text x="750" y="114" text-anchor="middle" font-size="17" font-weight="bold">Elastic Serving</text>
+  <text x="750" y="140" text-anchor="middle" font-size="14">Last-loop KV share</text>
+  <text x="750" y="162" text-anchor="middle" font-size="14">Self-spec decode</text>
+  <text x="750" y="184" text-anchor="middle" font-size="14">Draft k=1 -> Ver k=4</text>
+  <text x="750" y="212" text-anchor="middle" font-size="14" font-weight="bold">Shared I-KV</text>
+  <circle cx="750" cy="72" r="12" fill="#000"/>
+  <text x="750" y="77" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">4</text>
+
+  <!-- Bottom shared foundation bar -->
+  <rect x="38" y="254" width="796" height="40" rx="6" fill="#f5f5f5" stroke="#666" stroke-width="1.2" stroke-dasharray="5,3"/>
+  <text x="436" y="279" text-anchor="middle" font-size="15" font-weight="bold">MegatronLM Pretrain  |  NeMo RL / NeMo Gym Post-Train  |  NeMo AutoModel (FSDP2 root-owned R)</text>
+
+</svg>

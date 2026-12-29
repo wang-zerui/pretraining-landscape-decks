@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="270pt" viewBox="0 0 872 270" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="270" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="18" y="18" width="836" height="234" rx="10" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+  <text x="44" y="50" font-size="19" font-weight="bold">Systems Trade-Off: Serial Launch Overhead vs Grouped-Norm Drift</text>
+
+  <!-- Left: Serial ASM -->
+  <rect x="42" y="76" width="376" height="150" rx="8" fill="#ffffff" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="230" y="106" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Option A: Serial Python Loop</text>
+  <rect x="64" y="124" width="66" height="36" rx="4" fill="#dae8fc" stroke="#000"/>
+  <text x="97" y="147" text-anchor="middle" font-size="13">M1</text>
+  <rect x="140" y="124" width="66" height="36" rx="4" fill="#dae8fc" stroke="#000"/>
+  <text x="173" y="147" text-anchor="middle" font-size="13">M2</text>
+  <text x="226" y="147" text-anchor="middle" font-size="15">...</text>
+  <rect x="248" y="124" width="66" height="36" rx="4" fill="#dae8fc" stroke="#000"/>
+  <text x="281" y="147" text-anchor="middle" font-size="13">M48</text>
+  <text x="358" y="147" text-anchor="middle" font-size="13" fill="#cc0000">launch gap</text>
+  <text x="230" y="198" text-anchor="middle" font-size="14" fill="#cc0000">Exact order, but extra kernel launch latency</text>
+
+  <!-- Right: Grouped by shape -->
+  <rect x="454" y="76" width="376" height="150" rx="8" fill="#ffffff" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="642" y="106" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Option B: Batch Matrices by Shape</text>
+  <rect x="490" y="124" width="304" height="36" rx="4" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.4"/>
+  <rect x="506" y="130" width="272" height="24" rx="3" fill="#ffffff" stroke="#cc0000" stroke-width="0.9"/>
+  <text x="642" y="147" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#cc0000">Batched GEMM / norm rounding shifts</text>
+  <text x="642" y="182" text-anchor="middle" font-size="14">8 of 48 weight norms differ slightly</text>
+  <text x="642" y="204" text-anchor="middle" font-size="14" fill="#cc0000">Scaling/proj changed 20 of 48 mats</text>
+  <path d="M801,91 L815,105 M815,91 L801,105" stroke="#cc0000" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

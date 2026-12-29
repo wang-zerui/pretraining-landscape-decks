@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="290" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="18" y="18" width="836" height="254" rx="10" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="50" text-anchor="middle" font-size="19" font-weight="bold">Exact Log-Ratio Decomposition of Angular Step Change (Eq. 4)</text>
+
+  <!-- Equation header -->
+  <rect x="56" y="70" width="760" height="48" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.4"/>
+  <text x="436" y="100" text-anchor="middle" font-size="15.5" font-weight="bold">log(r_(t+1)/r_t)  =  log(eta_(t+1)/eta_t)  +  log(||Y_(t+1)||/||Y_t||)  -  log(||W_(t+1)||/||W_t||)</text>
+
+  <!-- Term 1 -->
+  <rect x="44" y="146" width="240" height="104" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="1.6"/>
+  <text x="164" y="176" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">Term 1: LR Ratio</text>
+  <text x="164" y="202" text-anchor="middle" font-size="15">Prescribed by schedule</text>
+  <text x="164" y="228" text-anchor="middle" font-size="14" fill="#1f4e79">0 on constant-LR plateau</text>
+
+  <!-- Term 2 -->
+  <rect x="316" y="146" width="240" height="104" rx="8" fill="#f5f5f5" stroke="#666" stroke-width="1.5"/>
+  <text x="436" y="176" text-anchor="middle" font-size="16" font-weight="bold">Term 2: Direction Norm</text>
+  <text x="436" y="202" text-anchor="middle" font-size="15">Newton-Schulz fixes ||Y||</text>
+  <text x="436" y="228" text-anchor="middle" font-size="14" fill="#555">nearly zero (shape cancels)</text>
+
+  <!-- Term 3 -->
+  <rect x="588" y="146" width="240" height="104" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="708" y="176" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Term 3: Weight Growth</text>
+  <text x="708" y="202" text-anchor="middle" font-size="15">Negative as ||W|| grows</text>
+  <text x="708" y="228" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">Implicit step decay!</text>
+
+</svg>

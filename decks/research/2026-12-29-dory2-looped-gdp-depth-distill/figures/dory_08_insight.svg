@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="270pt" viewBox="0 0 872 270" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="270" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Before -->
+  <rect x="20" y="24" width="376" height="222" rx="8" fill="#f8cecc" fill-opacity="0.25" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="208" y="54" text-anchor="middle" font-size="19" font-weight="bold" fill="#cc0000">Existing: Heavy &amp; Siloed Loops</text>
+  <rect x="46" y="76" width="324" height="44" rx="5" fill="#ffffff" stroke="#cc0000" stroke-width="1.2"/>
+  <text x="208" y="103" text-anchor="middle" font-size="15">Attn-heavy R duplicates KV per pass</text>
+  <rect x="46" y="132" width="324" height="44" rx="5" fill="#ffffff" stroke="#cc0000" stroke-width="1.2"/>
+  <text x="208" y="159" text-anchor="middle" font-size="15">Unconditioned state rewrite</text>
+  <rect x="46" y="188" width="324" height="44" rx="5" fill="#ffffff" stroke="#cc0000" stroke-width="1.2"/>
+  <text x="208" y="215" text-anchor="middle" font-size="15">k=1 and k=4 never teach each other</text>
+
+  <!-- Fat hollow block arrow -->
+  <polygon points="410,122 442,122 442,108 466,135 442,162 442,148 410,148" fill="#ffffff" stroke="#0066cc" stroke-width="2"/>
+
+  <!-- Ours -->
+  <rect x="478" y="24" width="374" height="222" rx="8" fill="#dae8fc" fill-opacity="0.35" stroke="#0066cc" stroke-width="2"/>
+  <text x="665" y="54" text-anchor="middle" font-size="19" font-weight="bold" fill="#0066cc">Dory2.0: Elastic Self-Teaching</text>
+  <rect x="504" y="76" width="322" height="44" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.2"/>
+  <text x="665" y="103" text-anchor="middle" font-size="15" font-weight="bold">GDP-hybrid R (fixed-size state)</text>
+  <rect x="504" y="132" width="322" height="44" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.2"/>
+  <text x="665" y="159" text-anchor="middle" font-size="15" font-weight="bold">Conditioned adaptive-delta seam</text>
+  <rect x="504" y="188" width="322" height="44" rx="5" fill="#d5e8d4" stroke="#008000" stroke-width="1.2"/>
+  <text x="665" y="215" text-anchor="middle" font-size="15" font-weight="bold">Higher-k teaches lower-k on-policy</text>
+
+</svg>

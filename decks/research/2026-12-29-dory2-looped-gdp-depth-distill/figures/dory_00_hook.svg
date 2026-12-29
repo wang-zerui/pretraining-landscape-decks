@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="Helvetica, Arial, sans-serif">
+  <rect width="480" height="360" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="20" width="448" height="320" rx="10" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="52" text-anchor="middle" font-size="20" font-weight="bold">Single Checkpoint Elastic Depth</text>
+
+  <!-- Input block -->
+  <rect x="44" y="88" width="96" height="92" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="92" y="128" text-anchor="middle" font-size="18" font-weight="bold">Input I</text>
+  <text x="92" y="152" text-anchor="middle" font-size="14" fill="#444">14 layers</text>
+
+  <!-- Recurrent block with loop -->
+  <rect x="180" y="88" width="120" height="92" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="240" y="124" text-anchor="middle" font-size="18" font-weight="bold" fill="#0066cc">Recurrent R</text>
+  <text x="240" y="148" text-anchor="middle" font-size="14" fill="#1f4e79">24 shared layers</text>
+  <text x="240" y="168" text-anchor="middle" font-size="14" fill="#1f4e79">repeat k times</text>
+
+  <!-- Loop arrow -->
+  <path d="M292,180 L292,216 L188,216 L188,184" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+  <text x="240" y="236" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">k in {1, 2, 3, 4}</text>
+
+  <!-- Output block -->
+  <rect x="340" y="88" width="96" height="92" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="388" y="128" text-anchor="middle" font-size="18" font-weight="bold">Output O</text>
+  <text x="388" y="152" text-anchor="middle" font-size="14" fill="#444">14 layers</text>
+
+  <line x1="140" y1="134" x2="177" y2="134" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="300" y1="134" x2="337" y2="134" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Effective depth pills -->
+  <rect x="38" y="264" width="92" height="52" rx="6" fill="#f5f5f5" stroke="#666" stroke-width="1.2"/>
+  <text x="84" y="286" text-anchor="middle" font-size="15" font-weight="bold">k = 1</text>
+  <text x="84" y="306" text-anchor="middle" font-size="14" fill="#444">52 layers</text>
+
+  <rect x="142" y="264" width="92" height="52" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+  <text x="188" y="286" text-anchor="middle" font-size="15" font-weight="bold">k = 2</text>
+  <text x="188" y="306" text-anchor="middle" font-size="14" fill="#1f4e79">76 layers</text>
+
+  <rect x="246" y="264" width="92" height="52" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2"/>
+  <text x="292" y="286" text-anchor="middle" font-size="15" font-weight="bold">k = 3</text>
+  <text x="292" y="306" text-anchor="middle" font-size="14" fill="#1f4e79">100 layers</text>
+
+  <rect x="350" y="264" width="92" height="52" rx="6" fill="#d5e8d4" stroke="#008000" stroke-width="1.5"/>
+  <text x="396" y="286" text-anchor="middle" font-size="15" font-weight="bold" fill="#008000">k = 4</text>
+  <text x="396" y="306" text-anchor="middle" font-size="14" fill="#1b5e20">124 layers</text>
+
+</svg>

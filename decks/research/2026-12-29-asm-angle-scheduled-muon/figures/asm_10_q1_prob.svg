@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="280pt" viewBox="0 0 872 280" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="280" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="18" y="18" width="836" height="244" rx="10" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+  <text x="44" y="50" font-size="19" font-weight="bold">Problem: Same Step Coefficient Yields Uneven Angular Rotation</text>
+
+  <!-- W_q -->
+  <text x="54" y="106" font-size="16" font-weight="bold">W_q</text>
+  <rect x="126" y="84" width="210" height="34" rx="4" fill="#f5f5f5" stroke="#000" stroke-width="1.2"/>
+  <text x="231" y="106" text-anchor="middle" font-size="14">||W_q|| grows moderately</text>
+  <line x1="336" y1="101" x2="386" y2="101" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="392" y="84" width="280" height="34" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="1.2"/>
+  <text x="532" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">actual r_q = medium drift</text>
+
+  <!-- W_k -->
+  <text x="54" y="158" font-size="16" font-weight="bold">W_k</text>
+  <rect x="126" y="136" width="160" height="34" rx="4" fill="#f5f5f5" stroke="#000" stroke-width="1.2"/>
+  <text x="206" y="158" text-anchor="middle" font-size="14">||W_k|| grows less</text>
+  <line x1="286" y1="153" x2="386" y2="153" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="392" y="136" width="380" height="34" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="1.2"/>
+  <text x="582" y="158" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">actual r_k = larger relative step</text>
+
+  <!-- W_ffn -->
+  <text x="54" y="210" font-size="16" font-weight="bold">W_ffn</text>
+  <rect x="126" y="188" width="260" height="34" rx="4" fill="#f5f5f5" stroke="#000" stroke-width="1.2"/>
+  <text x="256" y="210" text-anchor="middle" font-size="14">||W_ffn|| grows fastest</text>
+  <line x1="386" y1="205" x2="388" y2="205" stroke="#cc0000" stroke-width="2"/>
+  <rect x="392" y="188" width="170" height="34" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="1.2"/>
+  <text x="477" y="210" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">r_ffn crushed</text>
+
+  <text x="436" y="246" text-anchor="middle" font-size="14" font-style="italic" fill="#cc0000">Plus finite-step Newton-Schulz leaves slight error in ||Y||_F</text>
+
+</svg>

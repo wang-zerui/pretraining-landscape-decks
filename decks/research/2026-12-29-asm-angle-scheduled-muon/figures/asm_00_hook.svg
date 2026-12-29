@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="Helvetica, Arial, sans-serif">
+  <rect width="480" height="360" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="18" width="448" height="324" rx="10" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="48" text-anchor="middle" font-size="20" font-weight="bold">Same Update Moves Grown Weight Less</text>
+
+  <!-- Early step: short W, angle large -->
+  <text x="128" y="84" text-anchor="middle" font-size="16" font-weight="bold">Early Step (small ||W||)</text>
+  <line x1="56" y1="220" x2="176" y2="220" stroke="#000" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="116" y="244" text-anchor="middle" font-size="15">W (norm 10)</text>
+  <line x1="176" y1="220" x2="176" y2="124" stroke="#0066cc" stroke-width="3" marker-end="url(#arrBlue)"/>
+  <text x="192" y="172" font-size="14" font-weight="bold" fill="#0066cc">dW</text>
+  <line x1="56" y1="220" x2="172" y2="126" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <path d="M104,220 A48,48 0 0,0 93,189" fill="none" stroke="#008000" stroke-width="2.5"/>
+  <text x="118" y="198" font-size="14" font-weight="bold" fill="#008000">large r</text>
+
+  <line x1="242" y1="68" x2="242" y2="290" stroke="#ccc" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+  <!-- Late step: long W, same dW, angle tiny -->
+  <text x="352" y="84" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Later Step (grown ||W||)</text>
+  <line x1="264" y1="220" x2="438" y2="220" stroke="#000" stroke-width="3" marker-end="url(#arr)"/>
+  <text x="352" y="244" text-anchor="middle" font-size="15">W (norm 20)</text>
+  <line x1="438" y1="220" x2="438" y2="124" stroke="#cc0000" stroke-width="3" marker-end="url(#arrRed)"/>
+  <text x="412" y="172" font-size="14" font-weight="bold" fill="#cc0000">same</text>
+  <line x1="264" y1="220" x2="434" y2="126" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <path d="M322,220 A58,58 0 0,0 315,193" fill="none" stroke="#cc0000" stroke-width="2.5"/>
+  <text x="336" y="205" font-size="14" font-weight="bold" fill="#cc0000">shrunk r</text>
+
+  <rect x="44" y="274" width="392" height="48" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2"/>
+  <text x="240" y="303" text-anchor="middle" font-size="15" font-weight="bold">Angular step: r_t = ||dW_t||_F / ||W_t||_F</text>
+
+</svg>

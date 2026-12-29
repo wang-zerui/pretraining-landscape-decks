@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="Helvetica, Arial, sans-serif">
+  <rect width="872" height="310" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#008000"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#888888"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Left panel: Last-loop KV caching -->
+  <rect x="18" y="18" width="406" height="274" rx="8" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+  <text x="221" y="48" text-anchor="middle" font-size="18" font-weight="bold">Last-Loop KV Cache (No Retrain)</text>
+
+  <!-- Step 1: default 15 slots vs shared 6 -->
+  <rect x="44" y="70" width="354" height="58" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.2" data-until="1"/>
+  <text x="221" y="96" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Default per-loop: 3 static + 3x4 R = 15</text>
+  <text x="221" y="117" text-anchor="middle" font-size="14" fill="#cc0000">KV grows linearly with k</text>
+
+  <g data-build="2">
+    <rect x="44" y="70" width="354" height="106" rx="6" fill="#d5e8d4" stroke="#008000" stroke-width="1.8"/>
+    <text x="221" y="96" text-anchor="middle" font-size="15" font-weight="bold" fill="#008000">Overwrite Recurrent Slots (1x Attn KV)</text>
+    <rect x="64" y="112" width="90" height="44" rx="4" fill="#ffffff" stroke="#008000" stroke-width="1.2"/>
+    <text x="109" y="139" text-anchor="middle" font-size="14">i=1 K,V</text>
+    <line x1="154" y1="134" x2="176" y2="134" stroke="#008000" stroke-width="2" marker-end="url(#arrGreen)"/>
+    <rect x="178" y="112" width="90" height="44" rx="4" fill="#ffffff" stroke="#008000" stroke-width="1.2"/>
+    <text x="223" y="139" text-anchor="middle" font-size="14">i=2..3</text>
+    <line x1="268" y1="134" x2="290" y2="134" stroke="#008000" stroke-width="2" marker-end="url(#arrGreen)"/>
+    <rect x="292" y="112" width="90" height="44" rx="4" fill="#d5e8d4" stroke="#008000" stroke-width="1.5"/>
+    <text x="337" y="139" text-anchor="middle" font-size="14" font-weight="bold">i=4 final</text>
+  </g>
+
+  <rect x="44" y="198" width="354" height="72" rx="6" fill="#f5f5f5" stroke="#666" stroke-width="1.2"/>
+  <text x="221" y="226" text-anchor="middle" font-size="15" font-weight="bold">Later tokens attend final loop</text>
+  <text x="221" y="250" text-anchor="middle" font-size="14" fill="#444">GDP keeps fixed-size state per loop</text>
+
+  <!-- Right panel: Self-speculative decoding -->
+  <rect x="448" y="18" width="406" height="274" rx="8" fill="#ffffff" stroke="#000" stroke-width="1.5"/>
+  <text x="651" y="48" text-anchor="middle" font-size="18" font-weight="bold">Self-Speculative Decode (1 Ckpt)</text>
+
+  <g data-build="3">
+    <rect x="474" y="72" width="354" height="58" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8"/>
+    <text x="651" y="96" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">1. Draft 4 tokens at k = 1 (sequential)</text>
+    <text x="651" y="118" text-anchor="middle" font-size="14">t1  ->  t2  ->  t3  ->  t4</text>
+
+    <line x1="651" y1="130" x2="651" y2="156" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+
+    <rect x="474" y="160" width="354" height="58" rx="6" fill="#d5e8d4" stroke="#008000" stroke-width="1.8"/>
+    <text x="651" y="184" text-anchor="middle" font-size="15" font-weight="bold" fill="#008000">2. Verify all 4 at k = 4 (1 pass)</text>
+    <text x="651" y="206" text-anchor="middle" font-size="14">rejection sampling = exact k=4 dist.</text>
+
+    <rect x="474" y="232" width="354" height="44" rx="6" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+    <text x="651" y="259" text-anchor="middle" font-size="14" font-weight="bold">Shared unconditioned I-block KV cache!</text>
+  </g>
+
+</svg>
