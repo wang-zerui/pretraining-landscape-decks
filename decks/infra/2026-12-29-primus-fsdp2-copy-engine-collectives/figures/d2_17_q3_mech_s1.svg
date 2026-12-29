@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="36" y="48" font-size="20" font-weight="bold">Single-Staging-Buffer Reduce-Scatter (ce_reduce_scatter.py)</text>
+
+  
+  <rect x="36" y="74" width="250" height="106" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5" />
+  <text x="161" y="104" text-anchor="middle" font-size="17" font-weight="bold">1. Guarded _staging</text>
+  <text x="161" y="132" text-anchor="middle" font-size="14" fill="#333">wait_event(_staging_free)</text>
+  <text x="161" y="156" text-anchor="middle" font-size="14" fill="#0066cc">1 symm_mem uint8 buf/PG</text>
+
+  
+  <rect x="36" y="202" width="800" height="60" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5" />
+  <text x="436" y="228" text-anchor="middle" font-size="15" font-weight="bold">output_tensor stays ordinary memory (no FD leak); staging.record_stream(stream) guards growth</text>
+  <text x="436" y="250" text-anchor="middle" font-size="14" fill="#555">Async calls &amp; other ops fall back to RCCL; debug_check_calls validates against RCCL</text>
+
+</svg>

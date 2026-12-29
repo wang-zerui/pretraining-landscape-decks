@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="36" y="48" font-size="20" font-weight="bold">Problem 3: Reduce-Scatter Output Becomes Persistent .grad</text>
+
+  <rect x="36" y="76" width="230" height="104" rx="6" fill="#ffe6cc" stroke="#000" stroke-width="1.5"/>
+  <text x="151" y="108" text-anchor="middle" font-size="17" font-weight="bold">FSDP2 RS Output</text>
+  <text x="151" y="136" text-anchor="middle" font-size="15" fill="#333">Kept as param.grad</text>
+  <text x="151" y="160" text-anchor="middle" font-size="15" fill="#333">Lives until step()</text>
+
+  <path d="M268,128 L330,128" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="334" y="76" width="260" height="104" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="464" y="108" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Symm-Pool Output Trap</text>
+  <text x="464" y="136" text-anchor="middle" font-size="15" fill="#cc0000">57 units x persistent grads</text>
+  <text x="464" y="160" text-anchor="middle" font-size="15" fill="#cc0000">Hits FD registration limit</text>
+
+  <path d="M596,128 L644,128" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="648" y="76" width="188" height="104" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="742" y="108" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Cannot Share Pool</text>
+  <text x="742" y="136" text-anchor="middle" font-size="15" fill="#333">Also no native SDMA</text>
+  <text x="742" y="160" text-anchor="middle" font-size="15" fill="#cc0000">reduce_scatter path</text>
+
+  <rect x="36" y="204" width="800" height="58" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="239" text-anchor="middle" font-size="16" font-weight="bold">Goal: keep .grad in ordinary memory while moving cross-rank RS traffic onto SDMA</text>
+
+</svg>

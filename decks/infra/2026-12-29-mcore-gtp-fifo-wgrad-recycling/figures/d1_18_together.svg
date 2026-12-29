@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="36" y="48" font-size="20" font-weight="bold">End-to-End Backward Timeline with Shape-Aware Depth-4 FIFO</text>
+
+  <text x="36" y="104" font-size="16" font-weight="bold">Compute</text>
+  <rect x="130" y="74" width="110" height="44" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="185" y="102" text-anchor="middle" font-size="16" font-weight="bold">L1.fc2</text>
+  <rect x="244" y="74" width="110" height="44" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="299" y="102" text-anchor="middle" font-size="16" font-weight="bold">L1.fc1</text>
+  <rect x="358" y="74" width="110" height="44" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="413" y="102" text-anchor="middle" font-size="16" font-weight="bold">L1.proj</text>
+  <rect x="472" y="74" width="110" height="44" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="527" y="102" text-anchor="middle" font-size="16" font-weight="bold">L1.qkv</text>
+  <rect x="586" y="74" width="130" height="44" rx="5" fill="#d5e8d4" stroke="#2E7D32" stroke-width="2"/>
+  <text x="651" y="102" text-anchor="middle" font-size="16" font-weight="bold" fill="#2E7D32">L0.fc2 (recycled)</text>
+  <rect x="720" y="74" width="116" height="44" rx="5" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="778" y="102" text-anchor="middle" font-size="15" font-weight="bold">GraphTask cb</text>
+
+  <text x="36" y="176" font-size="16" font-weight="bold">NCCL RS</text>
+  <rect x="244" y="148" width="240" height="38" rx="5" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="364" y="173" text-anchor="middle" font-size="15" font-weight="bold">RS(L1.fc2) + rs_event</text>
+  <rect x="358" y="192" width="224" height="34" rx="5" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="470" y="214" text-anchor="middle" font-size="14" font-weight="bold">RS(L1.fc1) | proj | qkv</text>
+  <rect x="586" y="148" width="130" height="38" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="651" y="173" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">RS(L0.fc2)</text>
+
+  <path d="M484,167 L584,114" fill="none" stroke="#0066cc" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arrBlue)"/>
+
+  <g ><circle cx="262" cy="248" r="12" fill="#000"/><text x="262" y="254" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text></g>
+  <text x="282" y="254" font-size="15" font-weight="bold">4 in-flight</text>
+  <g ><circle cx="450" cy="248" r="12" fill="#0066cc"/><text x="450" y="254" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text></g>
+  <text x="470" y="254" font-size="15" font-weight="bold" fill="#0066cc">Event recycle B_fc2</text>
+  <g ><circle cx="690" cy="248" r="12" fill="#2E7D32"/><text x="690" y="254" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text></g>
+  <text x="710" y="254" font-size="15" font-weight="bold" fill="#2E7D32">Scoped drain</text>
+
+</svg>

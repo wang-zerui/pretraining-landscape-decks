@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="36" y="48" font-size="20" font-weight="bold">Zero-CTA SymmMemAllGather (ce_all_gather.py)</text>
+
+  <rect x="36" y="76" width="236" height="104" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="154" y="106" text-anchor="middle" font-size="17" font-weight="bold">set_custom_all_gather</text>
+  <text x="154" y="134" text-anchor="middle" font-size="15" fill="#333">Units U1..U57 (not root)</text>
+  <text x="154" y="158" text-anchor="middle" font-size="14" fill="#0066cc">Optional module prefixes</text>
+
+  <g data-build="2">
+    <path d="M274,128 L334,128" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+    <g ><circle cx="304" cy="128" r="12" fill="#0066cc"/><text x="304" y="134" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text></g>
+    <rect x="338" y="76" width="244" height="104" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="2"/>
+    <text x="460" y="106" text-anchor="middle" font-size="17" font-weight="bold" fill="#2E7D32">SymmMemAllGather</text>
+    <text x="460" y="134" text-anchor="middle" font-size="15" fill="#333">Output in symm_mem pool</text>
+    <text x="460" y="158" text-anchor="middle" font-size="14" fill="#2E7D32">NCCL_CTA_POLICY=2 path</text>
+
+    <path d="M584,128 L644,128" fill="none" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+    <rect x="648" y="76" width="188" height="104" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+    <text x="742" y="106" text-anchor="middle" font-size="17" font-weight="bold">SDMA Engine</text>
+    <text x="742" y="134" text-anchor="middle" font-size="15" fill="#333">hipMemcpyBatchAsync</text>
+    <text x="742" y="158" text-anchor="middle" font-size="14" fill="#2E7D32">0 CU CTAs used</text>
+  </g>
+
+  <rect x="36" y="204" width="800" height="58" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="239" text-anchor="middle" font-size="16" font-weight="bold">One comm per unique _all_gather_process_group; results are bit-identical to RCCL</text>
+
+</svg>

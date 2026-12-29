@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="36" y="48" font-size="20" font-weight="bold">Problem 1: Uncoordinated Symm-Mem Attach Hangs Clusters</text>
+
+  <rect x="36" y="76" width="240" height="110" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="156" y="108" text-anchor="middle" font-size="18" font-weight="bold">Rank 0..6 (Ready)</text>
+  <text x="156" y="136" text-anchor="middle" font-size="15" fill="#333">torch 2.15 + nccl2</text>
+  <text x="156" y="162" text-anchor="middle" font-size="15" fill="#2E7D32">Enter symm_mem.rendezvous</text>
+
+  <path d="M278,131 L340,131" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="344" y="76" width="246" height="110" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="467" y="108" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Rank 7 (Mismatch)</text>
+  <text x="467" y="136" text-anchor="middle" font-size="15" fill="#cc0000">Legacy ProcessGroupNCCL</text>
+  <text x="467" y="162" text-anchor="middle" font-size="15" fill="#cc0000">or missing env / 2.14</text>
+
+  <path d="M592,131 L648,131" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="652" y="76" width="184" height="110" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="744" y="114" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">DEADLOCK</text>
+  <text x="744" y="146" text-anchor="middle" font-size="15" fill="#333">Ranks hang inside</text>
+  <text x="744" y="168" text-anchor="middle" font-size="15" fill="#333">collective wait</text>
+
+  <rect x="36" y="206" width="800" height="56" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="240" text-anchor="middle" font-size="16" font-weight="bold">Also: Pipeline Parallel stages hit first forward at different times; exit cleanup aborts</text>
+
+</svg>

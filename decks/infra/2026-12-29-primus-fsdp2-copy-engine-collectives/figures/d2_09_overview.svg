@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="840" height="328" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="36" y="46" font-size="20" font-weight="bold">Primus AutoModel Copy-Engine Collectives Architecture</text>
+
+  <rect x="36" y="74" width="242" height="114" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="157" y="104" text-anchor="middle" font-size="18" font-weight="bold">Two-Vote Lazy Attach</text>
+  <text x="157" y="132" text-anchor="middle" font-size="15" fill="#333">ce_common.py</text>
+  <text x="157" y="158" text-anchor="middle" font-size="14" fill="#333">Checks + rendezvous vote</text>
+  <g ><circle cx="278" cy="131" r="12" fill="#000"/><text x="278" y="137" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text></g>
+
+  <path d="M292,102 L346,102" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M292,160 L346,248" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="350" y="70" width="486" height="92" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="593" y="100" text-anchor="middle" font-size="18" font-weight="bold">SymmMemAllGather (ce_all_gather.py)</text>
+  <text x="593" y="128" text-anchor="middle" font-size="15" fill="#333">set_custom_all_gather(U1..U57) -&gt; symm_mem pool output</text>
+  <text x="593" y="150" text-anchor="middle" font-size="14" fill="#2E7D32" font-weight="bold">Zero-CTA SDMA hipMemcpyBatchAsync (bit-identical)</text>
+  <g ><circle cx="350" cy="116" r="12" fill="#000"/><text x="350" y="122" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text></g>
+
+  <rect x="350" y="182" width="486" height="142" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="593" y="212" text-anchor="middle" font-size="18" font-weight="bold">CopyEngineReduceScatter (ce_reduce_scatter.py)</text>
+  <text x="593" y="240" text-anchor="middle" font-size="15" fill="#333">1 uint8 _staging buffer per PG + _staging_free CUDA event</text>
+  <text x="593" y="268" text-anchor="middle" font-size="15" fill="#0066cc" font-weight="bold">SDMA all_to_all_single(staging, input) -&gt; FP32 mean/sum</text>
+  <text x="593" y="298" text-anchor="middle" font-size="14" fill="#444">Output stays in ordinary HBM; async/unsupported ops fall back</text>
+  <g ><circle cx="350" cy="253" r="12" fill="#000"/><text x="350" y="259" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text></g>
+
+  <rect x="36" y="210" width="242" height="114" rx="6" fill="#f5f5f5" stroke="#000" stroke-dasharray="5,3" stroke-width="1.5"/>
+  <text x="157" y="240" text-anchor="middle" font-size="16" font-weight="bold">Launch &amp; Runtime Env</text>
+  <text x="157" y="266" text-anchor="middle" font-size="14" fill="#333">Linux &gt;= 6.8, torch &gt;= 2.15</text>
+  <text x="157" y="288" text-anchor="middle" font-size="14" fill="#333">TORCH_DIST_USE_NCCL2=1</text>
+  <text x="157" y="310" text-anchor="middle" font-size="14" fill="#1F4E79" font-weight="bold">GPU_MAX_HW_QUEUES &gt;= 4</text>
+
+</svg>

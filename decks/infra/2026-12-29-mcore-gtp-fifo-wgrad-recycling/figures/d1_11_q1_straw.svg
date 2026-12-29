@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="406" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="34" y="48" font-size="20" font-weight="bold" fill="#cc0000">Strawman A: Unbounded Queue</text>
+  <rect x="34" y="74" width="370" height="58" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="219" y="108" text-anchor="middle" font-size="16" font-weight="bold">[fc2, fc1, proj, qkv, L0.fc2, ...]</text>
+  <rect x="34" y="152" width="370" height="112" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="219" y="186" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">No FIFO Cap + No Chain Filter</text>
+  <text x="219" y="216" text-anchor="middle" font-size="15" fill="#333">1. Grouped MoE piles up +35.8 GiB</text>
+  <text x="219" y="242" text-anchor="middle" font-size="15" fill="#cc0000">2. Partial-CG ring slots corrupt</text>
+  <g ><line x1="375" y1="33" x2="393" y2="51" stroke="#cc0000" stroke-width="3.5"/><line x1="393" y1="33" x2="375" y2="51" stroke="#cc0000" stroke-width="3.5"/></g>
+
+  <rect x="450" y="16" width="406" height="268" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="468" y="48" font-size="20" font-weight="bold" fill="#cc0000">Strawman B: Depth 2 Everywhere</text>
+  <rect x="468" y="74" width="370" height="58" rx="6" fill="#ffe6cc" stroke="#000" stroke-width="1.5"/>
+  <text x="653" y="108" text-anchor="middle" font-size="16" font-weight="bold">Dense (2,1) vs Both (2,2)</text>
+  <rect x="468" y="152" width="370" height="112" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="653" y="186" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Wrong Depth Split</text>
+  <text x="653" y="216" text-anchor="middle" font-size="15" fill="#333">Dense depth 2 still hits jitter</text>
+  <text x="653" y="242" text-anchor="middle" font-size="15" fill="#cc0000">MoE depth 2 costs +2.81 GiB HBM</text>
+  <g ><line x1="809" y1="33" x2="827" y2="51" stroke="#cc0000" stroke-width="3.5"/><line x1="827" y1="33" x2="809" y2="51" stroke="#cc0000" stroke-width="3.5"/></g>
+
+</svg>
