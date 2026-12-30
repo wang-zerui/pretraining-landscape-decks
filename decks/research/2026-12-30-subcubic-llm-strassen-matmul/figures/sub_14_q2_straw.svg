@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, DejaVu Sans, Liberation Sans, sans-serif">
+<rect width="872" height="295" fill="#fff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrOrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45f06"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+<text x="436" y="26" text-anchor="middle" font-size="19" font-weight="bold">Strawman: Existing Cubic Fusions Leave S-W Gaps</text>
+<rect x="36" y="56" width="252" height="144" rx="8" fill="#f5f5f5" stroke="#555" stroke-width="1.5"/><text x="162.0" y="124.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">TensorRT-LLM / MPK</text><text x="162.0" y="143.0" text-anchor="middle" font-size="14" fill="#555">MoE SwiGLU only</text>
+<text x="162" y="176" text-anchor="middle" font-size="14" fill="#cc0000">Not dense MLP or block-Q</text>
+<rect x="310" y="56" width="252" height="144" rx="8" fill="#f5f5f5" stroke="#555" stroke-width="1.5"/><text x="436.0" y="124.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">FlashInfer Epilogue</text><text x="436.0" y="143.0" text-anchor="middle" font-size="14" fill="#555">Cubic only</text>
+<text x="436" y="176" text-anchor="middle" font-size="14" fill="#cc0000">No input-quant fusion</text>
+<rect x="584" y="56" width="252" height="144" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="1.7"/><text x="710.0" y="124.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Separate Q Kernel</text><text x="710.0" y="143.0" text-anchor="middle" font-size="14" fill="#555">MLP1 -> HBM -> Q -> MLP2</text>
+<text x="710" y="176" text-anchor="middle" font-size="14" fill="#cc0000">Full activation traffic</text>
+<rect x="128" y="220" width="616" height="48" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="436" y="250" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">Key: Permute rows/cols once — works for ALL matmul algorithms!</text>
+</svg>

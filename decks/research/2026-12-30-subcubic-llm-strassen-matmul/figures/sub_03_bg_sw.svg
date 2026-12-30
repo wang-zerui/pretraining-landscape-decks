@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, DejaVu Sans, Liberation Sans, sans-serif">
+<rect width="872" height="295" fill="#fff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrOrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45f06"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+<text x="436" y="26" text-anchor="middle" font-size="19" font-weight="bold">Strassen-Winograd (S-W) Pipeline in SubCuber (PLDI 2026)</text>
+<rect x="24" y="58" width="196" height="130" rx="8" fill="#fff2cc" stroke="#b45f06" stroke-width="1.6"/><text x="122.0" y="119.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">8 Input-Sums</text><text x="122.0" y="138.0" text-anchor="middle" font-size="14" fill="#555">I0..I3^X, I0..I3^W</text>
+<line x1="220" y1="123" x2="256" y2="123" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="260" y="58" width="188" height="130" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8"/><text x="354.0" y="119.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">K1 Kernel: M0</text><text x="354.0" y="138.0" text-anchor="middle" font-size="14" fill="#555">Hides I/O behind M0</text>
+<line x1="448" y1="123" x2="484" y2="123" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="488" y="58" width="188" height="130" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8"/><text x="582.0" y="119.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">6x K4: M1..M6</text><text x="582.0" y="138.0" text-anchor="middle" font-size="14" fill="#555">Fused output-sums</text>
+<line x1="676" y1="123" x2="712" y2="123" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="716" y="58" width="132" height="130" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.6"/><text x="782.0" y="119.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">7 Out-Sums</text><text x="782.0" y="138.0" text-anchor="middle" font-size="14" fill="#555">O0..O2, Y0..Y3</text>
+<rect x="24" y="214" width="824" height="54" rx="6" fill="#f5f5f5" stroke="#555" stroke-width="1.4"/><text x="436.0" y="247.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Trade: 8 -> 7 sub-matmuls (12.5% fewer MMAs per level) at cost of 8 input-sums + 7 output-sums</text>
+</svg>

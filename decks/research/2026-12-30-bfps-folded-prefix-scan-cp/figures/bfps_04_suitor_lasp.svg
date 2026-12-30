@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, DejaVu Sans, Liberation Sans, sans-serif">
+<rect width="872" height="295" fill="#fff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+    <marker id="arrOrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45f06"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+<rect x="32" y="20" width="172" height="246" rx="8" fill="#fff" stroke="#666" stroke-width="1.3" stroke-dasharray="5,3"/>
+<rect x="32" y="20" width="172" height="34" rx="8" fill="#ffe6cc" stroke="#000" stroke-width="1.4"/>
+<text x="118.0" y="43" text-anchor="middle" font-size="17" font-weight="bold">R0 (even)</text>
+<rect x="244" y="20" width="172" height="246" rx="8" fill="#fff" stroke="#666" stroke-width="1.3" stroke-dasharray="5,3"/>
+<rect x="244" y="20" width="172" height="34" rx="8" fill="#dae8fc" stroke="#000" stroke-width="1.4"/>
+<text x="330.0" y="43" text-anchor="middle" font-size="17" font-weight="bold">R1 (odd)</text>
+<rect x="456" y="20" width="172" height="246" rx="8" fill="#fff" stroke="#666" stroke-width="1.3" stroke-dasharray="5,3"/>
+<rect x="456" y="20" width="172" height="34" rx="8" fill="#ffe6cc" stroke="#000" stroke-width="1.4"/>
+<text x="542.0" y="43" text-anchor="middle" font-size="17" font-weight="bold">R2 (even)</text>
+<rect x="668" y="20" width="172" height="246" rx="8" fill="#fff" stroke="#666" stroke-width="1.3" stroke-dasharray="5,3"/>
+<rect x="668" y="20" width="172" height="34" rx="8" fill="#dae8fc" stroke="#000" stroke-width="1.4"/>
+<text x="754.0" y="43" text-anchor="middle" font-size="17" font-weight="bold">R3 (odd)</text>
+<rect x="54" y="74" width="128" height="46" rx="5" fill="#dae8fc" stroke="#000" stroke-width="1.4"/><text x="118.0" y="103.0" text-anchor="middle" font-size="16" fill="#000">C0 -> S_0</text>
+<rect x="54" y="174" width="128" height="46" rx="5" fill="#ffe6cc" stroke="#000" stroke-width="1.4"/><text x="118.0" y="203.0" text-anchor="middle" font-size="16" fill="#000">C7 -> S_7</text>
+<rect x="266" y="74" width="128" height="46" rx="5" fill="#dae8fc" stroke="#000" stroke-width="1.4"/><text x="330.0" y="103.0" text-anchor="middle" font-size="16" fill="#000">C1 -> S_1</text>
+<rect x="266" y="174" width="128" height="46" rx="5" fill="#ffe6cc" stroke="#000" stroke-width="1.4"/><text x="330.0" y="203.0" text-anchor="middle" font-size="16" fill="#000">C6 -> S_6</text>
+<rect x="478" y="74" width="128" height="46" rx="5" fill="#dae8fc" stroke="#000" stroke-width="1.4"/><text x="542.0" y="103.0" text-anchor="middle" font-size="16" fill="#000">C2 -> S_2</text>
+<rect x="478" y="174" width="128" height="46" rx="5" fill="#ffe6cc" stroke="#000" stroke-width="1.4"/><text x="542.0" y="203.0" text-anchor="middle" font-size="16" fill="#000">C5 -> S_5</text>
+<rect x="690" y="74" width="128" height="46" rx="5" fill="#dae8fc" stroke="#000" stroke-width="1.4"/><text x="754.0" y="103.0" text-anchor="middle" font-size="16" fill="#000">C3 -> S_3</text>
+<rect x="690" y="174" width="128" height="46" rx="5" fill="#ffe6cc" stroke="#000" stroke-width="1.4"/><text x="754.0" y="203.0" text-anchor="middle" font-size="16" fill="#000">C4 -> S_4</text>
+<line x1="182" y1="97" x2="264" y2="97" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<line x1="394" y1="97" x2="476" y2="97" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<line x1="606" y1="97" x2="688" y2="97" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<line x1="754" y1="120" x2="754" y2="170" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<line x1="688" y1="197" x2="606" y2="197" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<line x1="476" y1="197" x2="394" y2="197" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<line x1="264" y1="197" x2="182" y2="197" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+<rect x="198" y="232" width="476" height="32" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.4"/>
+<text x="436" y="254" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Serial chain: 2P-1 dependent P2P hops (X)</text>
+<text x="436" y="286" text-anchor="middle" font-size="15" fill="#555">Temp memory is O(D) but every rank stalls waiting for predecessor state</text>
+</svg>

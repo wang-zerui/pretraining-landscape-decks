@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, DejaVu Sans, Liberation Sans, sans-serif">
+<rect width="872" height="295" fill="#fff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrOrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45f06"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+<text x="436" y="26" text-anchor="middle" font-size="19" font-weight="bold">Static GPU Caching of Weight Input-Sums Eats KV Capacity</text>
+<text x="44" y="88" font-size="16" font-weight="bold">No I^W Cache</text>
+<rect x="196" y="60" width="220" height="44" rx="4" fill="#ffe6cc" stroke="#000" stroke-width="1.4"/><text x="306.0" y="88.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Model Weights</text>
+<rect x="416" y="60" width="420" height="44" rx="4" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/><text x="626.0" y="88.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">KV Cache Room (max B = 407 @ 32K)</text>
+<text x="44" y="160" font-size="16" font-weight="bold">Full Static I^W</text>
+<rect x="196" y="132" width="220" height="44" rx="4" fill="#ffe6cc" stroke="#000" stroke-width="1.4"/><text x="306.0" y="160.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">Model Weights</text>
+<rect x="416" y="132" width="200" height="44" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/><text x="516.0" y="160.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">4x I^W = 1x W size</text>
+<rect x="616" y="132" width="220" height="44" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="1.6"/><text x="726.0" y="160.0" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">KV shrunk (B = 338)</text>
+<rect x="116" y="208" width="640" height="54" rx="8" fill="#fff2cc" stroke="#b45f06" stroke-width="1.5"/>
+<text x="436" y="232" text-anchor="middle" font-size="16" font-weight="bold">Muse Spark 816B (EP8): I^W = 1.3 GiB/layer vs 0.59 GiB / 32K KV</text>
+<text x="436" y="254" text-anchor="middle" font-size="14" fill="#555">Level-1 S-W creates 4 weight input-sums, doubling static weight footprint on GPU</text>
+</svg>

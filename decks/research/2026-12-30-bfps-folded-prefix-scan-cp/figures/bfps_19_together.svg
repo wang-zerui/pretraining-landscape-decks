@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, DejaVu Sans, Liberation Sans, sans-serif">
+<rect width="872" height="295" fill="#fff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+    <marker id="arrOrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45f06"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+<text x="436" y="26" text-anchor="middle" font-size="19" font-weight="bold">End-to-End Forward &amp; Backward Step on Rank r (Exact Zigzag)</text>
+<rect x="24" y="58" width="152" height="74" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/><text x="100.0" y="91.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Local Chunk</text><text x="100.0" y="110.0" text-anchor="middle" font-size="14" fill="#555">Compute T_r, T_2P-1-r</text>
+<line x1="176" y1="95" x2="202" y2="95" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="206" y="58" width="144" height="74" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8"/><text x="278.0" y="91.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Stage 1 Fold</text><text x="278.0" y="110.0" text-anchor="middle" font-size="14" fill="#555">1 P2P round</text>
+<circle cx="208" cy="56" r="13" fill="#0066cc"/><text x="208" y="62" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+<line x1="350" y1="95" x2="376" y2="95" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="380" y="58" width="156" height="74" rx="6" fill="#ffe6cc" stroke="#b45f06" stroke-width="1.8"/><text x="458.0" y="91.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Stage 2 Scan</text><text x="458.0" y="110.0" text-anchor="middle" font-size="14" fill="#555">log2(P)-1 rds</text>
+<circle cx="382" cy="56" r="13" fill="#b45f06"/><text x="382" y="62" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+<line x1="536" y1="95" x2="562" y2="95" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="566" y="58" width="144" height="74" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.8"/><text x="638.0" y="91.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Stage 3 Dist</text><text x="638.0" y="110.0" text-anchor="middle" font-size="14" fill="#555">1 P2P round</text>
+<circle cx="568" cy="56" r="13" fill="#2e7d32"/><text x="568" y="62" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+<line x1="710" y1="95" x2="736" y2="95" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="740" y="58" width="108" height="74" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.8"/><text x="794.0" y="91.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Outputs</text><text x="794.0" y="110.0" text-anchor="middle" font-size="14" fill="#555">S_i^in applied</text>
+<rect x="116" y="170" width="640" height="72" rx="8" fill="#f9fbff" stroke="#0066cc" stroke-width="1.6" stroke-dasharray="5,3"/>
+<text x="436" y="198" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">Backward Pass Reuses BFPS via Zigzag Reversal Symmetry</text>
+<text x="436" y="224" text-anchor="middle" font-size="15" fill="#444">Swap the two local backward summaries on each rank -> identical 3-stage scan</text>
+<path d="M794,132 L794,206 L758,206" fill="none" stroke="#0066cc" stroke-width="2" marker-end="url(#arrBlue)"/>
+<path d="M116,206 L100,206 L100,136" fill="none" stroke="#0066cc" stroke-width="2" marker-end="url(#arrBlue)"/>
+<text x="436" y="276" text-anchor="middle" font-size="15" fill="#555">Total: log2(P)+1 P2P rounds   |   O(D log P) comm/rank   |   O(D) temp storage/rank</text>
+</svg>

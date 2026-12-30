@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, DejaVu Sans, Liberation Sans, sans-serif">
+<rect width="872" height="295" fill="#fff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+    <marker id="arrOrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45f06"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+<text x="436" y="26" text-anchor="middle" font-size="19" font-weight="bold">Two-Level Overlap: Stage-1 Local + 2-Head-Group Pipeline</text>
+<line x1="150" y1="54" x2="846" y2="54" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="844" y="47" text-anchor="end" font-size="14" font-style="italic">time</text>
+<line x1="340" y1="58" x2="340" y2="246" stroke="#888" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="690" y1="58" x2="690" y2="246" stroke="#888" stroke-width="1.2" stroke-dasharray="4,3"/>
+<text x="245" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">Stage 1</text>
+<text x="515" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#b45f06">Stages 2 &amp; 3 (Head Groups)</text>
+<text x="768" y="72" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">Recover</text>
+<text x="140" y="112" text-anchor="end" font-size="15" font-weight="bold">Compute</text>
+<text x="140" y="166" text-anchor="end" font-size="15" font-weight="bold">Comm S0</text>
+<text x="140" y="218" text-anchor="end" font-size="15" font-weight="bold">Comm S1</text>
+<rect x="156" y="88" width="92" height="40" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.3"/><text x="202.0" y="114.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">T_out</text>
+<rect x="252" y="88" width="82" height="40" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.3"/><text x="293.0" y="114.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">T_stay</text>
+<rect x="350" y="88" width="80" height="40" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.3"/><text x="390.0" y="114.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">HG0 op</text>
+<rect x="434" y="88" width="80" height="40" rx="4" fill="#ffe6cc" stroke="#b45f06" stroke-width="1.3"/><text x="474.0" y="114.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">HG1 op</text>
+<rect x="518" y="88" width="80" height="40" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.3"/><text x="558.0" y="114.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">HG0 op</text>
+<rect x="602" y="88" width="80" height="40" rx="4" fill="#ffe6cc" stroke="#b45f06" stroke-width="1.3"/><text x="642.0" y="114.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">HG1 op</text>
+<rect x="700" y="88" width="140" height="40" rx="4" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/><text x="770.0" y="114.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">All heads S_in</text>
+<rect x="252" y="142" width="82" height="40" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.4"/><text x="293.0" y="168.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">S1 P2P</text>
+<rect x="434" y="142" width="80" height="40" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.4"/><text x="474.0" y="168.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">HG0 P2P</text>
+<rect x="602" y="142" width="80" height="40" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.4"/><text x="642.0" y="168.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">HG0 P2P</text>
+<rect x="350" y="194" width="80" height="40" rx="4" fill="#ffe6cc" stroke="#b45f06" stroke-width="1.4"/><text x="390.0" y="220.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">HG1 P2P</text>
+<rect x="518" y="194" width="80" height="40" rx="4" fill="#ffe6cc" stroke="#b45f06" stroke-width="1.4"/><text x="558.0" y="220.0" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">HG1 P2P</text>
+<text x="436" y="274" text-anchor="middle" font-size="15" fill="#555">Two groups hide P2P latency while keeping individual transfers large and launch overhead low</text>
+</svg>
