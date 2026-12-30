@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="452" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="28" y="42" font-size="20" font-weight="bold">MoE All-to-All Under Skewed Routing</text>
+
+  <rect x="30" y="64" width="420" height="46" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="93" text-anchor="middle" font-size="17" font-weight="bold">Router + Turbo DeepEP Dispatch</text>
+
+  <!-- 4 dispatch arrows, heavy red to EP0 -->
+  <path d="M90,110 L90,152" fill="none" stroke="#cc0000" stroke-width="3.5" marker-end="url(#arrRed)"/>
+  <text x="118" y="138" font-size="15" font-weight="bold" fill="#cc0000">hot E0</text>
+  <path d="M200,110 L200,152" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <path d="M300,110 L300,152" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <path d="M400,110 L400,152" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#arrGray)"/>
+
+  <!-- 4 EP ranks -->
+  <rect x="34" y="156" width="112" height="118" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="90" y="182" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">EP0 (Hot)</text>
+  <rect x="44" y="194" width="92" height="68" rx="4" fill="#fff" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="90" y="222" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">E0 surge</text>
+  <text x="90" y="246" text-anchor="middle" font-size="14" fill="#555">long GEMM</text>
+
+  <rect x="158" y="156" width="84" height="118" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="200" y="182" text-anchor="middle" font-size="17" font-weight="bold">EP1</text>
+  <rect x="168" y="194" width="64" height="28" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+  <text x="200" y="213" text-anchor="middle" font-size="14">E2,E3</text>
+  <rect x="168" y="228" width="64" height="34" rx="4" fill="url(#hatchGray)" stroke="#999" stroke-width="1.2"/>
+  <text x="200" y="250" text-anchor="middle" font-size="14" font-weight="bold" fill="#666">IDLE</text>
+
+  <rect x="258" y="156" width="84" height="118" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="300" y="182" text-anchor="middle" font-size="17" font-weight="bold">EP2</text>
+  <rect x="268" y="194" width="64" height="28" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+  <text x="300" y="213" text-anchor="middle" font-size="14">E4,E5</text>
+  <rect x="268" y="228" width="64" height="34" rx="4" fill="url(#hatchGray)" stroke="#999" stroke-width="1.2"/>
+  <text x="300" y="250" text-anchor="middle" font-size="14" font-weight="bold" fill="#666">IDLE</text>
+
+  <rect x="358" y="156" width="84" height="118" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="400" y="182" text-anchor="middle" font-size="17" font-weight="bold">EP3</text>
+  <rect x="368" y="194" width="64" height="28" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+  <text x="400" y="213" text-anchor="middle" font-size="14">E6,E7</text>
+  <rect x="368" y="228" width="64" height="34" rx="4" fill="url(#hatchGray)" stroke="#999" stroke-width="1.2"/>
+  <text x="400" y="250" text-anchor="middle" font-size="14" font-weight="bold" fill="#666">IDLE</text>
+
+  <!-- Combine barrier -->
+  <line x1="30" y1="292" x2="450" y2="292" stroke="#cc0000" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="240" y="318" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Combine Barrier Waits on EP0 Tail</text>
+
+</svg>

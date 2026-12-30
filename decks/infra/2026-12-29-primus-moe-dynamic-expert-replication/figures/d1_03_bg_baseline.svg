@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="452" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="28" y="42" font-size="20" font-weight="bold">Stock Turbo DeepEP Dispatch Path</text>
+
+  <rect x="36" y="64" width="160" height="58" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="116" y="90" text-anchor="middle" font-size="16" font-weight="bold">Router top-k</text>
+  <text x="116" y="112" text-anchor="middle" font-size="14" fill="#444">logical E0..E7</text>
+
+  <path d="M196,93 L252,93" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="256" y="64" width="188" height="58" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="350" y="90" text-anchor="middle" font-size="16" font-weight="bold">Home Map</text>
+  <text x="350" y="112" text-anchor="middle" font-size="14" fill="#444">E0 -> EP0 only</text>
+
+  <path d="M350,122 L350,160" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <text x="362" y="146" font-size="14" font-weight="bold" fill="#cc0000">all E0 tokens</text>
+
+  <rect x="36" y="164" width="408" height="106" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="52" y="190" font-size="17" font-weight="bold" fill="#cc0000">EP0 Turbo grouped_gemm(x, weights)</text>
+  <rect x="52" y="204" width="290" height="48" rx="4" fill="#fff" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="197" y="233" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">E0 (overloaded m_splits[0])</text>
+  <rect x="352" y="204" width="76" height="48" rx="4" fill="#f5f5f5" stroke="#000" stroke-width="1.2"/>
+  <text x="390" y="233" text-anchor="middle" font-size="15">E1</text>
+
+  <rect x="36" y="286" width="408" height="44" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="240" y="314" text-anchor="middle" font-size="16">Combine waits until EP0 finishes full E0 split</text>
+
+</svg>

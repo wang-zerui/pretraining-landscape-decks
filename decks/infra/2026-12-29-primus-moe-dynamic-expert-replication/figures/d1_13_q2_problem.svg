@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">Problem 2: Split GEMMs &amp; Premature DDP Bucket Reduction</text>
+
+  <rect x="34" y="72" width="380" height="250" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="52" y="100" font-size="18" font-weight="bold">EP1 (Replica Holder S0 = E0)</text>
+  <rect x="52" y="120" width="344" height="54" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="224" y="153" text-anchor="middle" font-size="16">Compute S0 wgrad -> EP1.S0.main_grad</text>
+  <path d="M224,174 L224,224" fill="none" stroke="#cc0000" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arrRed)"/>
+  <text x="236" y="206" font-size="15" font-weight="bold" fill="#cc0000">slow / in-flight P2P return</text>
+  <rect x="52" y="228" width="344" height="68" rx="4" fill="#f5f5f5" stroke="#000" stroke-width="1.2"/>
+  <text x="224" y="258" text-anchor="middle" font-size="15">Separate GEMM for slots adds launch tax</text>
+  <text x="224" y="280" text-anchor="middle" font-size="14" fill="#555">and splits backward inputs</text>
+
+  <path d="M414,196 L456,196" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="460" y="72" width="378" height="250" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="478" y="100" font-size="18" font-weight="bold" fill="#cc0000">EP0 (Home Owner of E0)</text>
+  <rect x="478" y="120" width="342" height="54" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+  <text x="649" y="153" text-anchor="middle" font-size="16">Owner E0 wgrad finishes first</text>
+  <rect x="478" y="190" width="342" height="54" rx="4" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="649" y="223" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">DDP Hook Fires AllReduce/RS Early!</text>
+  <text x="649" y="284" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">X Scales &amp; reduces without EP1.S0 grads</text>
+
+</svg>

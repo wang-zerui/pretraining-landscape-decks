@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="272" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">Insight: Bounded-Slot Dynamic Replication (4 Slots/GPU)</text>
+
+  <!-- Existing -->
+  <rect x="32" y="66" width="366" height="200" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="50" y="94" font-size="18" font-weight="bold" fill="#cc0000">Existing: 1-to-1 Home Binding</text>
+  <rect x="50" y="114" width="150" height="58" rx="4" fill="#fff" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="125" y="148" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">EP0: E0 (100%)</text>
+  <rect x="216" y="114" width="164" height="58" rx="4" fill="url(#hatchGray)" stroke="#999" stroke-width="1.2"/>
+  <text x="298" y="148" text-anchor="middle" font-size="15" fill="#666">EP1..EP3 idle</text>
+  <text x="215" y="220" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Hot rank sets whole step time</text>
+
+  <!-- Fat hollow block arrow -->
+  <path d="M410,148 L438,148 L438,134 L464,166 L438,198 L438,184 L410,184 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+
+  <!-- Ours -->
+  <rect x="476" y="66" width="364" height="200" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="494" y="94" font-size="18" font-weight="bold" fill="#2E7D32">Ours: 4-Slot Quota-Capped Pool</text>
+  <rect x="494" y="114" width="102" height="58" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="545" y="140" text-anchor="middle" font-size="15" font-weight="bold">EP0: E0</text>
+  <text x="545" y="160" text-anchor="middle" font-size="14" fill="#2E7D32">capped</text>
+  <rect x="608" y="114" width="102" height="58" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="659" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">EP1.S0</text>
+  <text x="659" y="160" text-anchor="middle" font-size="14" fill="#0066cc">E0 copy</text>
+  <rect x="722" y="114" width="100" height="58" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="772" y="140" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">EP2.S0</text>
+  <text x="772" y="160" text-anchor="middle" font-size="14" fill="#0066cc">E0 copy</text>
+  <text x="658" y="220" text-anchor="middle" font-size="16" font-weight="bold" fill="#2E7D32">Same logical grads; bounded HBM</text>
+
+</svg>

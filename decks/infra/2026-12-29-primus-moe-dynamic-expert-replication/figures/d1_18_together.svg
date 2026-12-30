@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">End-to-End Step Timeline: Plan, Push, Fused GEMM, Return, DDP</text>
+
+  <!-- Lane labels -->
+  <text x="34" y="112" font-size="16" font-weight="bold">Planner /</text>
+  <text x="34" y="132" font-size="16" font-weight="bold">Comm Stream</text>
+
+  <text x="34" y="194" font-size="16" font-weight="bold">Compute</text>
+  <text x="34" y="214" font-size="16" font-weight="bold">Stream</text>
+
+  <text x="34" y="274" font-size="16" font-weight="bold">DDP / PP</text>
+  <text x="34" y="294" font-size="16" font-weight="bold">Guard</text>
+
+  <!-- Comm Lane -->
+  <rect x="150" y="90" width="112" height="52" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="206" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">1. Plan [R,E]</text>
+  <text x="206" y="132" text-anchor="middle" font-size="14">ultraep/node</text>
+
+  <rect x="270" y="90" width="136" height="52" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="338" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">2. Async Push</text>
+  <text x="338" y="132" text-anchor="middle" font-size="14">E0 -> EP1.S0</text>
+
+  <rect x="614" y="90" width="146" height="52" rx="5" fill="#d5e8d4" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="687" y="114" text-anchor="middle" font-size="14" font-weight="bold" fill="#2E7D32">2. Async Return</text>
+  <text x="687" y="132" text-anchor="middle" font-size="14">S0 -> EP0 grad</text>
+
+  <!-- Compute Lane -->
+  <rect x="270" y="172" width="140" height="52" rx="5" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="340" y="196" text-anchor="middle" font-size="14" font-weight="bold">MB0..3 Fwd</text>
+  <text x="340" y="214" text-anchor="middle" font-size="14">GPU re-split</text>
+
+  <rect x="418" y="172" width="186" height="52" rx="5" fill="#d5e8d4" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="511" y="196" text-anchor="middle" font-size="14" font-weight="bold">2. grouped_gemm</text>
+  <text x="511" y="214" text-anchor="middle" font-size="14">[W, S] + wgrad</text>
+
+  <rect x="614" y="172" width="146" height="52" rx="5" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="687" y="196" text-anchor="middle" font-size="14" font-weight="bold">3. Input dgrad</text>
+  <text x="687" y="214" text-anchor="middle" font-size="14">hides return</text>
+
+  <!-- DDP/PP Lane -->
+  <rect x="418" y="254" width="186" height="52" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="511" y="278" text-anchor="middle" font-size="14" font-weight="bold">2. DDP Deferred</text>
+  <text x="511" y="296" text-anchor="middle" font-size="14">3. Slot Restore</text>
+
+  <rect x="768" y="254" width="74" height="52" rx="5" fill="#d5e8d4" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="805" y="278" text-anchor="middle" font-size="14" font-weight="bold" fill="#2E7D32">Ready</text>
+  <text x="805" y="296" text-anchor="middle" font-size="14">DDP AR</text>
+
+  <!-- Sync arrows -->
+  <path d="M406,116 L418,172" fill="none" stroke="#0066cc" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <path d="M760,116 L768,254" fill="none" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <!-- Timeline axis -->
+  <line x1="150" y1="328" x2="834" y2="328" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="492" y="324" text-anchor="middle" font-size="14" fill="#555">optimizer step timeline</text>
+
+</svg>
