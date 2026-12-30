@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, DejaVu Sans, Liberation Sans, sans-serif">
+<rect width="872" height="295" fill="#fff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrOrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45f06"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+<text x="436" y="26" text-anchor="middle" font-size="19" font-weight="bold">Naive S-W Amplifies Error in Block-Scaled Formats</text>
+<rect x="36" y="62" width="196" height="108" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.6"/><text x="134.0" y="112.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">BF16/FP8/FP4 X, W</text><text x="134.0" y="131.0" text-anchor="middle" font-size="14" fill="#555">Low-prec stored</text>
+<line x1="232" y1="116" x2="274" y2="116" stroke="#cc0000" stroke-width="2.4" marker-end="url(#arrRed)"/>
+<rect x="278" y="62" width="196" height="108" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/><text x="376.0" y="112.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Direct Input-Sums</text><text x="376.0" y="131.0" text-anchor="middle" font-size="14" fill="#555">Add without FP32</text>
+<line x1="474" y1="116" x2="516" y2="116" stroke="#cc0000" stroke-width="2.4" marker-end="url(#arrRed)"/>
+<rect x="520" y="62" width="154" height="108" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/><text x="597.0" y="112.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">7 Sub-Matmuls</text><text x="597.0" y="131.0" text-anchor="middle" font-size="14" fill="#555">Range overflow</text>
+<line x1="674" y1="116" x2="706" y2="116" stroke="#cc0000" stroke-width="2.4" marker-end="url(#arrRed)"/>
+<rect x="710" y="62" width="130" height="108" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2.0"/><text x="775.0" y="112.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Output Y</text><text x="775.0" y="131.0" text-anchor="middle" font-size="14" fill="#555">Corrupted!</text>
+<rect x="116" y="202" width="640" height="58" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="1.6"/>
+<text x="436" y="228" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Qwen 2.5 MLP1 max |err| on [-1,1]: FP8 &amp; FP4 hit 10^1 (X)</text>
+<text x="436" y="250" text-anchor="middle" font-size="15" fill="#444">Adding two quantized matrices exceeds block scale range and loses mantissa bits</text>
+</svg>

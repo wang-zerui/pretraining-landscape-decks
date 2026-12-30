@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, DejaVu Sans, Liberation Sans, sans-serif">
+<rect width="872" height="295" fill="#fff" />
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000" /></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000" /></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc" /></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" /></marker>
+    <marker id="arrOrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45f06" /></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" /><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+  <text x="436" y="26" text-anchor="middle" font-size="19" font-weight="bold">Precision-Aware Input- and Output-Sum Quantization</text>
+  <g id="sq1s1">
+    <rect x="28" y="66" width="172" height="110" rx="8" fill="#fff2cc" stroke="#b45f06" stroke-width="1.6" /><text x="114.0" y="117.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">High-Prec Base</text><text x="114.0" y="136.0" text-anchor="middle" font-size="14" fill="#555">Weights / act</text>
+    <line x1="200" y1="121" x2="232" y2="121" stroke="#000" stroke-width="2" marker-end="url(#arr)" />
+    <rect x="236" y="66" width="192" height="110" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8" /><text x="332.0" y="117.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Dequant to FP32</text><text x="332.0" y="136.0" text-anchor="middle" font-size="14" fill="#555">x scale, sum in FP32</text>
+  </g>
+  <g>
+    <line x1="428" y1="121" x2="460" y2="121" stroke="#0066cc" stroke-width="2.4" marker-end="url(#arrBlue)" />
+    <rect x="464" y="66" width="196" height="110" rx="8" fill="#ffe6cc" stroke="#b45f06" stroke-width="1.8" /><text x="562.0" y="117.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#000">Rescale &amp; Cast</text><text x="562.0" y="136.0" text-anchor="middle" font-size="14" fill="#555">max|b_ij| / FP_max</text>
+    <circle cx="446" cy="102" r="13" fill="#0066cc" /><text x="446" y="108" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+  </g>
+  <text x="436" y="284" text-anchor="middle" font-size="14" fill="#555">Checkpoints pre-store static weight input-sums computed from higher-precision base weights</text>
+
+</svg>

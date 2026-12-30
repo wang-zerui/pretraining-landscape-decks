@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, DejaVu Sans, Liberation Sans, sans-serif">
+<rect width="872" height="295" fill="#fff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+    <marker id="arrOrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45f06"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+<text x="436" y="28" text-anchor="middle" font-size="19" font-weight="bold">Strawman: Gather All Chunks or Redistribute Tokens</text>
+<rect x="40" y="56" width="370" height="160" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/>
+<text x="225" y="96" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Strawman A: Gather Summaries</text>
+<text x="225" y="120" text-anchor="middle" font-size="14" fill="#555">(KCP / FLA-CP)</text>
+<text x="225" y="160" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Buffer = O(PD) per rank</text>
+<text x="225" y="190" text-anchor="middle" font-size="15" fill="#444">Every rank stores 2P matrices</text>
+<rect x="462" y="56" width="370" height="160" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/>
+<text x="647" y="96" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Strawman B: Move Tokens</text>
+<text x="647" y="120" text-anchor="middle" font-size="14" fill="#555">(Un-zigzag to contiguous)</text>
+<text x="647" y="160" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Massive Q/K/V/O wire traffic</text>
+<text x="647" y="190" text-anchor="middle" font-size="15" fill="#444">Breaks MLA causal balance</text>
+<rect x="136" y="236" width="600" height="40" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="436" y="262" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">Goal: Move only tiny affine summaries between adjacent ranks</text>
+</svg>

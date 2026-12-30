@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, DejaVu Sans, Liberation Sans, sans-serif">
+<rect width="872" height="295" fill="#fff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+    <marker id="arrOrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45f06"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+<text x="436" y="28" text-anchor="middle" font-size="19" font-weight="bold">Challenge 3: Each Domain Lacks the Other Half Prefix</text>
+<rect x="40" y="56" width="370" height="128" rx="8" fill="#ffe6cc" stroke="#b45f06" stroke-width="1.8"/><text x="225.0" y="116.0" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Even Rank 2k Holds:</text><text x="225.0" y="135.0" text-anchor="middle" font-size="14" fill="#555">E_j, H_j^even, retained T_2j</text>
+<text x="225" y="168" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Missing: G and H_k^odd</text>
+<rect x="462" y="56" width="370" height="128" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8"/><text x="647.0" y="116.0" text-anchor="middle" font-size="18" font-weight="bold" fill="#000">Odd Rank 2k+1 Holds:</text><text x="647.0" y="135.0" text-anchor="middle" font-size="14" fill="#555">G, H_k^odd, retained T_2k</text>
+<text x="647" y="168" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Missing: H_j^even (= E_(j-1))</text>
+<rect x="148" y="210" width="576" height="58" rx="8" fill="#fff2cc" stroke="#b45f06" stroke-width="1.6"/>
+<text x="436" y="236" text-anchor="middle" font-size="17" font-weight="bold">Key alignment: E_(j-1) lives on rank 2k+2</text>
+<text x="436" y="258" text-anchor="middle" font-size="15" fill="#555">One uniform leftward shift (r -> r-1) delivers every missing summary!</text>
+</svg>

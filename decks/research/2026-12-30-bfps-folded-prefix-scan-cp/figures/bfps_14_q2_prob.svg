@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, DejaVu Sans, Liberation Sans, sans-serif">
+<rect width="872" height="295" fill="#fff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/></marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/></marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker>
+    <marker id="arrOrg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45f06"/></marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/><line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+<text x="436" y="28" text-anchor="middle" font-size="19" font-weight="bold">Challenge 2: Second Half Depends on First-Half Total G</text>
+<rect x="36" y="62" width="376" height="84" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="1.8"/><text x="224.0" y="100.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Odd Domain: G_0..G_(P/2-1)</text><text x="224.0" y="119.0" text-anchor="middle" font-size="14" fill="#555">Need local H_k^odd AND full G = T[0:P-1]</text>
+<rect x="460" y="62" width="376" height="84" rx="8" fill="#ffe6cc" stroke="#b45f06" stroke-width="1.8"/><text x="648.0" y="100.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#000">Even Domain: E_(P/2)..E_(P-1)</text><text x="648.0" y="119.0" text-anchor="middle" font-size="14" fill="#555">Only needs local H_j^even = T[P:2j-1]</text>
+<path d="M412,104 L458,104" fill="none" stroke="#cc0000" stroke-width="2.5" stroke-dasharray="5,3" marker-end="url(#arrRed)"/>
+<rect x="156" y="176" width="560" height="66" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.8"/><text x="436.0" y="205.0" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Naive: Wait for odd scan to finish G before even scan starts</text><text x="436.0" y="224.0" text-anchor="middle" font-size="14" fill="#555">Doubles scan depth to 2 log2(P) rounds!</text>
+<text x="436" y="278" text-anchor="middle" font-size="15" fill="#555">Even domain can scan T[P:2j-1] immediately because x is associative</text>
+</svg>
