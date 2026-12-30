@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">Q3 Mechanism: SM100 DeepGEMM 32x32 Fix &amp; RL Hook Re-Attach</text>
+
+  <!-- Step 1: SM100 block_size=32 + Triton dual-store bug fix -->
+  <g data-build="1" data-dim-after="1">
+    <rect x="34" y="70" width="402" height="202" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5" data-hot="1"/>
+    <text x="52" y="100" font-size="18" font-weight="bold" fill="#0066cc">1. SM100 block_size=32 &amp; Dual-Store Fix</text>
+    <rect x="52" y="118" width="366" height="62" rx="4" fill="#fff" stroke="#0066cc" stroke-width="1.2"/>
+    <text x="235" y="144" text-anchor="middle" font-size="15" font-weight="bold">Triton 3.6 SM100 Dual-Store Bug</text>
+    <text x="235" y="166" text-anchor="middle" font-size="14" fill="#cc0000">Storing Q &amp; QT together corrupts row % 4 == 1</text>
+    <rect x="52" y="192" width="366" height="64" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.2"/>
+    <text x="235" y="218" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D32">Quantize Q Once -> transpose_fp8_weight</text>
+    <text x="235" y="240" text-anchor="middle" font-size="14">Supports (1, 32, 32) on SM100; SM90 fails fast</text>
+  </g>
+
+  <path d="M436,171 L468,171" fill="none" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#arrGreen)" data-build="2"/>
+
+  <!-- Step 2: RL lifecycle hook re-attach -->
+  <g data-build="2">
+    <rect x="472" y="70" width="366" height="202" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="1.5" data-hot="2"/>
+    <text x="490" y="100" font-size="18" font-weight="bold" fill="#2E7D32">2. RL Offload / Reload Re-Attach</text>
+    <rect x="490" y="118" width="330" height="62" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.2"/>
+    <text x="655" y="144" text-anchor="middle" font-size="15" font-weight="bold">model.cpu() / model.to(device)</text>
+    <text x="655" y="166" text-anchor="middle" font-size="14">verl RL engines swap weights off GPU</text>
+    <rect x="490" y="192" width="330" height="64" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.5"/>
+    <text x="655" y="218" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D32">reattach_low_precision_all_gather</text>
+    <text x="655" y="240" text-anchor="middle" font-size="14">Idempotent rebind; skips CPU-only tensors</text>
+  </g>
+
+  <rect x="34" y="286" width="804" height="42" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.2"/>
+  <text x="436" y="313" text-anchor="middle" font-size="16">reset_sharded_param() ensures uneven-shard safety across re-attachment</text>
+
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">Problem 3: SM100 32x32 Dual-Store Corruption &amp; RL Hook Loss</text>
+
+  <rect x="36" y="72" width="388" height="248" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="230" y="104" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">1. Triton 3.6 SM100 Dual-Store Bug</text>
+  <text x="230" y="140" text-anchor="middle" font-size="15">DeepGEMM SM100 needs block_size=(1, 32, 32)</text>
+  <text x="230" y="168" text-anchor="middle" font-size="15">Fused kernel writes both Q and QT in one pass</text>
+  <rect x="56" y="194" width="348" height="102" rx="4" fill="#fff" stroke="#cc0000" stroke-width="1.2"/>
+  <text x="230" y="232" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Corrupts row % 4 == 1 of QT</text>
+  <text x="230" y="264" text-anchor="middle" font-size="14" fill="#444">breaks SM100 backward GEMM parity</text>
+
+  <rect x="448" y="72" width="388" height="248" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="642" y="104" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">2. RL Offload / Reload Drops Hooks</text>
+  <text x="642" y="140" text-anchor="middle" font-size="15">verl cycles model.cpu() &lt;-&gt; model.to(device)</text>
+  <text x="642" y="168" text-anchor="middle" font-size="15">Weight swap detaches FSDP2 parameter hooks</text>
+  <rect x="468" y="194" width="348" height="102" rx="4" fill="#fff" stroke="#cc0000" stroke-width="1.2"/>
+  <text x="642" y="232" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Stale Hook &amp; Uneven Shard Mismatch</text>
+  <text x="642" y="264" text-anchor="middle" font-size="14" fill="#444">falls back to BF16 AG or fails reset_sharded_param</text>
+
+</svg>

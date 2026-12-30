@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="272" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">Structural Culprit: BF16 Rounding + Scale Cliffs + Fragmented Hooks</text>
+
+  <rect x="34" y="72" width="250" height="190" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="159" y="102" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">1. BF16 Deadband</text>
+  <text x="159" y="138" text-anchor="middle" font-size="15">FP32 -> BF16 -> FP4/FP8</text>
+  <text x="159" y="168" text-anchor="middle" font-size="15" fill="#444">7-bit mantissa swallows</text>
+  <text x="159" y="194" text-anchor="middle" font-size="15" fill="#444">small AdamW updates</text>
+  <text x="159" y="234" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Diverges from FP32 export</text>
+
+  <path d="M284,167 L312,167" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="316" y="72" width="246" height="190" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="439" y="102" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">2. E8M0 Scale Cliffs</text>
+  <text x="439" y="138" text-anchor="middle" font-size="15">amax / 6.0 (or 448.0)</text>
+  <text x="439" y="168" text-anchor="middle" font-size="15" fill="#444">Step-1 +eps crosses 6.0*2^k</text>
+  <text x="439" y="194" text-anchor="middle" font-size="15" fill="#444">and doubles E8M0 exponent</text>
+  <text x="439" y="234" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Mass Step-1 scale flips</text>
+
+  <path d="M562,167 L590,167" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="594" y="72" width="246" height="190" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="717" y="102" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">3. 4 Fragile Wrappers</text>
+  <text x="717" y="138" text-anchor="middle" font-size="15">4 distinct tensor classes</text>
+  <text x="717" y="168" text-anchor="middle" font-size="15" fill="#444">Ref cycles leak on cpu();</text>
+  <text x="717" y="194" text-anchor="middle" font-size="15" fill="#444">Shard(1)/offload unsupported</text>
+  <text x="717" y="234" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Breaks RL &amp; torch.compile</text>
+
+</svg>

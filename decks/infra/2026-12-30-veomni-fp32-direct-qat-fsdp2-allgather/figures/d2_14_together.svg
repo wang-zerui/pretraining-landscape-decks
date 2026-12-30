@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">End-to-End Zero-BF16 Step: Shard -> Quantize -> AG -> GEMM -> Reduce</text>
+
+  <rect x="34" y="84" width="152" height="128" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="110" y="114" text-anchor="middle" font-size="16" font-weight="bold">FP32 Shard</text>
+  <text x="110" y="142" text-anchor="middle" font-size="14">AdamW updates</text>
+  <text x="110" y="166" text-anchor="middle" font-size="14">Offload subclass</text>
+  <text x="110" y="190" text-anchor="middle" font-size="14">weakref hook</text>
+
+  <path d="M186,148 L216,148" fill="none" stroke="#0066cc" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <rect x="220" y="84" width="176" height="128" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="308" y="114" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">1. Pre-AG Quant</text>
+  <text x="308" y="142" text-anchor="middle" font-size="14">Divisors 7.0 / 464.0</text>
+  <text x="308" y="166" text-anchor="middle" font-size="14">Shard(0) 4b / Shard(1) 1B</text>
+  <text x="308" y="190" text-anchor="middle" font-size="14">DeepGEMM round=False</text>
+
+  <path d="M396,148 L426,148" fill="none" stroke="#0066cc" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <rect x="430" y="84" width="184" height="128" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="522" y="114" text-anchor="middle" font-size="16" font-weight="bold" fill="#2E7D32">2. Post-AG View</text>
+  <text x="522" y="142" text-anchor="middle" font-size="14">Triton dequant / QT</text>
+  <text x="522" y="166" text-anchor="middle" font-size="14">GatheredWeight</text>
+  <text x="522" y="190" text-anchor="middle" font-size="14">recompute_weight=True</text>
+
+  <path d="M614,148 L644,148" fill="none" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="648" y="84" width="190" height="128" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="743" y="114" text-anchor="middle" font-size="16" font-weight="bold">3. Compute &amp; Export</text>
+  <text x="743" y="142" text-anchor="middle" font-size="14">QAT / SM100 DeepGEMM</text>
+  <text x="743" y="166" text-anchor="middle" font-size="14">FSDP2 FP32 reduce</text>
+  <text x="743" y="190" text-anchor="middle" font-size="14">Bit-exact HF export</text>
+
+  <rect x="34" y="240" width="804" height="82" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.2"/>
+  <text x="54" y="270" font-size="16" font-weight="bold">Zero BF16 Intermediate Anywhere on Weight Path</text>
+  <text x="54" y="298" font-size="15" fill="#444">Training QAT, DeepGEMM, TorchAO, and DeepSeek-V4/V4.1 export all execute identical FP32 quantization math</text>
+
+</svg>

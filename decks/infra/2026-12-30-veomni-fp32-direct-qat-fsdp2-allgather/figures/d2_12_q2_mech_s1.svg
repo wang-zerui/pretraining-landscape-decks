@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="32" y="44" font-size="20" font-weight="bold">Q2 Mechanism: Offload Subclass, Dual-Layout MXFP4 &amp; GatheredWeight</text>
+
+  
+  <g>
+    <rect x="34" y="70" width="246" height="200" rx="6" fill="#fff2cc" stroke="#000" stroke-width="3" />
+    <text x="157" y="98" text-anchor="middle" font-size="17" font-weight="bold">1. C++ Offload Subclass</text>
+    <rect x="48" y="116" width="218" height="64" rx="4" fill="#fff" stroke="#000" stroke-width="1.2" />
+    <text x="157" y="142" text-anchor="middle" font-size="14" font-weight="bold">_CPUOffloadAllGatherShard</text>
+    <text x="157" y="164" text-anchor="middle" font-size="14">Preserves hook across .to()</text>
+    <rect x="48" y="192" width="218" height="62" rx="4" fill="#fff" stroke="#000" stroke-width="1.2" />
+    <text x="157" y="218" text-anchor="middle" font-size="15">weakref.ref(local)</text>
+    <text x="157" y="240" text-anchor="middle" font-size="14">Zero ref-cycle leak on cpu()</text>
+  </g>
+
+  <rect x="34" y="284" width="804" height="42" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.2" />
+  <text x="436" y="311" text-anchor="middle" font-size="16">Exposes dtype=bfloat16 so FSDP2 foreach_reduce keeps uniform gradient dtypes</text>
+
+</svg>

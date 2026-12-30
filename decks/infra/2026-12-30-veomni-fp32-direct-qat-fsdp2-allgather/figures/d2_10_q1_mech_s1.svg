@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="32" y="44" font-size="20" font-weight="bold">Q1 Mechanism: Direct FP32 Kernels &amp; Even/RTNE Divisors</text>
+
+  
+  <g>
+    <rect x="34" y="70" width="246" height="200" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="3" />
+    <text x="157" y="98" text-anchor="middle" font-size="18" font-weight="bold" fill="#0066cc">1. Direct FP32 Kernels</text>
+    <rect x="48" y="116" width="218" height="64" rx="4" fill="#fff" stroke="#0066cc" stroke-width="1.2" />
+    <text x="157" y="142" text-anchor="middle" font-size="15" font-weight="bold">quant_cuda / triton_quant</text>
+    <text x="157" y="164" text-anchor="middle" font-size="14">Read FP32 shards directly</text>
+    <rect x="48" y="192" width="218" height="62" rx="4" fill="#fff" stroke="#000" stroke-width="1.2" />
+    <text x="157" y="218" text-anchor="middle" font-size="15">DeepGEMM round_bf16=False</text>
+    <text x="157" y="240" text-anchor="middle" font-size="14">TorchAO FP32 AG pass-through</text>
+  </g>
+
+  <rect x="34" y="284" width="804" height="42" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.2" />
+  <text x="436" y="311" text-anchor="middle" font-size="16">Step-0 stays bit-identical while (6.0, 7.0] absorbs small AdamW steps safely</text>
+
+</svg>

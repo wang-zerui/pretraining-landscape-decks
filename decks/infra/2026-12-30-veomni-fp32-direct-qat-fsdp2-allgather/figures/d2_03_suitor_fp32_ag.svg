@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="452" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="28" y="42" font-size="20" font-weight="bold">Suitor 1: Uncompressed FP32 All-Gather</text>
+
+  <rect x="34" y="64" width="412" height="72" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="240" y="96" text-anchor="middle" font-size="16" font-weight="bold" fill="#2E7D32">Zero BF16 Rounding (Full FP32 Precision)</text>
+  <text x="240" y="120" text-anchor="middle" font-size="14" fill="#333">Avoids 7-bit mantissa truncation</text>
+
+  <path d="M240,136 L240,174" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <text x="252" y="160" font-size="14" font-weight="bold" fill="#cc0000">4 bytes / element</text>
+
+  <rect x="34" y="178" width="412" height="146" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="240" y="210" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Heavy Wire &amp; Staging Overhead</text>
+  <rect x="52" y="226" width="376" height="44" rx="4" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="240" y="254" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">2x BF16 traffic | 8x packed MXFP4</text>
+  <text x="240" y="300" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">X Wastes interconnect on bits GEMM discards</text>
+
+</svg>

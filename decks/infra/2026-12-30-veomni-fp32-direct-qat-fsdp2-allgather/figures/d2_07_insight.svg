@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="272" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">Insight: FP32-Direct Quantize Into Unified GatheredWeight</text>
+
+  <rect x="32" y="68" width="366" height="196" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="50" y="96" font-size="18" font-weight="bold" fill="#cc0000">Existing: FP32 -> BF16 -> Quantize</text>
+  <rect x="50" y="118" width="102" height="54" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+  <text x="101" y="150" text-anchor="middle" font-size="15">FP32</text>
+  <path d="M152,145 L178,145" fill="none" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="182" y="118" width="96" height="54" rx="4" fill="#fff" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="230" y="150" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">BF16 AG</text>
+  <path d="M278,145 L302,145" fill="none" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="306" y="118" width="76" height="54" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+  <text x="344" y="150" text-anchor="middle" font-size="14">Quant</text>
+  <text x="215" y="218" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Deadband + cliffs + 2x-4x bytes</text>
+
+  <path d="M410,148 L438,148 L438,134 L464,166 L438,198 L438,184 L410,184 Z" fill="#fff" stroke="#000" stroke-width="2"/>
+
+  <rect x="476" y="68" width="364" height="196" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="494" y="96" font-size="18" font-weight="bold" fill="#2E7D32">Ours: FP32 -> Direct Quantize -> AG</text>
+  <rect x="494" y="118" width="102" height="54" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+  <text x="545" y="150" text-anchor="middle" font-size="15">FP32</text>
+  <path d="M596,145 L620,145" fill="none" stroke="#0066cc" stroke-width="2" marker-end="url(#arrBlue)"/>
+  <rect x="624" y="118" width="106" height="54" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="677" y="142" text-anchor="middle" font-size="14" font-weight="bold" fill="#0066cc">7.0 / 464.0</text>
+  <text x="677" y="160" text-anchor="middle" font-size="13">4b/8b AG</text>
+  <path d="M730,145 L752,145" fill="none" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="756" y="118" width="68" height="54" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="790" y="150" text-anchor="middle" font-size="14" font-weight="bold" fill="#2E7D32">GW</text>
+  <text x="658" y="218" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D32">Bit-exact parity; 2x-4x smaller wire</text>
+
+</svg>
