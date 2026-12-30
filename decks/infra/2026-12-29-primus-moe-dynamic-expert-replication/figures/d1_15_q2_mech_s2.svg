@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="32" y="44" font-size="20" font-weight="bold">Q2 Mechanism: 2-Segment GEMM, Async P2P &amp; DDP Grad-Ready Deferral</text>
+
+  
+  <g opacity="0.3">
+    <rect x="34" y="70" width="248" height="200" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5" />
+    <text x="158" y="98" text-anchor="middle" font-size="18" font-weight="bold" fill="#0066cc">1. Fused Slot GEMM</text>
+    <rect x="48" y="114" width="220" height="44" rx="4" fill="#fff" stroke="#0066cc" stroke-width="1.2" />
+    <text x="158" y="141" text-anchor="middle" font-size="14">Wait param_AG, async push</text>
+    <rect x="48" y="170" width="220" height="84" rx="4" fill="#fff" stroke="#000" stroke-width="1.5" />
+    <text x="158" y="196" text-anchor="middle" font-size="15" font-weight="bold">grouped_gemm(x, [W, S])</text>
+    <text x="158" y="218" text-anchor="middle" font-size="14">1 launch: L own + B slots</text>
+    <text x="158" y="240" text-anchor="middle" font-size="14" fill="#2E7D32">wgrad_accum_fusion</text>
+  </g>
+
+  <path d="M282,170 L312,170" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)" />
+
+  
+  <g>
+    <rect x="316" y="70" width="256" height="200" rx="6" fill="#fff2cc" stroke="#000" stroke-width="3" />
+    <text x="444" y="98" text-anchor="middle" font-size="18" font-weight="bold">2. Defer &amp; Return Grads</text>
+    <rect x="332" y="114" width="224" height="62" rx="4" fill="#fff" stroke="#000" stroke-width="1.2" />
+    <text x="444" y="140" text-anchor="middle" font-size="15" font-weight="bold">replica_ddp patch</text>
+    <text x="444" y="162" text-anchor="middle" font-size="14">Skip owner mark on last MB</text>
+    <rect x="332" y="188" width="224" height="66" rx="4" fill="#fff" stroke="#0066cc" stroke-width="1.2" />
+    <text x="444" y="214" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">Async P2P Slot Return</text>
+    <text x="444" y="238" text-anchor="middle" font-size="14">Overlap w/ layer input dgrad</text>
+  </g>
+
+  <rect x="34" y="284" width="804" height="44" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.2" />
+  <text x="436" y="312" text-anchor="middle" font-size="16">Every collective depends only on rank-agreed slot tables; zero DDP mismatch</text>
+
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">Q3 Mechanism: Placement Modes &amp; Backward Slot Restore</text>
+
+  <!-- Step 1: per_step vs per_microbatch sticky -->
+  <g data-build="1" data-dim-after="1">
+    <rect x="34" y="70" width="388" height="202" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5" data-hot="1"/>
+    <text x="52" y="100" font-size="18" font-weight="bold" fill="#0066cc">1. Step vs Sticky Microbatch Planning</text>
+    <rect x="52" y="118" width="352" height="62" rx="4" fill="#fff" stroke="#0066cc" stroke-width="1.2"/>
+    <text x="228" y="144" text-anchor="middle" font-size="15" font-weight="bold">per_step (default)</text>
+    <text x="228" y="166" text-anchor="middle" font-size="14">Plan MB0 once; MB1..3 re-split on GPU (0 sync)</text>
+    <rect x="52" y="192" width="352" height="64" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+    <text x="228" y="218" text-anchor="middle" font-size="15" font-weight="bold">per_microbatch + replan_above</text>
+    <text x="228" y="240" text-anchor="middle" font-size="14">Keep slots if max/mean &lt;= threshold; push delta</text>
+  </g>
+
+  <path d="M422,171 L458,171" fill="none" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#arrGreen)" data-build="2"/>
+
+  <!-- Step 2: Backward identity restore + pp_warmup reset -->
+  <g data-build="2">
+    <rect x="462" y="70" width="376" height="202" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="1.5" data-hot="2"/>
+    <text x="480" y="100" font-size="18" font-weight="bold" fill="#2E7D32">2. Autograd Identity Slot Restore</text>
+    <rect x="480" y="118" width="340" height="62" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.2"/>
+    <text x="650" y="144" text-anchor="middle" font-size="15" font-weight="bold">Before MB0 GEMM Backward</text>
+    <text x="650" y="166" text-anchor="middle" font-size="14">Return E4 grads -> re-push E0 into S0</text>
+    <rect x="480" y="192" width="340" height="64" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.2"/>
+    <text x="650" y="218" text-anchor="middle" font-size="15" font-weight="bold">1F1B / ZB / EP-Overlap / Warmup</text>
+    <text x="650" y="240" text-anchor="middle" font-size="14">Enforce MB bwd order; pp_warmup resets state</text>
+  </g>
+
+  <rect x="34" y="286" width="804" height="42" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.2"/>
+  <text x="436" y="313" text-anchor="middle" font-size="16">Activation recompute saves and replays its forward slot table without drifting</text>
+
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">Problem 1: BF16 Deadband &amp; RTZ Scale Cliffs Corrupt Step-1</text>
+
+  <rect x="34" y="70" width="388" height="254" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="52" y="98" font-size="18" font-weight="bold">A. BF16 Rounding Deadband</text>
+  <rect x="52" y="118" width="352" height="58" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.2"/>
+  <text x="228" y="145" text-anchor="middle" font-size="15">FP32 Weight = 1.0 + 1e-4 (AdamW step)</text>
+  <text x="228" y="165" text-anchor="middle" font-size="14" fill="#444">23-bit mantissa tracks update</text>
+  <path d="M228,176 L228,210" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="52" y="214" width="352" height="88" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="228" y="246" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Cast to BF16 -> Stuck at 1.0</text>
+  <text x="228" y="274" text-anchor="middle" font-size="14" fill="#cc0000">7-bit mantissa erases small updates before QAT</text>
+
+  <rect x="448" y="70" width="390" height="254" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="466" y="98" font-size="18" font-weight="bold">B. Power-of-Two Cliff at 6.0 * 2^k</text>
+  <rect x="466" y="118" width="354" height="58" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.2"/>
+  <text x="643" y="145" text-anchor="middle" font-size="15">Step-0 checkpoint block: amax = 6.0 * 2^k</text>
+  <text x="643" y="165" text-anchor="middle" font-size="14" fill="#444">E8M0 scale = 2^k (exact)</text>
+  <path d="M643,176 L643,210" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="466" y="214" width="354" height="88" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="643" y="246" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Divisor 6.0: +eps -> Scale 2^(k+1)!</text>
+  <text x="643" y="274" text-anchor="middle" font-size="14" fill="#cc0000">Quantized payload still maps to 6.0*2^k (worse precision)</text>
+
+</svg>

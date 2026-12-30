@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="272" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">Structural Culprit: Rigid 1-to-1 Expert Ownership &amp; Isolated Hooks</text>
+
+  <rect x="36" y="72" width="246" height="190" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="159" y="102" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">1. Rigid Home Binding</text>
+  <text x="159" y="138" text-anchor="middle" font-size="16">Logical E0 == Physical EP0</text>
+  <text x="159" y="170" text-anchor="middle" font-size="15" fill="#444">EP1..EP3 slots stay absent;</text>
+  <text x="159" y="196" text-anchor="middle" font-size="15" fill="#444">one hot expert stalls all ranks</text>
+  <text x="159" y="234" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">No quota / node-aware split</text>
+
+  <path d="M282,167 L312,167" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="316" y="72" width="246" height="190" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="439" y="102" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">2. Separate DDP Hooks</text>
+  <text x="439" y="138" text-anchor="middle" font-size="16">DDP marks E0 grad_ready</text>
+  <text x="439" y="170" text-anchor="middle" font-size="15" fill="#444">before EP1.S0 returns</text>
+  <text x="439" y="196" text-anchor="middle" font-size="15" fill="#444">replica slot main_grad</text>
+  <text x="439" y="234" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Drops or corrupts grads</text>
+
+  <path d="M562,167 L592,167" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="596" y="72" width="244" height="190" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="718" y="102" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">3. Unordered PP Slots</text>
+  <text x="718" y="138" text-anchor="middle" font-size="16">1F1B MB1 forward overwrites</text>
+  <text x="718" y="170" text-anchor="middle" font-size="15" fill="#444">EP1.S0 before MB0 backward</text>
+  <text x="718" y="196" text-anchor="middle" font-size="15" fill="#444">executes dgrad/wgrad</text>
+  <text x="718" y="234" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Breaks 1F1B / ZB / OV</text>
+
+</svg>

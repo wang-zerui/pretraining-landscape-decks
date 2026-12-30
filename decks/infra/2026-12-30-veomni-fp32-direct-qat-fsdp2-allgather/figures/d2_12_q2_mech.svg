@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">Q2 Mechanism: Offload Subclass, Dual-Layout MXFP4 &amp; GatheredWeight</text>
+
+  <!-- Step 1 -->
+  <g data-build="1" data-dim-after="1">
+    <rect x="34" y="70" width="246" height="200" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5" data-hot="1"/>
+    <text x="157" y="98" text-anchor="middle" font-size="17" font-weight="bold">1. C++ Offload Subclass</text>
+    <rect x="48" y="116" width="218" height="64" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+    <text x="157" y="142" text-anchor="middle" font-size="14" font-weight="bold">_CPUOffloadAllGatherShard</text>
+    <text x="157" y="164" text-anchor="middle" font-size="14">Preserves hook across .to()</text>
+    <rect x="48" y="192" width="218" height="62" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+    <text x="157" y="218" text-anchor="middle" font-size="15">weakref.ref(local)</text>
+    <text x="157" y="240" text-anchor="middle" font-size="14">Zero ref-cycle leak on cpu()</text>
+  </g>
+
+  <path d="M280,170 L312,170" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)" data-build="2" data-dim-after="2"/>
+
+  <!-- Step 2 -->
+  <g data-build="2" data-dim-after="2">
+    <rect x="316" y="70" width="268" height="200" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5" data-hot="2"/>
+    <text x="450" y="98" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">2. _MXFP4ExpertAllGather</text>
+    <rect x="330" y="116" width="240" height="64" rx="4" fill="#fff" stroke="#0066cc" stroke-width="1.2"/>
+    <text x="450" y="142" text-anchor="middle" font-size="14" font-weight="bold">Shard(0): Packed Nibbles</text>
+    <text x="450" y="164" text-anchor="middle" font-size="14">[..., in//2] + async scale_u8</text>
+    <rect x="330" y="192" width="240" height="62" rx="4" fill="#fff" stroke="#0066cc" stroke-width="1.2"/>
+    <text x="450" y="218" text-anchor="middle" font-size="14" font-weight="bold">Shard(1): 1B Unpacked E2M1</text>
+    <text x="450" y="240" text-anchor="middle" font-size="14">Native copy-out -> Triton dequant</text>
+  </g>
+
+  <path d="M584,170 L614,170" fill="none" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#arrGreen)" data-build="3"/>
+
+  <!-- Step 3 -->
+  <g data-build="3">
+    <rect x="618" y="70" width="220" height="200" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="1.5" data-hot="3"/>
+    <text x="728" y="98" text-anchor="middle" font-size="17" font-weight="bold" fill="#2E7D32">3. GatheredWeight</text>
+    <rect x="632" y="116" width="192" height="64" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.2"/>
+    <text x="728" y="142" text-anchor="middle" font-size="14" font-weight="bold">3-Field Wrapper</text>
+    <text x="728" y="164" text-anchor="middle" font-size="14">fp32 / mxfp4 / fp8 / mxfp8</text>
+    <rect x="632" y="192" width="192" height="62" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.5"/>
+    <text x="728" y="218" text-anchor="middle" font-size="14" font-weight="bold" fill="#2E7D32">torch.compile Safe</text>
+    <text x="728" y="240" text-anchor="middle" font-size="14">flatten + act-offload skip</text>
+  </g>
+
+  <rect x="34" y="284" width="804" height="42" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.2"/>
+  <text x="436" y="311" text-anchor="middle" font-size="16">Exposes dtype=bfloat16 so FSDP2 foreach_reduce keeps uniform gradient dtypes</text>
+
+</svg>

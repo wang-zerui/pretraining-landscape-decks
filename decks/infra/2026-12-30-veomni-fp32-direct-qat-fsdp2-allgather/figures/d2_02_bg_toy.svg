@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">Running Example: 2-Rank FSDP2 + EP with FP32 Master W [128, 256]</text>
+
+  <!-- Rank 0 -->
+  <rect x="32" y="66" width="246" height="258" rx="6" fill="#fafafa" stroke="#000" stroke-width="1.5"/>
+  <text x="155" y="92" text-anchor="middle" font-size="18" font-weight="bold">Rank 0 (Shard + Offload)</text>
+  <rect x="46" y="108" width="218" height="58" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="155" y="133" text-anchor="middle" font-size="15" font-weight="bold">FP32 Master W_local</text>
+  <text x="155" y="154" text-anchor="middle" font-size="13.5" fill="#333">S(0) [64,256] | S(1) [128,128]</text>
+  <rect x="46" y="180" width="218" height="52" rx="4" fill="#f5f5f5" stroke="#000" stroke-width="1.2"/>
+  <text x="155" y="211" text-anchor="middle" font-size="14.5">CPUOffloadPolicy (.to())</text>
+  <rect x="46" y="246" width="218" height="60" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.2"/>
+  <text x="155" y="272" text-anchor="middle" font-size="15" font-weight="bold">Block 1x32 / 32x32</text>
+  <text x="155" y="294" text-anchor="middle" font-size="14" fill="#555">Step-0 amax = 6.0 * 2^k</text>
+
+  <!-- Rank 1 -->
+  <rect x="294" y="66" width="246" height="258" rx="6" fill="#fafafa" stroke="#000" stroke-width="1.5"/>
+  <text x="417" y="92" text-anchor="middle" font-size="18" font-weight="bold">Rank 1 (Shard + Offload)</text>
+  <rect x="308" y="108" width="218" height="58" rx="4" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="417" y="133" text-anchor="middle" font-size="15" font-weight="bold">FP32 Master W_local</text>
+  <text x="417" y="154" text-anchor="middle" font-size="13.5" fill="#333">S(0) [64,256] | S(1) [128,128]</text>
+  <rect x="308" y="180" width="218" height="52" rx="4" fill="#f5f5f5" stroke="#000" stroke-width="1.2"/>
+  <text x="417" y="211" text-anchor="middle" font-size="14.5">CPUOffloadPolicy (.to())</text>
+  <rect x="308" y="246" width="218" height="60" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.2"/>
+  <text x="417" y="272" text-anchor="middle" font-size="15" font-weight="bold">AdamW Update W += eps</text>
+  <text x="417" y="294" text-anchor="middle" font-size="14" fill="#555">RL model.cpu() / .to(device)</text>
+
+  <!-- Arrow to consumers -->
+  <path d="M540,195 L586,195" fill="none" stroke="#000" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="563" y="180" text-anchor="middle" font-size="14" font-weight="bold">AG</text>
+
+  <!-- Bound VeomniOp Consumers -->
+  <rect x="590" y="66" width="250" height="258" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="715" y="92" text-anchor="middle" font-size="18" font-weight="bold" fill="#2E7D32">Bound VeomniOp Targets</text>
+  <rect x="608" y="112" width="214" height="56" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.2"/>
+  <text x="715" y="136" text-anchor="middle" font-size="15" font-weight="bold">QAT (MXFP4 / FP8)</text>
+  <text x="715" y="156" text-anchor="middle" font-size="14" fill="#444">TileLang CUDA / Triton ROCm</text>
+  <rect x="608" y="182" width="214" height="56" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.2"/>
+  <text x="715" y="206" text-anchor="middle" font-size="15" font-weight="bold">DeepGEMM (SM90 / SM100)</text>
+  <text x="715" y="226" text-anchor="middle" font-size="14" fill="#444">block_size 128 or 32 (UE8M0)</text>
+  <rect x="608" y="252" width="214" height="56" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.2"/>
+  <text x="715" y="276" text-anchor="middle" font-size="15" font-weight="bold">TorchAO (FP8 / MXFP8)</text>
+  <text x="715" y="296" text-anchor="middle" font-size="14" fill="#444">plus HF FP32 Checkpoint Export</text>
+
+</svg>

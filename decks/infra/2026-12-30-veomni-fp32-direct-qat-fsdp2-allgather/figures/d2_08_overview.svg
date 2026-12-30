@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">VeOmni Zero-BF16 FP32-Direct Quantization Architecture</text>
+
+  <!-- Box 1 -->
+  <rect x="34" y="72" width="244" height="126" rx="6" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="156" y="102" text-anchor="middle" font-size="18" font-weight="bold">FP32-Direct Quantizers</text>
+  <text x="156" y="130" text-anchor="middle" font-size="15" fill="#333">TileLang CUDA + Triton ROCm</text>
+  <text x="156" y="156" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">Even/RTNE: 7.0 &amp; 464.0</text>
+  <text x="156" y="182" text-anchor="middle" font-size="14" fill="#444">_apply_ckpt_quant_defaults</text>
+  <g ><circle cx="278" cy="135" r="12" fill="#000"/><text x="278" y="141" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text></g>
+
+  <path d="M290,135 L324,135" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Box 2 -->
+  <rect x="328" y="72" width="260" height="126" rx="6" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="458" y="102" text-anchor="middle" font-size="18" font-weight="bold">Unified FSDP2 All-Gather</text>
+  <text x="458" y="130" text-anchor="middle" font-size="15" fill="#333">GatheredWeight (fp32/4/8/mx8)</text>
+  <text x="458" y="156" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D32">Shard(0) 4b + Shard(1) 1B</text>
+  <text x="458" y="182" text-anchor="middle" font-size="14" fill="#444">_CPUOffloadAllGatherShard</text>
+  <g ><circle cx="588" cy="135" r="12" fill="#000"/><text x="588" y="141" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text></g>
+
+  <path d="M600,135 L634,135" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Box 3 -->
+  <rect x="638" y="72" width="200" height="126" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="738" y="102" text-anchor="middle" font-size="18" font-weight="bold">SM100 &amp; RL Lifecycle</text>
+  <text x="738" y="130" text-anchor="middle" font-size="15" fill="#333">block_size=32 DeepGEMM</text>
+  <text x="738" y="156" text-anchor="middle" font-size="15" fill="#333">Tiled transpose_fp8_weight</text>
+  <text x="738" y="182" text-anchor="middle" font-size="14" fill="#444">reattach after model.to()</text>
+  <g ><circle cx="638" cy="135" r="12" fill="#000"/><text x="638" y="141" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text></g>
+
+  <rect x="34" y="224" width="804" height="102" rx="6" fill="#f5f5f5" stroke="#000" stroke-dasharray="5,3" stroke-width="1.5"/>
+  <text x="54" y="254" font-size="17" font-weight="bold">Zero Extra FSDP Config: Auto-Discovered From Bound VeomniOp</text>
+  <text x="54" y="282" font-size="15" fill="#1F4E79" font-weight="bold">Covers QAT, DeepGEMM (round_bf16=False), TorchAO, and DeepSeek-V4/V4.1 HF Export</text>
+  <text x="54" y="308" font-size="14" fill="#444">Skips cleanly when mixed_precision.enable=False (inference / frozen DPO reference)</text>
+
+</svg>

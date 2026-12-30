@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">The Design Dilemma: BF16 Deadband vs Uncompressed/Fragile Hooks</text>
+
+  <rect x="32" y="64" width="390" height="262" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="50" y="92" font-size="18" font-weight="bold">(a) Keep BF16 Intermediate + Div 6.0</text>
+  <rect x="50" y="114" width="354" height="52" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="227" y="145" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Deadband drops small AdamW steps</text>
+  <rect x="50" y="180" width="354" height="52" rx="4" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="227" y="211" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Step-1 flips E8M0 scales at 6.0*2^k</text>
+  <text x="227" y="282" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">X Train QAT drifts from FP32 export</text>
+
+  <line x1="436" y1="64" x2="436" y2="326" stroke="#999" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <rect x="450" y="64" width="390" height="262" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="468" y="92" font-size="18" font-weight="bold">(b) Naive FP32 AG or Shard(0)-Only</text>
+  <rect x="468" y="114" width="354" height="52" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.2"/>
+  <text x="645" y="145" text-anchor="middle" font-size="15">FP32 AG sends 2x-8x redundant bytes</text>
+  <rect x="468" y="180" width="354" height="52" rx="4" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="645" y="211" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Shard(1) &amp; CPUOffload drop hooks</text>
+  <text x="645" y="282" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">X Breaks default EP+FSDP &amp; RL offload</text>
+
+</svg>

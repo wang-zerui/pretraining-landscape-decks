@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="32" y="44" font-size="20" font-weight="bold">Q1 Mechanism: Quota Search, Node Cost Gate &amp; Deterministic Split</text>
+
+  
+  <g opacity="0.3">
+    <rect x="34" y="70" width="220" height="196" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+    <text x="144" y="98" text-anchor="middle" font-size="18" font-weight="bold">1. Count All-Gather</text>
+    <text x="144" y="128" text-anchor="middle" font-size="15">1 collective -&gt; [R, E]</text>
+    <rect x="52" y="144" width="184" height="38" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5" />
+    <text x="144" y="168" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">EP0.E0 &gt; load cap</text>
+    <rect x="52" y="194" width="184" height="54" rx="4" fill="#fff" stroke="#000" stroke-width="1.2" />
+    <text x="144" y="218" text-anchor="middle" font-size="14">All ranks hold identical</text>
+    <text x="144" y="238" text-anchor="middle" font-size="14">[R, E] histogram</text>
+  </g>
+
+  <path d="M254,168 L296,168" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)" opacity="0.3" />
+
+  
+  <g opacity="0.3">
+    <rect x="300" y="70" width="276" height="196" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5" />
+    <text x="438" y="98" text-anchor="middle" font-size="18" font-weight="bold" fill="#0066cc">2. ultraep Quota Planner</text>
+    <text x="438" y="128" text-anchor="middle" font-size="15">Binary-search cap in [mean, max]</text>
+    <text x="438" y="156" text-anchor="middle" font-size="15">Gate: min_rows=1024, min_gain=0.1</text>
+    <rect x="318" y="172" width="240" height="78" rx="4" fill="#fff" stroke="#0066cc" stroke-width="1.2" />
+    <text x="438" y="198" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">Node-Aware Cost / Scope</text>
+    <text x="438" y="220" text-anchor="middle" font-size="14">prefer EP1 (N0) over EP2 (N1)</text>
+    <text x="438" y="240" text-anchor="middle" font-size="14">moe_replica_block tile align</text>
+  </g>
+
+  <path d="M576,168 L618,168" fill="none" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#arrGreen)" />
+
+  
+  <g>
+    <rect x="622" y="70" width="216" height="196" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="3" />
+    <text x="730" y="98" text-anchor="middle" font-size="18" font-weight="bold" fill="#2E7D32">3. ReplicaRouter</text>
+    <text x="730" y="128" text-anchor="middle" font-size="15">No extra plan comm</text>
+    <rect x="638" y="144" width="184" height="44" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.2" />
+    <text x="730" y="171" text-anchor="middle" font-size="15">E0 -&gt; EP0 (cap) + EP1.S0</text>
+    <rect x="638" y="200" width="184" height="50" rx="4" fill="#fff" stroke="#2E7D32" stroke-width="1.2" />
+    <text x="730" y="222" text-anchor="middle" font-size="14">Logical bias &amp; aux loss</text>
+    <text x="730" y="242" text-anchor="middle" font-size="14">stay over E0..E7</text>
+  </g>
+
+  <rect x="34" y="282" width="804" height="44" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.2" />
+  <text x="436" y="310" text-anchor="middle" font-size="16">Every EP rank solves the same deterministic plan from [R, E] counts</text>
+
+</svg>

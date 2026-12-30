@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="360pt" viewBox="0 0 872 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="14" y="14" width="844" height="332" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="44" font-size="20" font-weight="bold">Problem 3: 1F1B &amp; Recompute Overwrite Slots Before Backward</text>
+
+  <!-- Timeline -->
+  <text x="36" y="88" font-size="16" font-weight="bold">Pipeline Stage (1F1B):</text>
+
+  <rect x="36" y="110" width="160" height="58" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="116" y="138" text-anchor="middle" font-size="16" font-weight="bold">MB0 Forward</text>
+  <text x="116" y="158" text-anchor="middle" font-size="14" fill="#0066cc">EP1.S0 = E0</text>
+
+  <path d="M196,139 L232,139" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="236" y="110" width="180" height="58" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="326" y="138" text-anchor="middle" font-size="16" font-weight="bold">MB1 Forward</text>
+  <text x="326" y="158" text-anchor="middle" font-size="14" fill="#cc0000">Reassigns S0 -> E4!</text>
+
+  <path d="M416,139 L452,139" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="456" y="110" width="184" height="58" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="548" y="138" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">MB0 Backward</text>
+  <text x="548" y="158" text-anchor="middle" font-size="14" fill="#cc0000">Sees E4 instead of E0!</text>
+
+  <path d="M640,139 L676,139" fill="none" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="680" y="110" width="160" height="58" rx="6" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="760" y="138" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Wrong Grads</text>
+  <text x="760" y="158" text-anchor="middle" font-size="14" fill="#cc0000">E0 grads lost</text>
+
+  <!-- Slot state lane -->
+  <rect x="36" y="206" width="804" height="114" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="56" y="236" font-size="17" font-weight="bold">Two Silent Corruption Modes Without Scoped Restore</text>
+  <text x="56" y="266" font-size="15" fill="#cc0000" font-weight="bold">1. Slot Table Drift: MB1 overwrites S0 before MB0 GEMM backward runs</text>
+  <text x="56" y="294" font-size="15" fill="#cc0000" font-weight="bold">2. Lost Slot Grads / Warmup Pollute: pp_warmup grads or out-of-order steps corrupt owners</text>
+
+</svg>
