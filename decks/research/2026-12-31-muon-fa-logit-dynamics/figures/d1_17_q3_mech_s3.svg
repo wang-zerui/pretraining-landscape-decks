@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff" />
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">3  Selective Intermediate Precision Cuts Drift Without Touching Q/K</text>
+
+  <g opacity="0.3">
+    <rect x="24" y="58" width="252" height="202" rx="8" fill="#f5f5f5" stroke="#000000" stroke-width="1.5" />
+    <text x="150" y="86" text-anchor="middle" font-size="16" font-weight="bold">Keep Q, K, V BF16</text>
+    <rect x="44" y="106" width="212" height="44" rx="5" fill="#dae8fc" stroke="#000000" stroke-width="1.2" />
+    <text x="150" y="134" text-anchor="middle" font-size="15">Q, K, V matmuls: BF16</text>
+    <rect x="44" y="164" width="212" height="44" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5" />
+    <text x="150" y="192" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">O stored in BF16 (drift)</text>
+    <text x="150" y="238" text-anchor="middle" font-size="14" fill="#555555">baseline FA-16</text>
+  </g>
+
+  <g opacity="0.3">
+    <line x1="280" y1="158" x2="306" y2="158" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)" />
+    <rect x="310" y="58" width="254" height="202" rx="8" fill="#ffffff" stroke="#0066cc" stroke-width="2" />
+    <text x="437" y="86" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">Upgrade O Only</text>
+    <rect x="330" y="106" width="214" height="44" rx="5" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.8" />
+    <text x="437" y="134" text-anchor="middle" font-size="15" font-weight="bold">O16: FP16 copy (low mem)</text>
+    <rect x="330" y="164" width="214" height="44" rx="5" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.8" />
+    <text x="437" y="192" text-anchor="middle" font-size="15" font-weight="bold">O32: FP32 copy (no ovf.)</text>
+    <text x="437" y="238" text-anchor="middle" font-size="14" fill="#0066cc">cuts primary Delta D_i error</text>
+  </g>
+
+  <g>
+    <line x1="568" y1="158" x2="592" y2="158" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)" />
+    <rect x="596" y="58" width="252" height="202" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="4" />
+    <text x="722" y="86" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">+ P32 for P*V</text>
+    <rect x="616" y="106" width="212" height="44" rx="5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8" />
+    <text x="722" y="134" text-anchor="middle" font-size="15" font-weight="bold">O16+P32 or O32+P32</text>
+    <rect x="616" y="164" width="212" height="44" rx="5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8" />
+    <text x="722" y="192" text-anchor="middle" font-size="15">no QK-Norm / no clip</text>
+    <text x="722" y="238" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">Kimi K3 also keeps O FP32</text>
+  </g>
+
+</svg>

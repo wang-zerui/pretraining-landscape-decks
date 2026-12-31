@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">Running Example: Llama-Style Block (ProjectionBlock, d_in = 512)</text>
+
+  <!-- Shared input statistics -->
+  <rect x="24" y="58" width="420" height="214" rx="8" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="42" y="84" font-size="16" font-weight="bold">Shared Input Second-Moment Pools</text>
+
+  <rect x="42" y="100" width="176" height="68" rx="6" fill="#fff2cc" stroke="#000000" stroke-width="1.5"/>
+  <text x="130" y="126" text-anchor="middle" font-size="15" font-weight="bold">C_qkv (shared)</text>
+  <text x="130" y="150" text-anchor="middle" font-size="14">q, k, v projections</text>
+
+  <rect x="248" y="100" width="176" height="68" rx="6" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="336" y="126" text-anchor="middle" font-size="15" font-weight="bold">C_o</text>
+  <text x="336" y="150" text-anchor="middle" font-size="14">attn output proj</text>
+
+  <rect x="42" y="186" width="176" height="68" rx="6" fill="#fff2cc" stroke="#000000" stroke-width="1.5"/>
+  <text x="130" y="212" text-anchor="middle" font-size="15" font-weight="bold">C_gu (shared)</text>
+  <text x="130" y="236" text-anchor="middle" font-size="14">gate, up projections</text>
+
+  <rect x="248" y="186" width="176" height="68" rx="6" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="336" y="212" text-anchor="middle" font-size="15" font-weight="bold">C_down</text>
+  <text x="336" y="236" text-anchor="middle" font-size="14">MLP down proj</text>
+
+  <!-- Spectrum bars for e_1..e_512 -->
+  <rect x="470" y="58" width="378" height="214" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="659" y="84" text-anchor="middle" font-size="16" font-weight="bold">Eigenvectors of C_qkv (e_1 ... e_512)</text>
+
+  <rect x="502" y="102" width="44" height="132" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="524" y="254" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">e_1</text>
+
+  <rect x="556" y="176" width="28" height="58" fill="#ffe6cc" stroke="#000000" stroke-width="1.2"/>
+  <rect x="590" y="196" width="24" height="38" fill="#ffe6cc" stroke="#000000" stroke-width="1.2"/>
+  <rect x="620" y="208" width="22" height="26" fill="#ffe6cc" stroke="#000000" stroke-width="1.2"/>
+  <text x="598" y="254" text-anchor="middle" font-size="14">e_2..e_37</text>
+
+  <rect x="656" y="218" width="16" height="16" fill="#dae8fc" stroke="#000000" stroke-width="1"/>
+  <rect x="678" y="221" width="16" height="13" fill="#dae8fc" stroke="#000000" stroke-width="1"/>
+  <rect x="700" y="223" width="16" height="11" fill="#dae8fc" stroke="#000000" stroke-width="1"/>
+  <rect x="722" y="225" width="16" height="9" fill="#dae8fc" stroke="#000000" stroke-width="1"/>
+  <rect x="744" y="226" width="16" height="8" fill="#dae8fc" stroke="#000000" stroke-width="1"/>
+  <rect x="766" y="227" width="16" height="7" fill="#dae8fc" stroke="#000000" stroke-width="1"/>
+  <rect x="788" y="228" width="16" height="6" fill="#dae8fc" stroke="#000000" stroke-width="1"/>
+  <text x="738" y="254" text-anchor="middle" font-size="14">e_38 ... e_512 (tail)</text>
+  <text x="688" y="140" text-anchor="middle" font-size="14" font-style="italic" fill="#444444">AdamW handles emb, LM head, norms</text>
+
+</svg>

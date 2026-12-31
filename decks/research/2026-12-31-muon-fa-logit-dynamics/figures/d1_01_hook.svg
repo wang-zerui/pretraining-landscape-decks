@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="480" height="360" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="24" y="28" width="432" height="104" rx="8" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="42" y="56" font-size="18" font-weight="bold">Pretraining Loop (GPT-2 RoPE)</text>
+  <rect x="44" y="70" width="176" height="46" rx="6" fill="#fff2cc" stroke="#000000" stroke-width="1.5"/>
+  <text x="132" y="99" text-anchor="middle" font-size="16" font-weight="bold">BF16 FlashAttn</text>
+  <line x1="224" y1="93" x2="256" y2="93" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="260" y="70" width="176" height="46" rx="6" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="348" y="99" text-anchor="middle" font-size="16" font-weight="bold">Muon (NS5)</text>
+
+  <line x1="240" y1="136" x2="240" y2="174" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <text x="256" y="160" font-size="15" font-weight="bold" fill="#cc0000">late-stage run</text>
+
+  <rect x="24" y="180" width="432" height="154" rx="8" fill="#ffffff" stroke="#cc0000" stroke-width="2"/>
+  <text x="42" y="208" font-size="18" font-weight="bold" fill="#cc0000">Head H7 Max Attention Logit</text>
+  <!-- Axes -->
+  <line x1="68" y1="306" x2="424" y2="306" stroke="#000000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="68" y1="306" x2="68" y2="224" stroke="#000000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="418" y="326" text-anchor="end" font-size="14" fill="#444444">training steps</text>
+  <!-- Baseline curve (flat-ish) -->
+  <path d="M68,296 Q180,282 280,280 T408,278" fill="none" stroke="#666666" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <text x="398" y="270" text-anchor="end" font-size="14" fill="#555555">expected ref.</text>
+  <!-- Spike curve -->
+  <path d="M68,296 Q180,282 250,276 C300,272 340,248 408,224" fill="none" stroke="#cc0000" stroke-width="3"/>
+  <text x="328" y="236" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">excess drift!</text>
+  <rect x="248" y="264" width="160" height="40" fill="url(#hatchRed)" opacity="0.22"/>
+
+</svg>

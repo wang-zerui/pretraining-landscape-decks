@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">3  FastMuonT Async CUDA Backend Overlaps Gram &amp; Roots With Bwd</text>
+
+  <g data-build="1" data-dim-after="1">
+    <rect x="24" y="58" width="252" height="202" rx="8" fill="#fff2cc" stroke="#000000" stroke-width="1.5" data-hot="1"/>
+    <text x="150" y="88" text-anchor="middle" font-size="16" font-weight="bold">Forward Hook Capture</text>
+    <rect x="42" y="108" width="216" height="54" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    <text x="150" y="140" text-anchor="middle" font-size="15">BF16 inputs, chunked</text>
+    <text x="150" y="196" text-anchor="middle" font-size="14">4 stats per Llama block</text>
+    <text x="150" y="218" text-anchor="middle" font-size="14">excludes recomputation</text>
+  </g>
+
+  <g data-build="2" data-dim-after="2">
+    <line x1="280" y1="158" x2="306" y2="158" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+    <rect x="310" y="58" width="254" height="202" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" data-hot="2"/>
+    <text x="437" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">Side CUDA Stream</text>
+    <rect x="328" y="108" width="218" height="54" rx="5" fill="#ffffff" stroke="#0066cc" stroke-width="1.5"/>
+    <text x="437" y="131" text-anchor="middle" font-size="14" font-weight="bold">begin() before last Bwd</text>
+    <text x="437" y="151" text-anchor="middle" font-size="14">Gram + NCCL pool + roots</text>
+    <text x="437" y="196" text-anchor="middle" font-size="14">reuses recent eigenbasis</text>
+    <text x="437" y="218" text-anchor="middle" font-size="14">repairs/fallback to eigh</text>
+  </g>
+
+  <g data-build="3">
+    <line x1="568" y1="158" x2="592" y2="158" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+    <rect x="596" y="58" width="252" height="202" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2.5" data-hot="3"/>
+    <text x="722" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">Current-Step Update</text>
+    <rect x="614" y="108" width="216" height="54" rx="5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+    <text x="722" y="131" text-anchor="middle" font-size="14" font-weight="bold">10-iter NS (BF16 in/FP32)</text>
+    <text x="722" y="151" text-anchor="middle" font-size="14">not a lagged root!</text>
+    <text x="722" y="196" text-anchor="middle" font-size="14">sharded update across DDP</text>
+    <text x="722" y="218" text-anchor="middle" font-size="14">toner.fast.v3 checkpoint</text>
+  </g>
+
+</svg>
