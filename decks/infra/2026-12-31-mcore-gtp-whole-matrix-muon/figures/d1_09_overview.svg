@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="320pt" viewBox="0 0 872 320" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="20" y="16" width="832" height="288" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="38" y="46" font-size="20" font-weight="bold">GTPPlacement Contract in Megatron-Core</text>
+
+  <rect x="40" y="68" width="792" height="58" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="103" text-anchor="middle" font-size="18" font-weight="bold">Shared GTP Scheduler &amp; Prefetch Chains (Zero Changes to mlp.py / TE)</text>
+
+  <rect x="40" y="144" width="248" height="136" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="164" y="176" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">Expert Ownership</text>
+  <text x="164" y="206" text-anchor="middle" font-size="15">initialize_module()</text>
+  <text x="164" y="232" text-anchor="middle" font-size="15">All-to-all to owners</text>
+  <text x="164" y="256" text-anchor="middle" font-size="14" fill="#444">Empty (0,n) non-owners</text>
+  <circle cx="64" cy="168" r="12" fill="#000"/>
+<text x="64" y="174" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+
+  <path d="M292,212 L310,212" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+
+  <rect x="314" y="144" width="248" height="136" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="438" y="176" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">Collectives</text>
+  <text x="438" y="206" text-anchor="middle" font-size="15">Packed AG (plain CUDA)</text>
+  <text x="438" y="232" text-anchor="middle" font-size="15">Stacked RS (symm pool)</text>
+  <text x="438" y="256" text-anchor="middle" font-size="14" fill="#444">BF16 + native MXFP8</text>
+  <circle cx="338" cy="168" r="12" fill="#000"/>
+<text x="338" y="174" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+
+  <path d="M566,212 L584,212" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+
+  <rect x="588" y="144" width="244" height="136" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="2"/>
+  <text x="710" y="176" text-anchor="middle" font-size="18" font-weight="bold" fill="#2E7D32">Muon &amp; DCP</text>
+  <text x="710" y="206" text-anchor="middle" font-size="15">is_gtp_row_sharded=False</text>
+  <text x="710" y="232" text-anchor="middle" font-size="15">Local NS (0 A2A)</text>
+  <text x="710" y="256" text-anchor="middle" font-size="14" fill="#444">Bidirectional DCP keys</text>
+  <circle cx="612" cy="168" r="12" fill="#000"/>
+<text x="612" y="174" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+
+</svg>

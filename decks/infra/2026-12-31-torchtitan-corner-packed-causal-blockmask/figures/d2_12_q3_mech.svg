@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="34" font-size="20" font-weight="bold">Quest 3: Direct BlockMask Construction and Safe Fallbacks</text>
+
+  <g data-dim-after="1">
+    <rect x="24" y="60" width="400" height="220" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" data-hot="1"/>
+    <text x="224" y="92" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">Public BlockMask(...) Constructor</text>
+    <circle cx="50" cy="84" r="12" fill="#0066cc"/>
+<text x="50" y="90" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+    <text x="224" y="132" text-anchor="middle" font-size="15">seq_lengths = (seq_len, seq_len)</text>
+    <text x="224" y="162" text-anchor="middle" font-size="15">BLOCK_SIZE = (q_size, kv_size)</text>
+    <text x="224" y="192" text-anchor="middle" font-size="15">Reuse kv_indices + full_* + dq_write_order*</text>
+    <text x="224" y="236" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D32">Attach real mask_mod (no 2nd transpose)</text>
+  </g>
+
+  <g data-build="2">
+    <path d="M428,170 L464,170" fill="none" stroke="#2E7D32" stroke-width="3" marker-end="url(#arrGreen)"/>
+    <rect x="468" y="60" width="380" height="220" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5" data-hot="2"/>
+    <text x="658" y="92" text-anchor="middle" font-size="18" font-weight="bold">Exact Fallback Guard Conditions</text>
+    <text x="658" y="132" text-anchor="middle" font-size="15">Rectangular tiles (256x128 flex_flash)</text>
+    <text x="658" y="162" text-anchor="middle" font-size="15">Small blocks (q_size &lt;= 2)</text>
+    <text x="658" y="192" text-anchor="middle" font-size="15">Incomplete tail (seq_len % q_size != 0)</text>
+    <text x="658" y="236" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F4E79">Post-CP permutation rebuild stays untouched</text>
+  </g>
+
+</svg>

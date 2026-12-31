@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="34" font-size="20" font-weight="bold">Structural Culprit: Per-Expert Row Sharding Splits Every 2D Matrix</text>
+
+  <rect x="24" y="56" width="380" height="206" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="214" y="86" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Single Matrix E0 Split Across 4 GPUs</text>
+  <rect x="44" y="106" width="340" height="32" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+  <text x="214" y="128" text-anchor="middle" font-size="15">Rank 0: E0 rows [0 .. m/4)</text>
+  <rect x="44" y="144" width="340" height="32" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+  <text x="214" y="166" text-anchor="middle" font-size="15">Rank 1: E0 rows [m/4 .. m/2)</text>
+  <rect x="44" y="182" width="340" height="32" rx="4" fill="#fff" stroke="#000" stroke-width="1.2"/>
+  <text x="214" y="204" text-anchor="middle" font-size="15">Rank 2..3: E0 rows [m/2 .. m)</text>
+  <text x="214" y="244" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">No rank can run orthogonalization locally</text>
+
+  <path d="M412,159 L460,159" fill="none" stroke="#cc0000" stroke-width="3" marker-end="url(#arrRed)"/>
+
+  <rect x="468" y="56" width="380" height="206" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="658" y="86" text-anchor="middle" font-size="18" font-weight="bold">Consequence for Newton-Schulz</text>
+  <text x="658" y="124" text-anchor="middle" font-size="16">1. Scatter/gather whole [m, n] every step</text>
+  <text x="658" y="158" text-anchor="middle" font-size="16">2. Stage full tensors in allocator pool</text>
+  <text x="658" y="192" text-anchor="middle" font-size="16">3. Replicate or synchronize optimizer state</text>
+  <text x="658" y="236" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Root cause: sharding axis mismatch</text>
+
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="FreeSans, Helvetica, Arial, sans-serif">
+<defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="34" font-size="20" font-weight="bold">Corner Grid Output Has Wrong seq_lengths, BLOCK_SIZE, and dQ Rules</text>
+  <rect x="24" y="60" width="396" height="204" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="222" y="92" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Mismatched BlockMask Fields</text>
+  <text x="222" y="130" text-anchor="middle" font-size="16">corner_block_mask reports len = 2*(L/B)</text>
+  <text x="222" y="162" text-anchor="middle" font-size="16">BLOCK_SIZE=(2,2) + corner_mask_mod</text>
+  <text x="222" y="194" text-anchor="middle" font-size="16">In-place field overwrite triggers re-transpose</text>
+  <text x="222" y="236" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Must pass public BlockMask(...) directly</text>
+
+  <rect x="452" y="60" width="396" height="204" rx="8" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="650" y="92" text-anchor="middle" font-size="18" font-weight="bold">Unsafe Shapes Break Corner Geometry</text>
+  <text x="650" y="130" text-anchor="middle" font-size="16">flex_flash uses rectangular 256x128 tiles</text>
+  <text x="650" y="162" text-anchor="middle" font-size="16">Incomplete tail blocks lack end corner B-1</text>
+  <text x="650" y="194" text-anchor="middle" font-size="16">CP permutation changes token order</text>
+  <text x="650" y="236" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F4E79">Guard non-square / tail / CP rebuilds</text>
+
+</svg>

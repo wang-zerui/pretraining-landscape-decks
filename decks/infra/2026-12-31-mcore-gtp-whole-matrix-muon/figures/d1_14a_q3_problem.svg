@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="FreeSans, Helvetica, Arial, sans-serif">
+<defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <text x="24" y="34" font-size="20" font-weight="bold">Without Placement Metadata, Muon and DCP Assume Row Shards</text>
+
+  <rect x="24" y="60" width="396" height="204" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="222" y="92" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">1. Muon Checks is_gtp_weight_remat</text>
+  <text x="222" y="130" text-anchor="middle" font-size="16">GTP params carry is_gtp_weight_remat=True</text>
+  <text x="222" y="162" text-anchor="middle" font-size="16">Muon assumes dim-0 is row-sharded</text>
+  <text x="222" y="194" text-anchor="middle" font-size="16">Still runs A2A + fails on (0, n) stubs</text>
+  <text x="222" y="236" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Must distinguish row-sharded vs. whole</text>
+
+  <rect x="452" y="60" width="396" height="204" rx="8" fill="#fff2cc" stroke="#cc0000" stroke-width="2"/>
+  <text x="650" y="92" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">2. DCP Key &amp; Offset Mismatch</text>
+  <text x="650" y="130" text-anchor="middle" font-size="16">row_shard keys shard dim 0 across EGTP</text>
+  <text x="650" y="162" text-anchor="middle" font-size="16">whole_matrix owners hold axis-0 unsharded</text>
+  <text x="650" y="194" text-anchor="middle" font-size="16">Empty (0, n) stubs conflict on strict load</text>
+  <text x="650" y="236" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Needs bidirectional checkpoint offsets</text>
+</svg>

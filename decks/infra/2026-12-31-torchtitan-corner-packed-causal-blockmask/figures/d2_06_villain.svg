@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="34" font-size="20" font-weight="bold">Structural Culprit: Blind Pairwise Sweep Ignores Monotone Interval</text>
+
+  <rect x="24" y="58" width="400" height="206" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="224" y="88" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">What create_block_mask Sees</text>
+  <text x="224" y="128" text-anchor="middle" font-size="16">Arbitrary black-box predicate f(q, kv)</text>
+  <text x="224" y="162" text-anchor="middle" font-size="16">Assumes isolated holes could hide inside</text>
+  <text x="224" y="196" text-anchor="middle" font-size="16">Exhaustively tests all 16,384 cells</text>
+  <text x="224" y="238" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">O(B^2) work per block</text>
+
+  <path d="M430,161 L466,161" fill="none" stroke="#0066cc" stroke-width="3" marker-end="url(#arrBlue)"/>
+
+  <rect x="472" y="58" width="376" height="206" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="660" y="88" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">Actual Packed Causal Geometry</text>
+  <text x="660" y="128" text-anchor="middle" font-size="16">Each row q sees contiguous [lower(q), q]</text>
+  <text x="660" y="162" text-anchor="middle" font-size="16">lower(q) = max(doc_start[q], q - W + 1)</text>
+  <text x="660" y="196" text-anchor="middle" font-size="16">lower(q) is nondecreasing with q</text>
+  <text x="660" y="238" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F4E79">No interior holes can ever exist</text>
+
+</svg>

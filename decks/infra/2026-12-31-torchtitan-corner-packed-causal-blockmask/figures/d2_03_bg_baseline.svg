@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="34" font-size="20" font-weight="bold">Baseline Packed BlockMask Construction in TorchTitan</text>
+
+  <rect x="24" y="64" width="166" height="96" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="107" y="98" text-anchor="middle" font-size="17" font-weight="bold">positions</text>
+  <text x="107" y="122" text-anchor="middle" font-size="14">resets to 0 at</text>
+  <text x="107" y="142" text-anchor="middle" font-size="14">each doc start</text>
+
+  <path d="M192,112 L228,112" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="232" y="64" width="188" height="96" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="326" y="96" text-anchor="middle" font-size="17" font-weight="bold">and_masks(...)</text>
+  <text x="326" y="122" text-anchor="middle" font-size="14">causal + doc_start</text>
+  <text x="326" y="142" text-anchor="middle" font-size="14">+ optional window</text>
+
+  <path d="M422,112 L458,112" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="462" y="64" width="212" height="96" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="568" y="94" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">create_block_mask</text>
+  <text x="568" y="122" text-anchor="middle" font-size="15">Tests all (B x B) pairs</text>
+  <text x="568" y="144" text-anchor="middle" font-size="14" fill="#cc0000">BLOCK_SIZE = 128</text>
+
+  <path d="M676,112 L712,112" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="716" y="64" width="132" height="96" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="782" y="98" text-anchor="middle" font-size="17" font-weight="bold">BlockMask</text>
+  <text x="782" y="124" text-anchor="middle" font-size="14">Indices + dQ</text>
+  <text x="782" y="144" text-anchor="middle" font-size="14">write schedule</text>
+
+  <rect x="24" y="190" width="824" height="84" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="222" text-anchor="middle" font-size="17" font-weight="bold">Called Twice per Hybrid Layer Set: Once for Global + Once for Sliding Window</text>
+  <text x="436" y="250" text-anchor="middle" font-size="15" fill="#444">Every packed microbatch recomputes doc_start and sweeps all 128x128 pairs per active block</text>
+
+</svg>

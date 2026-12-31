@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="320pt" viewBox="0 0 872 320" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <text x="24" y="34" font-size="20" font-weight="bold">Quest 2: Packed Forward/Backward AG + Stacked Symmetric RS</text>
+
+  <g>
+    <rect x="24" y="60" width="248" height="230" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="3.5" />
+    <text x="148" y="90" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">Pack Owned Experts</text>
+    <text x="148" y="124" text-anchor="middle" font-size="15">BF16: weight bytes</text>
+    <text x="148" y="152" text-anchor="middle" font-size="15">MXFP8 fwd: rowwise</text>
+    <text x="148" y="180" text-anchor="middle" font-size="15">MXFP8 bwd: columnwise</text>
+    <rect x="44" y="204" width="208" height="34" rx="4" fill="#fff" stroke="#0066cc" stroke-width="1" />
+    <text x="148" y="226" text-anchor="middle" font-size="14">torch.cat(..., out=slot)</text>
+    <text x="148" y="268" text-anchor="middle" font-size="14" fill="#444">Plain CUDA staging buffer</text>
+  </g>
+
+  </svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="328" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="46" font-size="20" font-weight="bold">Suitor 1: row_shard + Muon Exchange</text>
+
+  <text x="36" y="84" font-size="16" font-weight="bold">Compute</text>
+  <rect x="128" y="64" width="90" height="34" rx="4" fill="#d5e8d4" stroke="#000" stroke-width="1.2"/>
+  <text x="173" y="86" text-anchor="middle" font-size="14">Bwd</text>
+  <rect x="220" y="64" width="96" height="34" rx="4" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="268" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000" paint-order="stroke" stroke="#fff" stroke-width="3">Stall</text>
+  <rect x="318" y="64" width="54" height="34" rx="4" fill="#dae8fc" stroke="#000" stroke-width="1.2"/>
+  <text x="345" y="86" text-anchor="middle" font-size="14">NS</text>
+  <rect x="374" y="64" width="66" height="34" rx="4" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="407" y="86" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000" paint-order="stroke" stroke="#fff" stroke-width="3">Stall</text>
+
+  <text x="36" y="138" font-size="16" font-weight="bold">NCCL</text>
+  <rect x="220" y="118" width="96" height="34" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="268" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">A2A Gather</text>
+  <rect x="374" y="118" width="66" height="34" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="407" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">Scatter</text>
+
+  <rect x="36" y="182" width="404" height="134" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="238" y="214" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">X Exposed Optimizer Tail</text>
+  <text x="238" y="246" text-anchor="middle" font-size="15">No compute left during optimizer.step()</text>
+  <text x="238" y="274" text-anchor="middle" font-size="15">Dual-stream buffers swell allocator pool</text>
+  <text x="238" y="300" text-anchor="middle" font-size="14" fill="#444">Each step re-assembles all E0..E7 shards</text>
+
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="328" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="46" font-size="20" font-weight="bold">Suitor 1: Exhaustive 128x128 Sweep</text>
+
+  <rect x="44" y="72" width="144" height="128" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <line x1="80" y1="72" x2="80" y2="200" stroke="#cc0000" stroke-width="1"/>
+  <line x1="116" y1="72" x2="116" y2="200" stroke="#cc0000" stroke-width="1"/>
+  <line x1="152" y1="72" x2="152" y2="200" stroke="#cc0000" stroke-width="1"/>
+  <line x1="44" y1="104" x2="188" y2="104" stroke="#cc0000" stroke-width="1"/>
+  <line x1="44" y1="136" x2="188" y2="136" stroke="#cc0000" stroke-width="1"/>
+  <line x1="44" y1="168" x2="188" y2="168" stroke="#cc0000" stroke-width="1"/>
+  <text x="116" y="224" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">All 16,384 pairs checked</text>
+
+  <rect x="216" y="72" width="224" height="128" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="328" y="104" text-anchor="middle" font-size="17" font-weight="bold">Per-Pair Kernel</text>
+  <text x="328" y="134" text-anchor="middle" font-size="15">Reads doc_start[q]</text>
+  <text x="328" y="160" text-anchor="middle" font-size="15">16,384x per block</text>
+  <text x="328" y="186" text-anchor="middle" font-size="14" fill="#444">Even for empty/full tiles</text>
+
+  <rect x="36" y="242" width="408" height="82" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="240" y="274" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Quadratic Block-Build Work</text>
+  <text x="240" y="304" text-anchor="middle" font-size="15">Scales poorly to 131K-196K packed tokens</text>
+
+</svg>
