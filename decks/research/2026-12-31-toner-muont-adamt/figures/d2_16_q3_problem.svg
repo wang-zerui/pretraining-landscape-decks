@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">3  Synchronous Eigendecomposition Stalls Every Optimizer Step</text>
+
+  <!-- Timeline lane -->
+  <text x="24" y="88" font-size="16" font-weight="bold">Main Stream</text>
+  <rect x="148" y="60" width="170" height="48" rx="5" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="233" y="90" text-anchor="middle" font-size="15" font-weight="bold">Fwd (all uB)</text>
+  <rect x="322" y="60" width="170" height="48" rx="5" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="407" y="90" text-anchor="middle" font-size="15" font-weight="bold">Bwd (last uB)</text>
+  <rect x="496" y="60" width="214" height="48" rx="5" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="2"/>
+  <rect x="518" y="70" width="170" height="28" rx="3" fill="#ffffff"/>
+  <text x="603" y="89" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">Gram + Pool + Eigh</text>
+  <rect x="714" y="60" width="132" height="48" rx="5" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="780" y="90" text-anchor="middle" font-size="15" font-weight="bold">Opt Step</text>
+
+  <!-- Wasted stall bracket -->
+  <line x1="496" y1="128" x2="710" y2="128" stroke="#cc0000" stroke-width="2.5"/>
+  <text x="603" y="154" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Exposed stall on critical path</text>
+
+  <rect x="148" y="184" width="698" height="72" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+  <text x="497" y="214" text-anchor="middle" font-size="16" font-weight="bold">Reference PyTorch backend runs full eigh() every step</text>
+  <text x="497" y="240" text-anchor="middle" font-size="15" fill="#444444">Needs async side-stream overlap + fast root refinement without lagging statistics</text>
+
+</svg>

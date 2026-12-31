@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">Running Example: Head H7 (124M GPT-2, RoPE)</text>
+
+  <!-- Tokens -->
+  <rect x="24" y="54" width="146" height="218" rx="8" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="97" y="80" text-anchor="middle" font-size="16" font-weight="bold">Tokens x_i</text>
+  <rect x="40" y="94" width="114" height="28" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="97" y="114" text-anchor="middle" font-size="15">x1: "The"</text>
+  <rect x="40" y="128" width="114" height="28" rx="4" fill="#fff2cc" stroke="#000000" stroke-width="1.5"/>
+  <text x="97" y="148" text-anchor="middle" font-size="15" font-weight="bold">x2: "."</text>
+  <rect x="40" y="162" width="114" height="28" rx="4" fill="#fff2cc" stroke="#000000" stroke-width="1.5"/>
+  <text x="97" y="182" text-anchor="middle" font-size="15" font-weight="bold">x3: "\n"</text>
+  <rect x="40" y="196" width="114" height="28" rx="4" fill="#fff2cc" stroke="#000000" stroke-width="1.5"/>
+  <text x="97" y="216" text-anchor="middle" font-size="15" font-weight="bold">x4: ","</text>
+  <rect x="40" y="230" width="114" height="28" rx="4" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="97" y="250" text-anchor="middle" font-size="15">x5: "cat"</text>
+
+  <!-- Projections -->
+  <line x1="174" y1="112" x2="216" y2="112" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="174" y1="163" x2="216" y2="163" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="174" y1="214" x2="216" y2="214" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="220" y="84" width="118" height="48" rx="6" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="279" y="114" text-anchor="middle" font-size="17" font-weight="bold">W_Q -> q_i</text>
+  <rect x="220" y="140" width="118" height="48" rx="6" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="279" y="170" text-anchor="middle" font-size="17" font-weight="bold">W_K -> k_j</text>
+  <rect x="220" y="196" width="118" height="48" rx="6" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="279" y="226" text-anchor="middle" font-size="17" font-weight="bold">W_V -> v_j</text>
+
+  <!-- Attention block -->
+  <line x1="342" y1="108" x2="386" y2="128" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="342" y1="164" x2="386" y2="148" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="342" y1="220" x2="546" y2="220" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="390" y="64" width="300" height="196" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <text x="540" y="90" text-anchor="middle" font-size="16" font-weight="bold">Head H7 FlashAttention</text>
+  <rect x="410" y="106" width="112" height="58" rx="6" fill="#fff2cc" stroke="#000000" stroke-width="1.5"/>
+  <text x="466" y="132" text-anchor="middle" font-size="16" font-weight="bold">Scores S</text>
+  <text x="466" y="152" text-anchor="middle" font-size="14">P = softmax(S)</text>
+
+  <line x1="526" y1="135" x2="548" y2="135" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="552" y="106" width="118" height="132" rx="6" fill="#fff2cc" stroke="#000000" stroke-width="1.5"/>
+  <text x="611" y="148" text-anchor="middle" font-size="18" font-weight="bold">O = P V</text>
+  <text x="611" y="176" text-anchor="middle" font-size="14">stored in HBM</text>
+  <text x="611" y="198" text-anchor="middle" font-size="14">for backward</text>
+
+  <!-- Optimizer -->
+  <line x1="694" y1="158" x2="730" y2="158" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="734" y="88" width="116" height="140" rx="8" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="792" y="128" text-anchor="middle" font-size="17" font-weight="bold">Backward</text>
+  <text x="792" y="152" text-anchor="middle" font-size="16">G_Q, G_K</text>
+  <line x1="752" y1="168" x2="832" y2="168" stroke="#000000" stroke-width="1.2"/>
+  <text x="792" y="194" text-anchor="middle" font-size="16" font-weight="bold">Muon NS5</text>
+  <text x="792" y="214" text-anchor="middle" font-size="14">step t</text>
+
+</svg>

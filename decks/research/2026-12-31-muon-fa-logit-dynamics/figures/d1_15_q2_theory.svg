@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">Theorem 4.4: Two-Stage Separation on Retrieval Model</text>
+
+  <!-- Axes -->
+  <rect x="34" y="56" width="490" height="214" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <!-- Shaded stages -->
+  <rect x="35" y="57" width="185" height="212" fill="#d5e8d4" opacity="0.45"/>
+  <rect x="220" y="57" width="303" height="212" fill="#f8cecc" opacity="0.45"/>
+  <line x1="220" y1="56" x2="220" y2="270" stroke="#666666" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+  <text x="128" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">Early: overlap</text>
+  <text x="372" y="82" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Late: quadratic split</text>
+
+  <!-- Schematic curves -->
+  <path d="M52,248 Q160,214 260,204 T500,192" fill="none" stroke="#1f4e79" stroke-width="3"/>
+  <path d="M52,248 Q160,212 220,198 C290,180 390,130 498,74" fill="none" stroke="#cc0000" stroke-width="3"/>
+  <text x="494" y="216" text-anchor="end" font-size="14" font-weight="bold" fill="#1f4e79">hi-prec: O(log n)</text>
+  <rect x="234" y="102" width="168" height="24" rx="4" fill="#ffffff" opacity="0.88"/>
+  <text x="396" y="119" text-anchor="end" font-size="14" font-weight="bold" fill="#cc0000">lo-prec gap: Theta(n^2)</text>
+
+  <text x="279" y="290" text-anchor="middle" font-size="14" font-weight="bold">training step n</text>
+
+  <!-- Right side assumptions / theorem box -->
+  <rect x="548" y="56" width="300" height="214" rx="8" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="698" y="84" text-anchor="middle" font-size="17" font-weight="bold">Theorem 4.4 Summary</text>
+  <rect x="566" y="100" width="264" height="44" rx="5" fill="#d5e8d4" stroke="#000000" stroke-width="1.2"/>
+  <text x="698" y="128" text-anchor="middle" font-size="15">(i) Both converge to L*</text>
+  <rect x="566" y="154" width="264" height="48" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="698" y="176" text-anchor="middle" font-size="14">(ii) Early relative gap:</text>
+  <text x="698" y="194" text-anchor="middle" font-size="14" font-weight="bold">at most linear O(n)</text>
+  <rect x="566" y="212" width="264" height="48" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="698" y="234" text-anchor="middle" font-size="14">(iii) Late relative gap:</text>
+  <text x="698" y="252" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">Omega(n^2 / log n)</text>
+
+</svg>

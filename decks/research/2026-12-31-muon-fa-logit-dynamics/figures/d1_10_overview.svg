@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">Three-Stage Analysis &amp; Kernel-Precision Fix on Head H7</text>
+
+  <!-- Stage 1 -->
+  <rect x="24" y="54" width="252" height="214" rx="8" fill="#fff2cc" stroke="#000000" stroke-width="1.5"/>
+  <text x="150" y="84" text-anchor="middle" font-size="17" font-weight="bold">Localize Source</text>
+  <rect x="44" y="104" width="212" height="52" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="150" y="136" text-anchor="middle" font-size="15">BF16 O vs P ablation</text>
+  <rect x="44" y="170" width="212" height="54" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="150" y="194" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Delta O -&gt; Delta D_i</text>
+  <text x="150" y="214" text-anchor="middle" font-size="14">dominant rounding path</text>
+  <circle cx="48" cy="72" r="12" fill="#1f4e79"/>
+  <text x="48" y="77" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">1</text>
+
+
+  <path d="M282,160 L300,160 L300,148 L314,164 L300,180 L300,168 L282,168 Z" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+
+  <!-- Stage 2 -->
+  <rect x="318" y="54" width="252" height="214" rx="8" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="444" y="84" text-anchor="middle" font-size="17" font-weight="bold">Drift Mechanism</text>
+  <rect x="338" y="104" width="212" height="52" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="444" y="136" text-anchor="middle" font-size="15">Rank-1 + constant sign</text>
+  <rect x="338" y="170" width="212" height="54" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="444" y="194" text-anchor="middle" font-size="15" font-weight="bold">NS5 + Theorem 4.4</text>
+  <text x="444" y="214" text-anchor="middle" font-size="14">early overlap, late split</text>
+  <circle cx="342" cy="72" r="12" fill="#1f4e79"/>
+  <text x="342" y="77" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">2</text>
+
+
+  <path d="M576,160 L594,160 L594,148 L608,164 L594,180 L594,168 L576,168 Z" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+
+  <!-- Stage 3 -->
+  <rect x="612" y="54" width="236" height="214" rx="8" fill="#d5e8d4" stroke="#000000" stroke-width="1.5"/>
+  <text x="730" y="84" text-anchor="middle" font-size="17" font-weight="bold">Kernel Fix</text>
+  <rect x="630" y="104" width="200" height="52" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+  <text x="730" y="136" text-anchor="middle" font-size="15">O16 / O32 (FP16/32)</text>
+  <rect x="630" y="170" width="200" height="54" rx="6" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/>
+  <text x="730" y="194" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">+ P32 for P*V</text>
+  <text x="730" y="214" text-anchor="middle" font-size="14">same Kimi K3 idea</text>
+  <circle cx="636" cy="72" r="12" fill="#2e7d32"/>
+  <text x="636" y="77" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">3</text>
+
+
+</svg>

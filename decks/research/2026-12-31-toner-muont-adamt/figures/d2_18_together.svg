@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">Putting It Together: One FastMuonT Step Timeline (Rank 0)</text>
+
+  <!-- Main stream -->
+  <text x="24" y="104" font-size="16" font-weight="bold">Main Stream</text>
+  <rect x="150" y="72" width="214" height="52" rx="6" fill="#fff2cc" stroke="#000000" stroke-width="1.5"/>
+  <text x="257" y="95" text-anchor="middle" font-size="15" font-weight="bold">Fwd + Hook Capture</text>
+  <text x="257" y="114" text-anchor="middle" font-size="14">(chunked X_t slices)</text>
+  <circle cx="166" cy="76" r="12" fill="#1f4e79"/>
+  <text x="166" y="81" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">1</text>
+
+
+  <rect x="372" y="72" width="256" height="52" rx="6" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="500" y="95" text-anchor="middle" font-size="15" font-weight="bold">Final Microbatch Bwd</text>
+  <text x="500" y="114" text-anchor="middle" font-size="14">(DDP grad sync)</text>
+
+  <rect x="636" y="72" width="210" height="52" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="741" y="95" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">NS(M H) R + WD</text>
+  <text x="741" y="114" text-anchor="middle" font-size="14">H_(1/2), R_(1/8)</text>
+  <circle cx="652" cy="76" r="12" fill="#1f4e79"/>
+  <text x="652" y="81" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">2</text>
+
+
+  <!-- Side stream -->
+  <text x="24" y="198" font-size="16" font-weight="bold" fill="#2e7d32">Side Stream</text>
+  <rect x="150" y="166" width="214" height="52" rx="6" fill="#ffffff" stroke="#888888" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="257" y="198" text-anchor="middle" font-size="14" font-style="italic" fill="#666666">await begin()</text>
+
+  <rect x="372" y="166" width="256" height="52" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="500" y="189" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">Pool C_t + Root Engine</text>
+  <text x="500" y="208" text-anchor="middle" font-size="14">overlapped with Bwd</text>
+  <circle cx="388" cy="170" r="12" fill="#2e7d32"/>
+  <text x="388" y="175" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">3</text>
+
+
+  <path d="M628,192 L660,192 L660,128" fill="none" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <text x="742" y="198" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">ready for step()</text>
+
+  <line x1="150" y1="248" x2="846" y2="248" stroke="#000000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="498" y="274" text-anchor="middle" font-size="15" font-weight="bold">wall-clock time (hidden behind last microbatch backward)</text>
+
+</svg>

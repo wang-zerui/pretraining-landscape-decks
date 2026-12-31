@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff" />
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">1  Controlled FP32 Ablations Isolate Stored O as Dominant Culprit</text>
+
+  
+  <g opacity="0.3">
+    <rect x="24" y="58" width="254" height="202" rx="8" fill="#ffffff" stroke="#cc0000" stroke-width="2" />
+    <text x="151" y="88" text-anchor="middle" font-size="17" font-weight="bold">Test 1: P=FP32, O=BF16</text>
+    <rect x="46" y="106" width="96" height="44" rx="5" fill="#d5e8d4" stroke="#000000" stroke-width="1.5" />
+    <text x="94" y="134" text-anchor="middle" font-size="15" font-weight="bold">P: FP32</text>
+    <rect x="160" y="106" width="96" height="44" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="2" />
+    <text x="208" y="134" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">O: BF16</text>
+    <line x1="151" y1="154" x2="151" y2="188" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)" />
+    <rect x="46" y="192" width="210" height="48" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5" />
+    <text x="151" y="222" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">Spike stays large</text>
+  </g>
+
+  
+  <g opacity="0.3">
+    <line x1="282" y1="158" x2="306" y2="158" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)" />
+    <rect x="310" y="58" width="254" height="202" rx="8" fill="#ffffff" stroke="#0066cc" stroke-width="2" />
+    <text x="437" y="88" text-anchor="middle" font-size="17" font-weight="bold">Test 2: P=BF16, O=FP32</text>
+    <rect x="332" y="106" width="96" height="44" rx="5" fill="#fff2cc" stroke="#000000" stroke-width="1.5" />
+    <text x="380" y="134" text-anchor="middle" font-size="15">P: BF16</text>
+    <rect x="446" y="106" width="96" height="44" rx="5" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+    <text x="494" y="134" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">O: FP32</text>
+    <line x1="437" y1="154" x2="437" y2="188" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)" />
+    <rect x="332" y="192" width="210" height="48" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5" />
+    <text x="437" y="222" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">Most excess removed</text>
+  </g>
+
+  
+  <g>
+    <line x1="568" y1="158" x2="592" y2="158" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)" />
+    <rect x="596" y="58" width="252" height="202" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="4" />
+    <text x="722" y="88" text-anchor="middle" font-size="17" font-weight="bold">Test 3: O=FP32 + P=FP32</text>
+    <rect x="618" y="106" width="94" height="44" rx="5" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+    <text x="665" y="134" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">P: FP32</text>
+    <rect x="732" y="106" width="94" height="44" rx="5" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+    <text x="779" y="134" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">O: FP32</text>
+    <line x1="722" y1="154" x2="722" y2="188" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)" />
+    <rect x="618" y="192" width="208" height="48" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" />
+    <text x="722" y="222" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">Matches FP32 ref.</text>
+  </g>
+
+</svg>

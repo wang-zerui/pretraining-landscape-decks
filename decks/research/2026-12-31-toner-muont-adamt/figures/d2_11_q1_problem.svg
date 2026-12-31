@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">1  Naive Input-Activation Capture Bloats Memory and Drifts Scale</text>
+
+  <rect x="24" y="64" width="388" height="196" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="218" y="96" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Buffer Every Sampled Row</text>
+  <rect x="52" y="118" width="332" height="72" rx="5" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <rect x="88" y="136" width="260" height="36" rx="4" fill="#ffffff"/>
+  <text x="218" y="160" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Stores all X_t across microbatches</text>
+  <text x="218" y="226" text-anchor="middle" font-size="15">Huge HBM spike before opt step</text>
+
+  <rect x="460" y="64" width="388" height="196" rx="8" fill="#fff2cc" stroke="#000000" stroke-width="1.5"/>
+  <text x="654" y="96" text-anchor="middle" font-size="18" font-weight="bold">Unnormalized Second Moment</text>
+  <rect x="488" y="118" width="332" height="72" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="654" y="148" text-anchor="middle" font-size="15">Raw C_t scale shifts across layers</text>
+  <text x="654" y="172" text-anchor="middle" font-size="15">and steps -> bad ridge eps</text>
+  <text x="654" y="226" text-anchor="middle" font-size="15">Zero/tiny eigenvalues blow up C^(-a)</text>
+
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">Putting It Together on Head H7: O32+P32 Breaks the Drift Loop</text>
+
+  <!-- Tokens -->
+  <rect x="24" y="64" width="128" height="178" rx="8" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="88" y="92" text-anchor="middle" font-size="16" font-weight="bold">Tokens</text>
+  <text x="88" y="122" text-anchor="middle" font-size="15">"The"</text>
+  <text x="88" y="148" text-anchor="middle" font-size="15">"."</text>
+  <text x="88" y="174" text-anchor="middle" font-size="15">"\n"</text>
+  <text x="88" y="200" text-anchor="middle" font-size="15">","</text>
+  <text x="88" y="226" text-anchor="middle" font-size="15">"cat"</text>
+
+  <line x1="156" y1="154" x2="188" y2="154" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- BF16 QKV -->
+  <rect x="192" y="94" width="118" height="118" rx="6" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="251" y="138" text-anchor="middle" font-size="16" font-weight="bold">W_Q, W_K</text>
+  <text x="251" y="162" text-anchor="middle" font-size="15">W_V (BF16)</text>
+  <text x="251" y="188" text-anchor="middle" font-size="14" fill="#2e7d32">untouched</text>
+
+  <line x1="314" y1="154" x2="346" y2="154" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Fixed FA Kernel -->
+  <rect x="350" y="64" width="238" height="178" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2.5"/>
+  <text x="469" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">FlashAttn (Fixed)</text>
+  <rect x="370" y="108" width="198" height="46" rx="5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+  <text x="469" y="137" text-anchor="middle" font-size="15" font-weight="bold">P in FP32 for P*V</text>
+  <rect x="370" y="168" width="198" height="52" rx="5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+  <text x="469" y="191" text-anchor="middle" font-size="15" font-weight="bold">O stored in FP32</text>
+  <text x="469" y="211" text-anchor="middle" font-size="14" fill="#2e7d32">Delta O ~ 0</text>
+  <circle cx="584" cy="66" r="12" fill="#2e7d32"/>
+  <text x="584" y="71" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">3</text>
+
+
+  <!-- Cut red wire -->
+  <line x1="592" y1="154" x2="646" y2="154" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+  <text x="619" y="142" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">clean</text>
+  <text x="619" y="176" text-anchor="middle" font-size="14" fill="#2e7d32">D_i</text>
+
+  <!-- Backward + Muon -->
+  <rect x="650" y="64" width="198" height="178" rx="8" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="749" y="96" text-anchor="middle" font-size="16" font-weight="bold">Muon (NS5)</text>
+  <rect x="668" y="114" width="162" height="50" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="749" y="145" text-anchor="middle" font-size="15">no rank-1 bias</text>
+  <rect x="668" y="176" width="162" height="48" rx="5" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="749" y="206" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">stable logits</text>
+  <circle cx="652" cy="66" r="12" fill="#1f4e79"/>
+  <text x="652" y="71" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">2</text>
+
+
+  <text x="436" y="276" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">Full attention capacity preserved without QK-Norm or QK-Clip tuning</text>
+
+</svg>

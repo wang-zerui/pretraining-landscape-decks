@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff" />
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5" />
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">1  Chunked Gram + Trace-Normalized Ridge Keeps Stats Stable &amp; Tiny</text>
+
+  <g opacity="0.3">
+    <rect x="24" y="58" width="254" height="202" rx="8" fill="#fff2cc" stroke="#000000" stroke-width="1.5" />
+    <text x="151" y="88" text-anchor="middle" font-size="16" font-weight="bold">Chunked Gram</text>
+    <rect x="42" y="108" width="218" height="58" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="151" y="134" text-anchor="middle" font-size="15">slice microbatch X_t</text>
+    <text x="151" y="156" text-anchor="middle" font-size="15" font-weight="bold">accumulate X^T X / k_t</text>
+    <text x="151" y="206" text-anchor="middle" font-size="14">4 shared pools / block</text>
+    <text x="151" y="228" text-anchor="middle" font-size="14">(qkv, o, gate/up, down)</text>
+  </g>
+
+  <g opacity="0.3">
+    <line x1="282" y1="158" x2="306" y2="158" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)" />
+    <rect x="310" y="58" width="254" height="202" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+    <text x="437" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">Online EMA C_t</text>
+    <rect x="328" y="108" width="218" height="58" rx="5" fill="#ffffff" stroke="#0066cc" stroke-width="1.5" />
+    <text x="437" y="134" text-anchor="middle" font-size="14" font-weight="bold">C_t = rho*C_(t-1) +</text>
+    <text x="437" y="154" text-anchor="middle" font-size="14">(1-rho) X_t^T X_t / k_t</text>
+    <text x="437" y="206" text-anchor="middle" font-size="14">rho = 0.938 (Marin)</text>
+    <text x="437" y="228" text-anchor="middle" font-size="14">rho = 0.95 (nanoGPT)</text>
+  </g>
+
+  <g>
+    <line x1="568" y1="158" x2="592" y2="158" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)" />
+    <rect x="596" y="58" width="252" height="202" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="4" />
+    <text x="722" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">Trace-Scaled Factors</text>
+    <rect x="614" y="108" width="216" height="58" rx="5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5" />
+    <text x="722" y="132" text-anchor="middle" font-size="14" font-weight="bold">A_t = d C_t/tr(C_t) + eps I</text>
+    <text x="722" y="154" text-anchor="middle" font-size="14">eps = 0.001</text>
+    <text x="722" y="206" text-anchor="middle" font-size="14" font-weight="bold">H_a = A_t^(-a)</text>
+    <text x="722" y="228" text-anchor="middle" font-size="14" font-weight="bold">R_b = sqrt(d) H_b / ||H_b||_F</text>
+  </g>
+
+</svg>

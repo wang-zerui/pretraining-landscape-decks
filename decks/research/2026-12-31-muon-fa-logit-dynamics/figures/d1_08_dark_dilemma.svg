@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="24" y="34" width="396" height="236" rx="8" fill="#ffffff" stroke="#cc0000" stroke-width="2"/>
+  <text x="222" y="68" text-anchor="middle" font-size="19" font-weight="bold" fill="#cc0000">(a) Keep fast BF16 FlashAttn</text>
+  <rect x="64" y="96" width="316" height="60" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="222" y="122" text-anchor="middle" font-size="16" font-weight="bold">BF16 O storage stays on</text>
+  <text x="222" y="144" text-anchor="middle" font-size="14">no Q/K caps applied</text>
+  <line x1="222" y1="160" x2="222" y2="188" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="64" y="192" width="316" height="54" rx="6" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="1.5"/>
+  <rect x="92" y="203" width="260" height="32" rx="4" fill="#ffffff"/>
+  <text x="222" y="225" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Logits blow up in late stage</text>
+
+  <text x="436" y="160" text-anchor="middle" font-size="22" font-weight="bold" fill="#444444">vs</text>
+
+  <rect x="452" y="34" width="396" height="236" rx="8" fill="#ffffff" stroke="#cc0000" stroke-width="2"/>
+  <text x="650" y="68" text-anchor="middle" font-size="19" font-weight="bold" fill="#cc0000">(b) Cap Q/K or drop FlashAttn</text>
+  <rect x="492" y="96" width="316" height="60" rx="6" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="650" y="122" text-anchor="middle" font-size="16" font-weight="bold">QK-Norm / QK-Clip / Math-32</text>
+  <text x="650" y="144" text-anchor="middle" font-size="14">heavy intervention everywhere</text>
+  <line x1="650" y1="160" x2="650" y2="188" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <rect x="492" y="192" width="316" height="54" rx="6" fill="url(#hatchGray)" stroke="#000000" stroke-width="1.5"/>
+  <rect x="520" y="203" width="260" height="32" rx="4" fill="#ffffff"/>
+  <text x="650" y="225" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Worse loss or slow attention</text>
+
+</svg>

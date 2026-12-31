@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">Structural Villain: Stored BF16 O Rounding Leaks Into Q/K Gradients</text>
+
+  <!-- Sympathetic backstory -->
+  <rect x="24" y="56" width="144" height="74" rx="6" fill="#f5f5f5" stroke="#666666" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="96" y="84" text-anchor="middle" font-size="14" font-style="italic" fill="#444444">Why BF16 O?</text>
+  <text x="96" y="106" text-anchor="middle" font-size="14" font-style="italic" fill="#444444">cuts HBM read/</text>
+  <text x="96" y="124" text-anchor="middle" font-size="14" font-style="italic" fill="#444444">write in half</text>
+
+  <!-- Fault chain -->
+  <rect x="24" y="156" width="144" height="84" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2.5"/>
+  <text x="96" y="184" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">BF16 O store</text>
+  <text x="96" y="208" text-anchor="middle" font-size="14">Delta O =</text>
+  <text x="96" y="228" text-anchor="middle" font-size="14">O_lo - O_hi</text>
+
+  <line x1="172" y1="198" x2="206" y2="198" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="210" y="156" width="150" height="84" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="285" y="188" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Row bias</text>
+  <text x="285" y="214" text-anchor="middle" font-size="14">Delta D_i =</text>
+  <text x="285" y="232" text-anchor="middle" font-size="14">&lt;dO_i, Delta O_i&gt;</text>
+
+  <line x1="364" y1="198" x2="398" y2="198" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="402" y="156" width="146" height="84" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="475" y="188" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Score grad</text>
+  <text x="475" y="214" text-anchor="middle" font-size="14">Delta dS_ij =</text>
+  <text x="475" y="232" text-anchor="middle" font-size="14">-P_ij * Delta D_i</text>
+
+  <line x1="552" y1="198" x2="586" y2="198" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="590" y="156" width="136" height="84" rx="6" fill="#fff2cc" stroke="#cc0000" stroke-width="2"/>
+  <text x="658" y="188" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Rank-1 bias</text>
+  <text x="658" y="214" text-anchor="middle" font-size="14">Delta G_Q</text>
+  <text x="658" y="232" text-anchor="middle" font-size="14">Delta G_K</text>
+
+  <line x1="730" y1="198" x2="760" y2="198" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="764" y="156" width="84" height="84" rx="6" fill="#dae8fc" stroke="#cc0000" stroke-width="2.5"/>
+  <text x="806" y="192" text-anchor="middle" font-size="16" font-weight="bold">Muon</text>
+  <text x="806" y="216" text-anchor="middle" font-size="15">NS5</text>
+
+  <!-- Secondary P note -->
+  <rect x="210" y="70" width="338" height="46" rx="6" fill="#fff2cc" stroke="#666666" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="379" y="99" text-anchor="middle" font-size="15" fill="#444444">Secondary source: BF16 P in P*V</text>
+  <line x1="379" y1="118" x2="379" y2="152" stroke="#888888" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrGray)"/>
+
+  <text x="436" y="278" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Every step injects a coherent signed push into W_Q and W_K</text>
+
+</svg>

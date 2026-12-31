@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="480" height="360" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <text x="240" y="34" text-anchor="middle" font-size="19" font-weight="bold">Precision Matrix (Muon, RoPE)</text>
+  <!-- Column headers -->
+  <text x="206" y="72" text-anchor="middle" font-size="16" font-weight="bold">FP32</text>
+  <text x="372" y="72" text-anchor="middle" font-size="16" font-weight="bold">BF16</text>
+  <!-- Row headers -->
+  <text x="64" y="152" text-anchor="middle" font-size="16" font-weight="bold">Math</text>
+  <text x="64" y="174" text-anchor="middle" font-size="14" fill="#555555">(explicit P)</text>
+  <text x="64" y="274" text-anchor="middle" font-size="16" font-weight="bold">FlashAttn</text>
+  <text x="64" y="296" text-anchor="middle" font-size="14" fill="#555555">(stored O)</text>
+
+  <!-- Math-32 -->
+  <rect x="128" y="92" width="156" height="106" rx="8" fill="#d5e8d4" stroke="#000000" stroke-width="1.5"/>
+  <text x="206" y="132" text-anchor="middle" font-size="18" font-weight="bold">Math-32</text>
+  <text x="206" y="160" text-anchor="middle" font-size="15" fill="#2e7d32">intrinsic curve</text>
+  <text x="206" y="182" text-anchor="middle" font-size="14" fill="#2e7d32">(OK)</text>
+
+  <!-- Math-16 -->
+  <rect x="294" y="92" width="156" height="106" rx="8" fill="#d5e8d4" stroke="#000000" stroke-width="1.5"/>
+  <text x="372" y="132" text-anchor="middle" font-size="18" font-weight="bold">Math-16</text>
+  <text x="372" y="160" text-anchor="middle" font-size="15" fill="#2e7d32">same curve</text>
+  <text x="372" y="182" text-anchor="middle" font-size="14" fill="#2e7d32">(OK)</text>
+
+  <!-- FA-32 -->
+  <rect x="128" y="212" width="156" height="106" rx="8" fill="#d5e8d4" stroke="#000000" stroke-width="1.5"/>
+  <text x="206" y="252" text-anchor="middle" font-size="18" font-weight="bold">FA-32</text>
+  <text x="206" y="280" text-anchor="middle" font-size="15" fill="#2e7d32">same curve</text>
+  <text x="206" y="302" text-anchor="middle" font-size="14" fill="#2e7d32">(OK)</text>
+
+  <!-- FA-16 -->
+  <rect x="294" y="212" width="156" height="106" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="3"/>
+  <text x="372" y="250" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">FA-16</text>
+  <text x="372" y="278" text-anchor="middle" font-size="15" font-weight="bold" fill="#cc0000">EXCESS SPIKE</text>
+  <text x="372" y="300" text-anchor="middle" font-size="14" fill="#cc0000">(only cell!)</text>
+
+  <text x="240" y="346" text-anchor="middle" font-size="14" font-style="italic" fill="#444444">Muon alone does NOT cause excess growth</text>
+
+</svg>

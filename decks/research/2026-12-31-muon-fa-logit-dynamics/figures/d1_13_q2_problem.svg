@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="30" font-size="20" font-weight="bold">2  Why Don't Tiny BF16 Rounding Errors Cancel Across Tokens?</text>
+
+  <!-- 5 token cells emitting Delta O_i -->
+  <rect x="28" y="66" width="128" height="58" rx="6" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="92" y="92" text-anchor="middle" font-size="15" font-weight="bold">x1: "The"</text>
+  <text x="92" y="114" text-anchor="middle" font-size="14" fill="#cc0000">Delta D_1</text>
+
+  <rect x="172" y="66" width="128" height="58" rx="6" fill="#fff2cc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="236" y="92" text-anchor="middle" font-size="15" font-weight="bold">x2: "."</text>
+  <text x="236" y="114" text-anchor="middle" font-size="14" fill="#cc0000">Delta D_2</text>
+
+  <rect x="316" y="66" width="128" height="58" rx="6" fill="#fff2cc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="380" y="92" text-anchor="middle" font-size="15" font-weight="bold">x3: "\n"</text>
+  <text x="380" y="114" text-anchor="middle" font-size="14" fill="#cc0000">Delta D_3</text>
+
+  <rect x="460" y="66" width="128" height="58" rx="6" fill="#fff2cc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="524" y="92" text-anchor="middle" font-size="15" font-weight="bold">x4: ","</text>
+  <text x="524" y="114" text-anchor="middle" font-size="14" fill="#cc0000">Delta D_4</text>
+
+  <rect x="604" y="66" width="128" height="58" rx="6" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="668" y="92" text-anchor="middle" font-size="15" font-weight="bold">x5: "cat"</text>
+  <text x="668" y="114" text-anchor="middle" font-size="14" fill="#cc0000">Delta D_5</text>
+
+  <!-- All 5 arrows fan-in to sum -->
+  <line x1="92" y1="128" x2="340" y2="180" stroke="#cc0000" stroke-width="1.8" marker-end="url(#arrRed)"/>
+  <line x1="236" y1="128" x2="365" y2="180" stroke="#cc0000" stroke-width="1.8" marker-end="url(#arrRed)"/>
+  <line x1="380" y1="128" x2="380" y2="178" stroke="#cc0000" stroke-width="1.8" marker-end="url(#arrRed)"/>
+  <line x1="524" y1="128" x2="395" y2="180" stroke="#cc0000" stroke-width="1.8" marker-end="url(#arrRed)"/>
+  <line x1="668" y1="128" x2="420" y2="180" stroke="#cc0000" stroke-width="1.8" marker-end="url(#arrRed)"/>
+
+  <rect x="190" y="184" width="380" height="72" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="380" y="214" text-anchor="middle" font-size="16" font-weight="bold">Naive expectation: zero-mean noise</text>
+  <text x="380" y="238" text-anchor="middle" font-size="15">Reality: sums align instead of canceling!</text>
+
+  <rect x="610" y="184" width="236" height="72" rx="8" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="728" y="214" text-anchor="middle" font-size="16" font-weight="bold">Muon (NS5)</text>
+  <text x="728" y="238" text-anchor="middle" font-size="15">steps t = 1 ... 10K</text>
+  <line x1="574" y1="220" x2="606" y2="220" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+</svg>
