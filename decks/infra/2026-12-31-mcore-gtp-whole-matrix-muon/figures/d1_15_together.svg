@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="34" font-size="20" font-weight="bold">End-to-End Step Timeline with whole_matrix on Rank 0 (EGTP=4)</text>
+
+  <text x="24" y="94" font-size="16" font-weight="bold">Compute</text>
+  <text x="24" y="154" font-size="16" font-weight="bold">GTP Comm</text>
+  <text x="24" y="214" font-size="16" font-weight="bold">Muon Step</text>
+
+  <rect x="132" y="64" width="160" height="44" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="212" y="92" text-anchor="middle" font-size="15" font-weight="bold">Fwd GEMM</text>
+  <rect x="298" y="64" width="180" height="44" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="388" y="92" text-anchor="middle" font-size="15" font-weight="bold">Bwd DGrad/WGrad</text>
+
+  <rect x="132" y="124" width="160" height="44" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="212" y="152" text-anchor="middle" font-size="15" font-weight="bold">Packed AG</text>
+  <rect x="298" y="124" width="180" height="44" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="388" y="152" text-anchor="middle" font-size="15" font-weight="bold">Stacked Symm RS</text>
+  <circle cx="148" cy="134" r="12" fill="#0066cc"/>
+<text x="148" y="140" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+
+  <rect x="488" y="184" width="356" height="44" rx="5" fill="#d5e8d4" stroke="#2E7D32" stroke-width="2"/>
+  <text x="666" y="212" text-anchor="middle" font-size="16" font-weight="bold" fill="#2E7D32">Local Polar-Express NS on E0, E1</text>
+  <circle cx="506" cy="196" r="12" fill="#2E7D32"/>
+<text x="506" y="202" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+
+  <rect x="488" y="124" width="356" height="44" rx="5" fill="#fff" stroke="#2E7D32" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="666" y="152" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D32">Zero Expert Muon A2A Communication</text>
+
+  <path d="M132,262 L844,262" fill="none" stroke="#000" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="844" y="284" text-anchor="end" font-size="14" font-style="italic">step time</text>
+
+</svg>

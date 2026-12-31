@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="360pt" viewBox="0 0 480 360" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="16" y="16" width="448" height="328" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="32" y="46" font-size="20" font-weight="bold">Suitor 2: Skip Full-Block Split</text>
+
+  <rect x="36" y="72" width="188" height="124" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="130" y="102" text-anchor="middle" font-size="17" font-weight="bold">Full Interior Block</text>
+  <text x="130" y="134" text-anchor="middle" font-size="15">Q[12..15], K[8..11]</text>
+  <text x="130" y="164" text-anchor="middle" font-size="15" fill="#cc0000">Treated as Partial</text>
+
+  <path d="M228,134 L264,134" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+
+  <rect x="268" y="72" width="176" height="124" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="356" y="102" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Slower Kernel</text>
+  <text x="356" y="134" text-anchor="middle" font-size="15">Evaluates mask_mod</text>
+  <text x="356" y="164" text-anchor="middle" font-size="15">inside Flash loop</text>
+
+  <rect x="36" y="222" width="408" height="98" rx="6" fill="#fff2cc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="240" y="254" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Loses Full-Block Fast Path</text>
+  <text x="240" y="284" text-anchor="middle" font-size="15">Still must check block emptiness anyway</text>
+  <text x="240" y="306" text-anchor="middle" font-size="14" fill="#444">Or changes batch-invariance execution semantics</text>
+
+</svg>

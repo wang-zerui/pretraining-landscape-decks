@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="34" font-size="20" font-weight="bold">Quest 3: Comm-Free Muon Step and Bidirectional DCP Checkpoints</text>
+
+  <g data-dim-after="1">
+    <rect x="24" y="60" width="396" height="220" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" data-hot="1"/>
+    <text x="222" y="92" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">Local Muon Step on Owner Rank</text>
+    <circle cx="50" cy="84" r="12" fill="#0066cc"/>
+<text x="50" y="90" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+    <rect x="44" y="114" width="356" height="40" rx="4" fill="#fff" stroke="#000" stroke-width="1"/>
+    <text x="222" y="140" text-anchor="middle" font-size="15">shards_param_dim0 = False -> gtp_remat_size = 1</text>
+    <rect x="44" y="166" width="356" height="40" rx="4" fill="#fff" stroke="#000" stroke-width="1"/>
+    <text x="222" y="192" text-anchor="middle" font-size="15">is_gtp_row_sharded(p) == False in Muon</text>
+    <text x="222" y="242" text-anchor="middle" font-size="16" font-weight="bold" fill="#2E7D32">Zero A2A: Local Newton-Schulz on E0, E1</text>
+  </g>
+
+  <g data-build="2">
+    <path d="M424,170 L460,170" fill="none" stroke="#2E7D32" stroke-width="3" marker-end="url(#arrGreen)"/>
+    <rect x="464" y="60" width="388" height="220" rx="8" fill="#d5e8d4" stroke="#2E7D32" stroke-width="2" data-hot="2"/>
+    <text x="658" y="92" text-anchor="middle" font-size="18" font-weight="bold" fill="#2E7D32">Bidirectional DCP Checkpoints</text>
+    <rect x="484" y="114" width="348" height="40" rx="4" fill="#fff" stroke="#000" stroke-width="1"/>
+    <text x="658" y="140" text-anchor="middle" font-size="15">Owner saves under row_shard global key</text>
+    <rect x="484" y="166" width="348" height="40" rx="4" fill="#fff" stroke="#000" stroke-width="1"/>
+    <text x="658" y="192" text-anchor="middle" font-size="15">Non-owners omit empty shards on save</text>
+    <text x="658" y="242" text-anchor="middle" font-size="16" font-weight="bold" fill="#1F4E79">Resume whole_matrix &lt;-&gt; row_shard</text>
+  </g>
+
+</svg>

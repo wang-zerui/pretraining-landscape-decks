@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="34" font-size="20" font-weight="bold">Running Example: 4 EGTP Ranks Sharing 8 EP-Local Experts (E0..E7)</text>
+  <rect x="24" y="52" width="192" height="236" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="120" y="78" text-anchor="middle" font-size="18" font-weight="bold">EGTP Rank 0</text>
+<rect x="40" y="92" width="160" height="19" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1"/>
+<text x="120" y="106" text-anchor="middle" font-size="14">E0 [m/4, n]</text>
+<rect x="40" y="115" width="160" height="19" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1"/>
+<text x="120" y="129" text-anchor="middle" font-size="14">E1 [m/4, n]</text>
+<rect x="40" y="138" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="120" y="152" text-anchor="middle" font-size="14">E2 [m/4, n]</text>
+<rect x="40" y="161" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="120" y="175" text-anchor="middle" font-size="14">E3 [m/4, n]</text>
+<rect x="40" y="184" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="120" y="198" text-anchor="middle" font-size="14">E4 [m/4, n]</text>
+<rect x="40" y="207" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="120" y="221" text-anchor="middle" font-size="14">E5 [m/4, n]</text>
+<rect x="40" y="230" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="120" y="244" text-anchor="middle" font-size="14">E6 [m/4, n]</text>
+<rect x="40" y="253" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="120" y="267" text-anchor="middle" font-size="14">E7 [m/4, n]</text>
+<rect x="236" y="52" width="192" height="236" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="332" y="78" text-anchor="middle" font-size="18" font-weight="bold">EGTP Rank 1</text>
+<rect x="252" y="92" width="160" height="19" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1"/>
+<text x="332" y="106" text-anchor="middle" font-size="14">E0 [m/4, n]</text>
+<rect x="252" y="115" width="160" height="19" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1"/>
+<text x="332" y="129" text-anchor="middle" font-size="14">E1 [m/4, n]</text>
+<rect x="252" y="138" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="332" y="152" text-anchor="middle" font-size="14">E2 [m/4, n]</text>
+<rect x="252" y="161" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="332" y="175" text-anchor="middle" font-size="14">E3 [m/4, n]</text>
+<rect x="252" y="184" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="332" y="198" text-anchor="middle" font-size="14">E4 [m/4, n]</text>
+<rect x="252" y="207" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="332" y="221" text-anchor="middle" font-size="14">E5 [m/4, n]</text>
+<rect x="252" y="230" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="332" y="244" text-anchor="middle" font-size="14">E6 [m/4, n]</text>
+<rect x="252" y="253" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="332" y="267" text-anchor="middle" font-size="14">E7 [m/4, n]</text>
+<rect x="448" y="52" width="192" height="236" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="544" y="78" text-anchor="middle" font-size="18" font-weight="bold">EGTP Rank 2</text>
+<rect x="464" y="92" width="160" height="19" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1"/>
+<text x="544" y="106" text-anchor="middle" font-size="14">E0 [m/4, n]</text>
+<rect x="464" y="115" width="160" height="19" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1"/>
+<text x="544" y="129" text-anchor="middle" font-size="14">E1 [m/4, n]</text>
+<rect x="464" y="138" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="544" y="152" text-anchor="middle" font-size="14">E2 [m/4, n]</text>
+<rect x="464" y="161" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="544" y="175" text-anchor="middle" font-size="14">E3 [m/4, n]</text>
+<rect x="464" y="184" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="544" y="198" text-anchor="middle" font-size="14">E4 [m/4, n]</text>
+<rect x="464" y="207" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="544" y="221" text-anchor="middle" font-size="14">E5 [m/4, n]</text>
+<rect x="464" y="230" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="544" y="244" text-anchor="middle" font-size="14">E6 [m/4, n]</text>
+<rect x="464" y="253" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="544" y="267" text-anchor="middle" font-size="14">E7 [m/4, n]</text>
+<rect x="660" y="52" width="192" height="236" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="756" y="78" text-anchor="middle" font-size="18" font-weight="bold">EGTP Rank 3</text>
+<rect x="676" y="92" width="160" height="19" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1"/>
+<text x="756" y="106" text-anchor="middle" font-size="14">E0 [m/4, n]</text>
+<rect x="676" y="115" width="160" height="19" rx="3" fill="#dae8fc" stroke="#000" stroke-width="1"/>
+<text x="756" y="129" text-anchor="middle" font-size="14">E1 [m/4, n]</text>
+<rect x="676" y="138" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="756" y="152" text-anchor="middle" font-size="14">E2 [m/4, n]</text>
+<rect x="676" y="161" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="756" y="175" text-anchor="middle" font-size="14">E3 [m/4, n]</text>
+<rect x="676" y="184" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="756" y="198" text-anchor="middle" font-size="14">E4 [m/4, n]</text>
+<rect x="676" y="207" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="756" y="221" text-anchor="middle" font-size="14">E5 [m/4, n]</text>
+<rect x="676" y="230" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="756" y="244" text-anchor="middle" font-size="14">E6 [m/4, n]</text>
+<rect x="676" y="253" width="160" height="19" rx="3" fill="#f5f5f5" stroke="#000" stroke-width="1"/>
+<text x="756" y="267" text-anchor="middle" font-size="14">E7 [m/4, n]</text>
+
+
+</svg>

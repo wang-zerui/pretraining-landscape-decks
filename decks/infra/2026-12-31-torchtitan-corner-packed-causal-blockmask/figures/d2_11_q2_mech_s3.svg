@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="310pt" viewBox="0 0 872 310" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <text x="24" y="34" font-size="20" font-weight="bold">Quest 2: corner_token() Shrinks Sequence Before create_attention_mask</text>
+
+  <g opacity="0.3">
+    <rect x="24" y="60" width="248" height="220" rx="8" fill="#f5f5f5" stroke="#000" stroke-width="1.5" />
+    <text x="148" y="90" text-anchor="middle" font-size="18" font-weight="bold">Full Token Axis</text>
+    <text x="148" y="128" text-anchor="middle" font-size="15">Block 0: 0 1 2 3</text>
+    <text x="148" y="156" text-anchor="middle" font-size="15">Block 1: 4 5 6 7</text>
+    <text x="148" y="184" text-anchor="middle" font-size="15">Block 2: 8 9 10 11</text>
+    <text x="148" y="212" text-anchor="middle" font-size="15">Block 3: 12 13 14 15</text>
+    <text x="148" y="254" text-anchor="middle" font-size="14" fill="#444">seq_len = 16 (B = 4)</text>
+  </g>
+
+  <g opacity="0.3">
+    <path d="M276,170 L312,170" fill="none" stroke="#0066cc" stroke-width="3" marker-end="url(#arrBlue)" />
+    <circle cx="294" cy="146" r="12" fill="#0066cc" />
+<text x="294" y="152" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+    <rect x="316" y="60" width="256" height="220" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+    <text x="444" y="90" text-anchor="middle" font-size="18" font-weight="bold" fill="#1F4E79">corner_token(i)</text>
+    <text x="444" y="128" text-anchor="middle" font-size="15">B0 corners: 0, 3</text>
+    <text x="444" y="156" text-anchor="middle" font-size="15">B1 corners: 4, 7</text>
+    <text x="444" y="184" text-anchor="middle" font-size="15">B2 corners: 8, 11</text>
+    <text x="444" y="212" text-anchor="middle" font-size="15">B3 corners: 12, 15</text>
+    <text x="444" y="254" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F4E79">corner_len = 2*(L/B) = 8</text>
+  </g>
+
+  <g>
+    <path d="M576,170 L612,170" fill="none" stroke="#2E7D32" stroke-width="3" marker-end="url(#arrGreen)" />
+    <rect x="616" y="60" width="236" height="220" rx="8" fill="#d5e8d4" stroke="#2E7D32" stroke-width="3.5" />
+    <text x="734" y="90" text-anchor="middle" font-size="18" font-weight="bold" fill="#2E7D32">BLOCK_SIZE = 2</text>
+    <text x="734" y="134" text-anchor="middle" font-size="15">Calls compiled builder</text>
+    <text x="734" y="164" text-anchor="middle" font-size="15">with corner_mask_mod</text>
+    <text x="734" y="206" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D32">4x4 block grid intact</text>
+    <text x="734" y="246" text-anchor="middle" font-size="14" fill="#444">4 pairs/block vs B^2</text>
+  </g>
+
+</svg>

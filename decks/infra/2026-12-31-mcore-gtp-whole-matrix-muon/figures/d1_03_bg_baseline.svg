@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <text x="24" y="34" font-size="20" font-weight="bold">Baseline row_shard GTP + LayerShardedMuon Dataflow</text>
+
+  <rect x="24" y="64" width="170" height="96" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="109" y="96" text-anchor="middle" font-size="17" font-weight="bold">Row-Shard</text>
+  <text x="109" y="120" text-anchor="middle" font-size="15">E0..E7 [m/4, n]</text>
+  <text x="109" y="142" text-anchor="middle" font-size="14" fill="#444">on Rank 0..3</text>
+
+  <path d="M196,112 L242,112" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="219" y="100" text-anchor="middle" font-size="14">AG</text>
+
+  <rect x="246" y="64" width="170" height="96" rx="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="331" y="96" text-anchor="middle" font-size="17" font-weight="bold">Fwd / Bwd</text>
+  <text x="331" y="120" text-anchor="middle" font-size="15">Grouped GEMM</text>
+  <text x="331" y="142" text-anchor="middle" font-size="14" fill="#444">FC1 + FC2</text>
+
+  <path d="M418,112 L464,112" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="441" y="100" text-anchor="middle" font-size="14">RS</text>
+
+  <rect x="468" y="64" width="170" height="96" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="553" y="96" text-anchor="middle" font-size="17" font-weight="bold">Grad Shards</text>
+  <text x="553" y="120" text-anchor="middle" font-size="15">dW [m/4, n]</text>
+  <text x="553" y="142" text-anchor="middle" font-size="14" fill="#444">FP32 master</text>
+
+  <path d="M640,112 L686,112" fill="none" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <text x="663" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">A2A</text>
+
+  <rect x="690" y="64" width="158" height="96" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="769" y="96" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Muon NS</text>
+  <text x="769" y="120" text-anchor="middle" font-size="15">Home rank</text>
+  <text x="769" y="142" text-anchor="middle" font-size="14" fill="#cc0000">+ A2A back</text>
+
+  <rect x="24" y="192" width="824" height="84" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="224" text-anchor="middle" font-size="17" font-weight="bold">Problem: Fwd/Bwd Overlap Works, Yet Optimizer Step Must Re-Assemble Every Expert</text>
+  <text x="436" y="254" text-anchor="middle" font-size="15" fill="#444">Momentum m_t + gradient g_t live split as [m/4, n] shards across all 4 EGTP ranks</text>
+
+</svg>
