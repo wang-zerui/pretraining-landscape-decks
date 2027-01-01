@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="315pt" viewBox="0 0 872 315" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="315" fill="#ffffff" />
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" />
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d79b00" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2" />
+    </pattern>
+  </defs>
+
+  <g opacity="0.3">
+    <rect x="20" y="26" width="256" height="260" rx="8" fill="#dae8fc" stroke="#1f4e79" stroke-width="2" />
+    <text x="148" y="56" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">1. Find Orbit Rep s_rep</text>
+    <rect x="40" y="86" width="216" height="62" rx="5" fill="#ffffff" stroke="#1f4e79" />
+    <text x="148" y="114" text-anchor="middle" font-size="15">For dropped sender s:</text>
+    <text x="148" y="138" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">s = g(s_rep), g in G</text>
+    <rect x="40" y="170" width="216" height="84" rx="5" fill="#eef4fa" stroke="#1f4e79" />
+    <text x="148" y="200" text-anchor="middle" font-size="15">4-in-8 ring example:</text>
+    <text x="148" y="224" text-anchor="middle" font-size="14" font-weight="bold">s = 3 maps to s_rep = 0</text>
+    <text x="148" y="244" text-anchor="middle" font-size="14">(s_rep IS simulated!)</text>
+  </g>
+  <g opacity="0.3">
+    <line x1="276" y1="156" x2="306" y2="156" stroke="#000000" stroke-width="2.5" marker-end="url(#arr)" />
+    <rect x="310" y="26" width="256" height="260" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="2" />
+    <text x="438" y="56" text-anchor="middle" font-size="17" font-weight="bold" fill="#b37400">2. Replay via Eq. (6)</text>
+    <rect x="330" y="86" width="216" height="72" rx="5" fill="#ffffff" stroke="#d79b00" />
+    <text x="438" y="114" text-anchor="middle" font-size="15" font-weight="bold">send_t(s) = send_t(s_rep)</text>
+    <text x="438" y="140" text-anchor="middle" font-size="14" fill="#b37400">same send time by A2+A3</text>
+    <rect x="330" y="178" width="216" height="76" rx="5" fill="#fff8ec" stroke="#d79b00" />
+    <text x="438" y="206" text-anchor="middle" font-size="15" font-weight="bold">arrive_t(s-&gt;r) =</text>
+    <text x="438" y="232" text-anchor="middle" font-size="15">send_t + D(s,r) + C</text>
+  </g>
+  <g>
+    <line x1="566" y1="156" x2="596" y2="156" stroke="#000000" stroke-width="2.5" marker-end="url(#arr)" />
+    <rect x="600" y="26" width="252" height="260" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="3.5" />
+    <text x="726" y="56" text-anchor="middle" font-size="17" font-weight="bold" fill="#2e7d32">3. Exactness (Theorem 1)</text>
+    <rect x="620" y="86" width="212" height="68" rx="5" fill="#ffffff" stroke="#2e7d32" />
+    <text x="726" y="116" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">664 / 664 exact</text>
+    <text x="726" y="140" text-anchor="middle" font-size="14">times + event streams</text>
+    <rect x="620" y="174" width="212" height="80" rx="5" fill="#eef9ee" stroke="#2e7d32" />
+    <text x="726" y="204" text-anchor="middle" font-size="15" font-weight="bold">Lean 4 Verified</text>
+    <text x="726" y="226" text-anchor="middle" font-size="14">Abstract model proof</text>
+    <text x="726" y="245" text-anchor="middle" font-size="13" fill="#666666">(excl. C++ queue impl)</text>
+  </g>
+
+</svg>

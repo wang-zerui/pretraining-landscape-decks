@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="290" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect x="24" y="28" width="376" height="234" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+  <text x="212" y="58" text-anchor="middle" font-size="18" font-weight="bold" fill="#666666">Before: Separate Proofs</text>
+  <rect x="52" y="82" width="320" height="44" rx="5" fill="#ffffff" stroke="#666666" stroke-width="1.2"/>
+  <text x="212" y="110" text-anchor="middle" font-size="15">Tensor Programs  ->  muP (width)</text>
+  <rect x="52" y="138" width="320" height="44" rx="5" fill="#ffffff" stroke="#666666" stroke-width="1.2"/>
+  <text x="212" y="166" text-anchor="middle" font-size="15">Residual analysis  ->  CompleteP (depth)</text>
+  <rect x="52" y="194" width="320" height="44" rx="5" fill="#ffffff" stroke="#666666" stroke-width="1.2"/>
+  <text x="212" y="222" text-anchor="middle" font-size="15">SDE limits  ->  Adam batch-size rule</text>
+
+  <polygon points="414,132 442,132 442,118 462,145 442,172 442,158 414,158" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
+
+  <rect x="476" y="28" width="372" height="234" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="662" y="58" text-anchor="middle" font-size="18" font-weight="bold" fill="#2e7d32">Ours: Maximal Balance</text>
+  <rect x="502" y="84" width="320" height="66" rx="6" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="662" y="112" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">|t|  ~=  x_phi   (Eq. 1)</text>
+  <text x="662" y="138" text-anchor="middle" font-size="14">every input term to every nonlinear op</text>
+  <rect x="502" y="168" width="320" height="70" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="662" y="198" text-anchor="middle" font-size="15" font-weight="bold">No term vanishes  No term diverges</text>
+  <text x="662" y="222" text-anchor="middle" font-size="14">One principle runs on raw JAX code</text>
+
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="295pt" viewBox="0 0 872 295" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="295" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d79b00"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- Before -->
+  <rect x="24" y="24" width="376" height="247" rx="8" fill="#fff5f5" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="212" y="54" text-anchor="middle" font-size="18" font-weight="bold" fill="#cc0000">Before: Assume Uniform Stage</text>
+  <rect x="58" y="84" width="308" height="66" rx="6" fill="#ffffff" stroke="#cc0000"/>
+  <text x="212" y="114" text-anchor="middle" font-size="16">Same pipeline stage == same behavior</text>
+  <text x="212" y="137" text-anchor="middle" font-size="14" fill="#cc0000">(ignores topology hops &amp; peers)</text>
+  <line x1="212" y1="150" x2="212" y2="186" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <rect x="78" y="190" width="268" height="52" rx="6" fill="#f8cecc" stroke="#cc0000"/>
+  <text x="212" y="222" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Fake sender timing (wrong!)</text>
+
+  <line x1="408" y1="148" x2="462" y2="148" stroke="#2e7d32" stroke-width="3" marker-end="url(#arrGreen)"/>
+
+  <!-- Ours -->
+  <rect x="472" y="24" width="376" height="247" rx="8" fill="#f3fbf3" stroke="#2e7d32" stroke-width="2"/>
+  <text x="660" y="54" text-anchor="middle" font-size="18" font-weight="bold" fill="#2e7d32">ORBIT: Quotient by Exact Symmetry</text>
+  <rect x="506" y="84" width="308" height="66" rx="6" fill="#ffffff" stroke="#2e7d32"/>
+  <text x="660" y="114" text-anchor="middle" font-size="16" font-weight="bold">G acts on (topology, sched, PP)</text>
+  <text x="660" y="137" text-anchor="middle" font-size="14" fill="#2e7d32">Equivariant sender == same send times</text>
+  <line x1="660" y1="150" x2="660" y2="186" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <rect x="526" y="190" width="268" height="52" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="660" y="222" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">1 kept rank per orbit = EXACT</text>
+
+</svg>

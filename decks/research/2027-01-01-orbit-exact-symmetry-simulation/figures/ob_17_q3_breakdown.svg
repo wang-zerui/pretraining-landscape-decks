@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="320pt" viewBox="0 0 480 320" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="480" height="320" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d79b00"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect x="20" y="20" width="440" height="280" rx="8" fill="#eef4fa" stroke="#1f4e79" stroke-width="1.5"/>
+  <text x="240" y="50" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f4e79">Where 8,192 -&gt; 2 Time Goes</text>
+
+  <!-- Full bar -->
+  <text x="44" y="92" font-size="15" font-weight="bold">Full 8,192 ranks (379.55 s)</text>
+  <rect x="44" y="102" width="26" height="44" fill="#d79b00" stroke="#000000"/>
+  <rect x="70" y="102" width="366" height="44" fill="#cc0000" stroke="#000000"/>
+  <text x="253" y="130" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">sim: 351 s</text>
+  <text x="86" y="166" font-size="13" fill="#b37400" font-weight="bold">trace: 25.8 s</text>
+
+  <!-- ORBIT bar -->
+  <text x="44" y="206" font-size="15" font-weight="bold" fill="#2e7d32">ORBIT 2 ranks (4.59 s, 83x)</text>
+  <rect x="44" y="216" width="120" height="44" fill="#d5e8d4" stroke="#2e7d32" stroke-width="1.8"/>
+  <text x="104" y="244" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">trace: 4.3 s</text>
+  <rect x="164" y="216" width="18" height="44" fill="#1f4e79" stroke="#000000"/>
+  <rect x="182" y="216" width="10" height="44" fill="#666666" stroke="#000000"/>
+  <text x="296" y="236" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f4e79">check: 0.06 s · sim: 0.03 s</text>
+  <text x="296" y="256" text-anchor="middle" font-size="13" fill="#666666">(trace gen now dominates!)</text>
+
+</svg>

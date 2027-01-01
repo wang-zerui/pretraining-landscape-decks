@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="340pt" viewBox="0 0 480 340" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="480" height="340" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect x="20" y="22" width="440" height="36" rx="4" fill="#1f4e79"/>
+  <text x="115" y="46" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Method</text>
+  <text x="255" y="46" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Init / LR</text>
+  <text x="345" y="46" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Depth / R</text>
+  <text x="422" y="46" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">BS / Opt</text>
+
+  <rect x="20" y="62" width="440" height="58" fill="#f5f5f5" stroke="#cccccc" stroke-width="1"/>
+  <text x="115" y="96" text-anchor="middle" font-size="15" font-weight="bold">AutoInit</text>
+  <text x="255" y="96" text-anchor="middle" font-size="16" fill="#2e7d32" font-weight="bold">init only</text>
+  <text x="345" y="96" text-anchor="middle" font-size="18" fill="#cc0000" font-weight="bold">X</text>
+  <text x="422" y="96" text-anchor="middle" font-size="18" fill="#cc0000" font-weight="bold">X</text>
+
+  <rect x="20" y="124" width="440" height="58" fill="#ffffff" stroke="#cccccc" stroke-width="1"/>
+  <text x="115" y="158" text-anchor="middle" font-size="15" font-weight="bold">Unit Scaling</text>
+  <text x="255" y="158" text-anchor="middle" font-size="16" fill="#2e7d32" font-weight="bold">init var</text>
+  <text x="345" y="158" text-anchor="middle" font-size="15" fill="#d79b00" font-weight="bold">manual</text>
+  <text x="422" y="158" text-anchor="middle" font-size="18" fill="#cc0000" font-weight="bold">X</text>
+
+  <rect x="20" y="186" width="440" height="58" fill="#f5f5f5" stroke="#cccccc" stroke-width="1"/>
+  <text x="115" y="220" text-anchor="middle" font-size="15" font-weight="bold">Modular Norm</text>
+  <text x="255" y="220" text-anchor="middle" font-size="16" fill="#2e7d32" font-weight="bold">OK</text>
+  <text x="345" y="220" text-anchor="middle" font-size="15" fill="#2e7d32" font-weight="bold">width/L</text>
+  <text x="422" y="220" text-anchor="middle" font-size="18" fill="#cc0000" font-weight="bold">X</text>
+
+  <rect x="20" y="254" width="440" height="62" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="115" y="290" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">AutoP (ours)</text>
+  <text x="255" y="290" text-anchor="middle" font-size="16" fill="#2e7d32" font-weight="bold">OK</text>
+  <text x="345" y="290" text-anchor="middle" font-size="16" fill="#2e7d32" font-weight="bold">OK</text>
+  <text x="422" y="290" text-anchor="middle" font-size="16" fill="#2e7d32" font-weight="bold">OK</text>
+
+</svg>

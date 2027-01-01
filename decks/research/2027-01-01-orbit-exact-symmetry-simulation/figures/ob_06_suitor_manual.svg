@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="330pt" viewBox="0 0 480 330" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="480" height="330" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d79b00"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect x="18" y="24" width="444" height="46" rx="4" fill="#1f4e79"/>
+  <text x="118" y="53" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Method</text>
+  <text x="248" y="53" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Speed</text>
+  <text x="336" y="53" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Exact</text>
+  <text x="418" y="53" text-anchor="middle" font-size="15" font-weight="bold" fill="#ffffff">Checked</text>
+
+  <rect x="18" y="76" width="444" height="58" fill="#f5f5f5" stroke="#cccccc"/>
+  <text x="118" y="110" text-anchor="middle" font-size="15" font-weight="bold">Full Sim</text>
+  <text x="248" y="110" text-anchor="middle" font-size="15" fill="#cc0000" font-weight="bold">1x</text>
+  <text x="336" y="110" text-anchor="middle" font-size="15" fill="#2e7d32" font-weight="bold">OK</text>
+  <text x="418" y="110" text-anchor="middle" font-size="15" fill="#666666">n/a</text>
+
+  <rect x="18" y="140" width="444" height="58" fill="#f5f5f5" stroke="#cccccc"/>
+  <text x="118" y="174" text-anchor="middle" font-size="15" font-weight="bold">1-Rank / Stage</text>
+  <text x="248" y="174" text-anchor="middle" font-size="15" fill="#2e7d32" font-weight="bold">fast</text>
+  <text x="336" y="174" text-anchor="middle" font-size="17" fill="#cc0000" font-weight="bold">X</text>
+  <text x="418" y="174" text-anchor="middle" font-size="17" fill="#cc0000" font-weight="bold">X</text>
+
+  <rect x="18" y="204" width="444" height="58" fill="#f5f5f5" stroke="#cccccc"/>
+  <text x="118" y="238" text-anchor="middle" font-size="15" font-weight="bold">Manual Picking</text>
+  <text x="248" y="238" text-anchor="middle" font-size="15" fill="#d79b00" font-weight="bold">varies</text>
+  <text x="336" y="238" text-anchor="middle" font-size="15" fill="#d79b00" font-weight="bold">fragile</text>
+  <text x="418" y="238" text-anchor="middle" font-size="17" fill="#cc0000" font-weight="bold">X</text>
+
+  <rect x="18" y="268" width="444" height="50" rx="6" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="118" y="299" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">ORBIT (ours)</text>
+  <text x="248" y="299" text-anchor="middle" font-size="15" fill="#2e7d32" font-weight="bold">up to 92x</text>
+  <text x="336" y="299" text-anchor="middle" font-size="15" fill="#2e7d32" font-weight="bold">OK</text>
+  <text x="418" y="299" text-anchor="middle" font-size="15" fill="#2e7d32" font-weight="bold">A1-A6</text>
+
+</svg>
