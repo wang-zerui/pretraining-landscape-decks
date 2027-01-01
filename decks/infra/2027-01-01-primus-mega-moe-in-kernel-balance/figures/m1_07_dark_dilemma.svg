@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#777"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="12" y="12" width="406" height="276" rx="8" fill="#fff" stroke="#cc0000" stroke-width="2"/>
+  <text x="28" y="44" font-size="19" font-weight="bold" fill="#cc0000">(a) Keep Staged Dispatcher</text>
+  <rect x="34" y="72" width="362" height="72" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="215" y="102" text-anchor="middle" font-size="16" font-weight="bold">External Replica (#1508)</text>
+  <text x="215" y="126" text-anchor="middle" font-size="15" fill="#555">Works only with separate DeepEP</text>
+  <rect x="34" y="164" width="362" height="96" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="215" y="202" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Loses MegaMoE Kernel Fusion</text>
+  <text x="215" y="232" text-anchor="middle" font-size="15">Extra launches and HBM round-trips</text>
+
+  <rect x="454" y="12" width="406" height="276" rx="8" fill="#fff" stroke="#cc0000" stroke-width="2"/>
+  <text x="470" y="44" font-size="19" font-weight="bold" fill="#cc0000">(b) Use Fused MegaMoE Alone</text>
+  <rect x="476" y="72" width="362" height="72" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="657" y="102" text-anchor="middle" font-size="16" font-weight="bold">Single Fused Launch</text>
+  <text x="657" y="126" text-anchor="middle" font-size="15" fill="#555">Fast under uniform routing</text>
+  <rect x="476" y="164" width="362" height="96" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="1.5"/>
+  <text x="657" y="202" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Stalls on Skewed Experts</text>
+  <text x="657" y="232" text-anchor="middle" font-size="15">Hot Rank 0 blocks Ranks 1..3</text>
+
+</svg>

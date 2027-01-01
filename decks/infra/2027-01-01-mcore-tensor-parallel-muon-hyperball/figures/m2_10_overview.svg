@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="340pt" viewBox="0 0 872 340" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="12" y="12" width="848" height="316" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="28" y="42" font-size="20" font-weight="bold">MCore TensorParallelMuonH &amp; TensorParallelMuonHT Architecture</text>
+
+  <!-- Step 3 Init & cache -->
+  <rect x="28" y="64" width="248" height="194" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="152" y="92" text-anchor="middle" font-size="17" font-weight="bold">Init &amp; Radius Cache</text>
+  <rect x="40" y="108" width="224" height="58" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="152" y="134" text-anchor="middle" font-size="14" font-weight="bold">muon_h_initialization.py</text>
+  <text x="152" y="156" text-anchor="middle" font-size="14">N(0, 1/fan_in) or --muon-h-radius</text>
+  <rect x="40" y="178" width="224" height="64" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="152" y="206" text-anchor="middle" font-size="14" font-weight="bold">Ephemeral _hyperball_radii</text>
+  <text x="152" y="228" text-anchor="middle" font-size="14">Cleared on reload_model_params</text>
+  <circle cx="44" cy="64" r="12" fill="#0066cc"/><text x="44" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+
+  <path d="M278,161 L304,161" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+
+  <!-- Step 1 Shard inner product -->
+  <rect x="308" y="64" width="256" height="194" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="436" y="92" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">Shard-Exact Norm Utils</text>
+  <rect x="320" y="108" width="232" height="58" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="134" text-anchor="middle" font-size="14" font-weight="bold">get_parameter_shard_groups</text>
+  <text x="436" y="156" text-anchor="middle" font-size="14">tp/expt_tp + gtp_remat only</text>
+  <rect x="320" y="178" width="232" height="64" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="206" text-anchor="middle" font-size="14" font-weight="bold">logical_frobenius_inner_product</text>
+  <text x="436" y="228" text-anchor="middle" font-size="14">_unpadded_rows + FP32 sum</text>
+  <circle cx="324" cy="64" r="12" fill="#0066cc"/><text x="324" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+
+  <path d="M566,161 L592,161" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+
+  <!-- Step 2 Update hooks -->
+  <rect x="596" y="64" width="248" height="194" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="2"/>
+  <text x="720" y="92" text-anchor="middle" font-size="17" font-weight="bold" fill="#2E7D32">MuonH / MuonHT Step</text>
+  <rect x="610" y="108" width="220" height="58" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="720" y="134" text-anchor="middle" font-size="15" font-weight="bold">MuonHT: G_tangent first</text>
+  <text x="720" y="156" text-anchor="middle" font-size="14">Restores original param.grad</text>
+  <rect x="610" y="178" width="220" height="64" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="720" y="206" text-anchor="middle" font-size="15" font-weight="bold">pre / post update hooks</text>
+  <text x="720" y="228" text-anchor="middle" font-size="14">R * Norm(W - eta*R*Norm(U))</text>
+  <circle cx="612" cy="64" r="12" fill="#2E7D32"/><text x="612" y="70" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+
+  <rect x="28" y="272" width="816" height="42" rx="6" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="436" y="299" text-anchor="middle" font-size="15">CLI: --optimizer muon_h | muon_ht   --weight-decay 0   [--muon-h-radius R]   [--muon-h-eps 1e-15]</text>
+
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="320pt" viewBox="0 0 872 320" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#777"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="12" y="12" width="848" height="296" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="28" y="42" font-size="20" font-weight="bold">Quest 3: Early Reduce-Scatter Drain &amp; Last-MB Slot Gather</text>
+
+  <!-- Stage 1: before_backward_stage -->
+  <rect x="28" y="66" width="256" height="218" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2" data-hot="1" data-dim-after="1"/>
+  <text x="156" y="94" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">before_backward_stage()</text>
+  <rect x="42" y="114" width="228" height="62" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="156" y="140" text-anchor="middle" font-size="14" font-weight="bold">finish_issued_grad_reduce()</text>
+  <text x="156" y="162" text-anchor="middle" font-size="14">Drains prior RCCL collectives</text>
+  <rect x="42" y="190" width="228" height="74" rx="5" fill="#d5e8d4" stroke="#000" stroke-width="1.5"/>
+  <text x="156" y="220" text-anchor="middle" font-size="15" font-weight="bold">All ranks align on GPU</text>
+  <text x="156" y="244" text-anchor="middle" font-size="14">Zero LDS deadlock on gfx1250</text>
+  <circle cx="156" cy="66" r="12" fill="#0066cc"/><text x="156" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+
+  <!-- Stage 2: MB0 vs MB1 gather flag -->
+  <g data-build="2" data-dim-after="2">
+    <path d="M286,175 L314,175" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+    <rect x="318" y="66" width="252" height="218" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5" data-hot="2"/>
+    <text x="444" y="94" text-anchor="middle" font-size="17" font-weight="bold">In-Kernel Backward</text>
+    <rect x="332" y="114" width="224" height="62" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="444" y="140" text-anchor="middle" font-size="15">MB0: gather = False</text>
+    <text x="444" y="162" text-anchor="middle" font-size="14" fill="#555">Accumulates in slot buffer</text>
+    <rect x="332" y="190" width="224" height="74" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+    <text x="444" y="220" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">MB1 (last): gather = True</text>
+    <text x="444" y="244" text-anchor="middle" font-size="14">Pulls peer slots into owner dW</text>
+    <circle cx="444" cy="66" r="12" fill="#0066cc"/><text x="444" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+  </g>
+
+  <!-- Stage 3: DDP hook -->
+  <g data-build="3">
+    <path d="M572,175 L600,175" fill="none" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+    <rect x="604" y="66" width="240" height="218" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="2" data-hot="3"/>
+    <text x="724" y="94" text-anchor="middle" font-size="17" font-weight="bold" fill="#2E7D32">DDP Hook &amp; Next Reduce</text>
+    <rect x="618" y="114" width="212" height="62" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="724" y="140" text-anchor="middle" font-size="15" font-weight="bold">Complete dW returned</text>
+    <text x="724" y="162" text-anchor="middle" font-size="14">Added into fp32 main_grad</text>
+    <rect x="618" y="190" width="212" height="74" rx="5" fill="#fff" stroke="#2E7D32" stroke-width="1.5"/>
+    <text x="724" y="220" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D32">New reduce-scatter</text>
+    <text x="724" y="244" text-anchor="middle" font-size="14">Still overlaps later layers</text>
+    <circle cx="724" cy="66" r="12" fill="#2E7D32"/><text x="724" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+  </g>
+
+</svg>

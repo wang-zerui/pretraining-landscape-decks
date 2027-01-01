@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="320pt" viewBox="0 0 872 320" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#777" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3" />
+    </pattern>
+  </defs>
+
+  <rect x="12" y="12" width="848" height="296" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="28" y="42" font-size="20" font-weight="bold">Quest 1: InKernelBalance Lends Hot Experts Inside One Launch</text>
+
+  
+  <rect x="28" y="64" width="254" height="220" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="155" y="92" text-anchor="middle" font-size="17" font-weight="bold">Rank 0 (Owner)</text>
+  <rect x="44" y="108" width="222" height="54" rx="5" fill="#f8cecc" stroke="#cc0000" stroke-width="2" />
+  <text x="155" y="140" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">E0 overload &gt; 10% gate</text>
+  <rect x="44" y="178" width="222" height="44" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5" />
+  <text x="155" y="206" text-anchor="middle" font-size="15">E1 local</text>
+  <rect x="44" y="232" width="222" height="36" rx="5" fill="#fff2cc" stroke="#000" stroke-width="1.5" />
+  <text x="155" y="256" text-anchor="middle" font-size="14">max_lend = 8 / step</text>
+
+  
+  <rect x="590" y="64" width="254" height="220" rx="6" fill="#fff" stroke="#000" stroke-width="1.5" />
+  <text x="717" y="92" text-anchor="middle" font-size="17" font-weight="bold">Rank 1 (Borrower)</text>
+  <rect x="606" y="108" width="222" height="44" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5" />
+  <text x="717" y="136" text-anchor="middle" font-size="15">E2, E3 local</text>
+  <rect x="606" y="166" width="222" height="54" rx="5" fill="#fff" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3" />
+  <text x="717" y="199" text-anchor="middle" font-size="15" fill="#555">Slot S0..S3 idle</text>
+  </svg>

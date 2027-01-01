@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="320pt" viewBox="0 0 872 320" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="12" y="12" width="848" height="296" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="28" y="42" font-size="20" font-weight="bold">Quest 1: Shard-Exact FP32 Logical Inner Product</text>
+
+  <!-- Step 1: Trim GTP padding + local FP32 dot -->
+  <rect x="28" y="66" width="256" height="218" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2" data-hot="1" data-dim-after="1"/>
+  <text x="156" y="94" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">1. Slice Unpadded Rows</text>
+  <rect x="42" y="112" width="228" height="58" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="156" y="138" text-anchor="middle" font-size="15" font-weight="bold">rows = _unpadded_rows()</text>
+  <text x="156" y="160" text-anchor="middle" font-size="14">Drops pad_length=2 on g1</text>
+  <rect x="42" y="184" width="228" height="82" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="156" y="214" text-anchor="middle" font-size="15" font-weight="bold">FP32 Local Dot</text>
+  <text x="156" y="240" text-anchor="middle" font-size="14">sum(lhs[:r]*rhs[:r]) in fp32</text>
+  <circle cx="156" cy="66" r="12" fill="#0066cc"/><text x="156" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">1</text>
+
+  <!-- Step 2: CPU-to-CUDA staging if NCCL + sequential TP/GTP all-reduce -->
+  <g data-build="2" data-dim-after="2">
+    <path d="M286,175 L318,175" fill="none" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)"/>
+    <rect x="322" y="66" width="254" height="218" rx="6" fill="#fff2cc" stroke="#000" stroke-width="1.5" data-hot="2"/>
+    <text x="449" y="94" text-anchor="middle" font-size="17" font-weight="bold">2. Cartesian Reduce</text>
+    <rect x="336" y="112" width="226" height="62" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="449" y="138" text-anchor="middle" font-size="15" font-weight="bold">tp_group (or expt_tp)</text>
+    <text x="449" y="160" text-anchor="middle" font-size="14">Only if tensor_model_parallel</text>
+    <rect x="336" y="188" width="226" height="78" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+    <text x="449" y="216" text-anchor="middle" font-size="15" font-weight="bold" fill="#0066cc">gtp_group (if != tp_group)</text>
+    <text x="449" y="242" text-anchor="middle" font-size="14">CPU shard stages scalar to CUDA</text>
+    <circle cx="449" cy="66" r="12" fill="#0066cc"/><text x="449" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">2</text>
+  </g>
+
+  <!-- Step 3: Exact global scalar -->
+  <g data-build="3">
+    <path d="M578,175 L610,175" fill="none" stroke="#2E7D32" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+    <rect x="614" y="66" width="230" height="218" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="2" data-hot="3"/>
+    <text x="729" y="94" text-anchor="middle" font-size="17" font-weight="bold" fill="#2E7D32">3. Replica-Free Scalar</text>
+    <rect x="628" y="112" width="202" height="66" rx="5" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <text x="729" y="140" text-anchor="middle" font-size="15" font-weight="bold">DP Replicas Excluded</text>
+    <text x="729" y="162" text-anchor="middle" font-size="14">No double-counting across DP</text>
+    <rect x="628" y="192" width="202" height="74" rx="5" fill="#fff" stroke="#2E7D32" stroke-width="1.5"/>
+    <text x="729" y="220" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D32">Exact ||W||_F &amp; &lt;W,G&gt;_F</text>
+    <text x="729" y="244" text-anchor="middle" font-size="14">Returned on lhs.device</text>
+    <circle cx="729" cy="66" r="12" fill="#2E7D32"/><text x="729" y="72" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">3</text>
+  </g>
+
+</svg>
