@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="315pt" viewBox="0 0 872 315" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="315" fill="#ffffff" />
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" />
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d79b00" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2" />
+    </pattern>
+  </defs>
+
+  <g opacity="0.3">
+    <rect x="20" y="26" width="256" height="260" rx="8" fill="#dae8fc" stroke="#1f4e79" stroke-width="2" />
+    <text x="148" y="56" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">Step 1: Valid Shifts g in G</text>
+    <rect x="40" y="78" width="216" height="46" rx="5" fill="#ffffff" stroke="#1f4e79" />
+    <text x="148" y="106" text-anchor="middle" font-size="15">D(g(u),g(v)) = D(u,v)</text>
+    <rect x="40" y="138" width="216" height="46" rx="5" fill="#ffffff" stroke="#1f4e79" />
+    <text x="148" y="166" text-anchor="middle" font-size="15">C(g(u),g(v)) = C(u,v)</text>
+    <rect x="40" y="198" width="216" height="64" rx="5" fill="#eef4fa" stroke="#1f4e79" />
+    <text x="148" y="226" text-anchor="middle" font-size="14" font-weight="bold">Preserves ring direction</text>
+    <text x="148" y="248" text-anchor="middle" font-size="14">(no DP reflection!)</text>
+  </g>
+  <g opacity="0.3">
+    <line x1="276" y1="156" x2="306" y2="156" stroke="#000000" stroke-width="2.5" marker-end="url(#arr)" />
+    <rect x="310" y="26" width="256" height="260" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="2" />
+    <text x="438" y="56" text-anchor="middle" font-size="17" font-weight="bold" fill="#b37400">Step 2: PP Closure Eq. (4)</text>
+    <circle cx="378" cy="122" r="20" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" /><text x="378" y="128" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">0</text><circle cx="498" cy="122" r="20" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2" /><text x="498" y="128" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">4</text>
+    <line x1="398" y1="122" x2="474" y2="122" stroke="#d79b00" stroke-width="2.5" marker-end="url(#arrOrange)" />
+    <text x="438" y="108" text-anchor="middle" font-size="13" font-weight="bold" fill="#b37400">PP peer</text>
+    <rect x="330" y="168" width="216" height="94" rx="5" fill="#ffffff" stroke="#d79b00" />
+    <text x="438" y="196" text-anchor="middle" font-size="14" font-weight="bold">If r is kept &amp; PP talks</text>
+    <text x="438" y="220" text-anchor="middle" font-size="14">to peer p, orbit(p) must</text>
+    <text x="438" y="244" text-anchor="middle" font-size="14" font-weight="bold" fill="#b37400">be kept as well (A5)</text>
+  </g>
+  <g>
+    <line x1="566" y1="156" x2="596" y2="156" stroke="#000000" stroke-width="2.5" marker-end="url(#arr)" />
+    <rect x="600" y="26" width="252" height="260" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="3.5" />
+    <text x="726" y="56" text-anchor="middle" font-size="17" font-weight="bold" fill="#2e7d32">Step 3: Orbit Partition</text>
+    <rect x="620" y="84" width="212" height="46" rx="5" fill="#ffffff" stroke="#2e7d32" />
+    <text x="726" y="112" text-anchor="middle" font-size="15">8 of 21 tori -&gt; 2 ranks</text>
+    <rect x="620" y="140" width="212" height="46" rx="5" fill="#ffffff" stroke="#2e7d32" />
+    <text x="726" y="168" text-anchor="middle" font-size="15">10 of 21 tori -&gt; 8 ranks</text>
+    <rect x="620" y="196" width="212" height="46" rx="5" fill="#ffffff" stroke="#2e7d32" />
+    <text x="726" y="224" text-anchor="middle" font-size="15">3 of 21 tori -&gt; 32 ranks</text>
+    <text x="726" y="269" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">Exact partition of 128 ranks</text>
+  </g>
+
+</svg>

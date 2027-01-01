@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="340pt" viewBox="0 0 480 340" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="480" height="340" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect x="20" y="24" width="180" height="82" rx="6" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="110" y="58" text-anchor="middle" font-size="17" font-weight="bold">Small Model</text>
+  <text x="110" y="86" text-anchor="middle" font-size="15">D=64   B=1   L=2</text>
+
+  <line x1="204" y1="65" x2="268" y2="65" stroke="#cc0000" stroke-width="2.5" marker-end="url(#arrRed)"/>
+  <text x="236" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">copy hp</text>
+
+  <rect x="272" y="24" width="188" height="82" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="366" y="58" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">Large Model</text>
+  <text x="366" y="86" text-anchor="middle" font-size="15">D=1024  B=16  L=64</text>
+
+  <rect x="20" y="138" width="440" height="88" rx="6" fill="#ffffff" stroke="#cc0000" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="240" y="168" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">dW h  grows relative to  W0 h</text>
+  <text x="240" y="198" text-anchor="middle" font-size="15">Fixed eta  gamma  eps  overwhelm init scale</text>
+
+  <rect x="20" y="248" width="440" height="68" rx="6" fill="url(#hatchRed)" stroke="#cc0000" stroke-width="2"/>
+  <rect x="52" y="262" width="376" height="40" rx="4" fill="#ffffff" stroke="#cc0000" stroke-width="1.2"/>
+  <text x="240" y="288" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">X  Optimum shifts out of base LR window</text>
+
+</svg>

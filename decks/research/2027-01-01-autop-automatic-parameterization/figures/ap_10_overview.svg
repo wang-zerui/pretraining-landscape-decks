@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="320pt" viewBox="0 0 872 320" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="320" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect x="20" y="64" width="136" height="192" rx="8" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="88" y="106" text-anchor="middle" font-size="16" font-weight="bold">JAX Code</text>
+  <text x="88" y="136" text-anchor="middle" font-size="14">program_at</text>
+  <text x="88" y="158" text-anchor="middle" font-size="14">(sizes)</text>
+  <text x="88" y="196" text-anchor="middle" font-size="14" fill="#666666">Trace at</text>
+  <text x="88" y="216" text-anchor="middle" font-size="14" fill="#666666">two n values</text>
+
+  <line x1="158" y1="160" x2="184" y2="160" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="188" y="54" width="176" height="212" rx="8" fill="#fff2cc" stroke="#000000" stroke-width="1.8"/>
+  <circle cx="276" cy="54" r="14" fill="#1f4e79"/><text x="276" y="60" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">1</text>
+  <text x="276" y="96" text-anchor="middle" font-size="16" font-weight="bold">Scale Inference</text>
+  <text x="276" y="128" text-anchor="middle" font-size="14">Abstract values</text>
+  <text x="276" y="152" text-anchor="middle" font-size="14">Mean + Gaussian</text>
+  <text x="276" y="176" text-anchor="middle" font-size="14">Wick moments</text>
+  <text x="276" y="214" text-anchor="middle" font-size="14" font-weight="bold">Piecewise-linear</text>
+  <text x="276" y="236" text-anchor="middle" font-size="14" font-weight="bold">s_x(s_Omega)</text>
+
+  <line x1="366" y1="160" x2="392" y2="160" stroke="#0066cc" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <rect x="396" y="54" width="176" height="212" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <circle cx="484" cy="54" r="14" fill="#0066cc"/><text x="484" y="60" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">2</text>
+  <text x="484" y="96" text-anchor="middle" font-size="16" font-weight="bold" fill="#0066cc">Balance + Gauge</text>
+  <text x="484" y="128" text-anchor="middle" font-size="14">Nonlinear ops:</text>
+  <text x="484" y="152" text-anchor="middle" font-size="14">|t| ~= x_phi</text>
+  <text x="484" y="176" text-anchor="middle" font-size="14">r * T = Theta(1)</text>
+  <text x="484" y="214" text-anchor="middle" font-size="14" font-weight="bold">Activation gauge</text>
+  <text x="484" y="236" text-anchor="middle" font-size="14" font-weight="bold">fixes symmetries</text>
+
+  <line x1="574" y1="160" x2="600" y2="160" stroke="#2e7d32" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="604" y="54" width="144" height="212" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <circle cx="676" cy="54" r="14" fill="#2e7d32"/><text x="676" y="60" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">3</text>
+  <text x="676" y="96" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">LP Solver</text>
+  <text x="676" y="132" text-anchor="middle" font-size="14">Local linear</text>
+  <text x="676" y="156" text-anchor="middle" font-size="14">model + grads</text>
+  <text x="676" y="192" text-anchor="middle" font-size="14">Iterate to</text>
+  <text x="676" y="216" text-anchor="middle" font-size="14">exact solution</text>
+
+  <line x1="750" y1="160" x2="772" y2="160" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="776" y="96" width="76" height="128" rx="8" fill="#e1d5e7" stroke="#000000" stroke-width="1.5"/>
+  <text x="814" y="142" text-anchor="middle" font-size="15" font-weight="bold">Rule</text>
+  <text x="814" y="168" text-anchor="middle" font-size="14">s_omega</text>
+  <text x="814" y="192" text-anchor="middle" font-size="14">&amp; check</text>
+
+</svg>

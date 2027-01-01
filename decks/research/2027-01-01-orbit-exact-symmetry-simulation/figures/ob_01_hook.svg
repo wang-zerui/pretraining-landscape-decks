@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480pt" height="340pt" viewBox="0 0 480 340" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="480" height="340" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d79b00"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect x="20" y="20" width="440" height="84" rx="8" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="240" y="50" text-anchor="middle" font-size="18" font-weight="bold">Cluster DSE Sweep</text>
+  <text x="240" y="78" text-anchor="middle" font-size="15">32 .. 32,768 ranks x 2D/3D torus x (tp, pp, dp)</text>
+
+  <line x1="150" y1="104" x2="120" y2="146" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="330" y1="104" x2="360" y2="146" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="20" y="150" width="204" height="106" rx="8" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+  <text x="122" y="182" text-anchor="middle" font-size="17" font-weight="bold">Full Simulation</text>
+  <text x="122" y="210" text-anchor="middle" font-size="15" fill="#444444">Simulate all N ranks</text>
+  <text x="122" y="236" text-anchor="middle" font-size="15" fill="#cc0000" font-weight="bold">Slow + GBs of RAM</text>
+
+  <rect x="256" y="150" width="204" height="106" rx="8" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="358" y="182" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">1 Rank / Stage</text>
+  <text x="358" y="210" text-anchor="middle" font-size="15" fill="#333333">Fast collapse</text>
+  <text x="358" y="236" text-anchor="middle" font-size="15" fill="#cc0000" font-weight="bold">Breaks on rings/tori</text>
+
+  <rect x="44" y="276" width="392" height="46" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="240" y="305" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">Goal: Fast + Exact Event Streams</text>
+
+</svg>

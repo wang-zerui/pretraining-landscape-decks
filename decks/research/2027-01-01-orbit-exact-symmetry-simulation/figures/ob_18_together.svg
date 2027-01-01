@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="305pt" viewBox="0 0 872 305" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="305" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d79b00"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect x="20" y="26" width="256" height="192" rx="8" fill="#dae8fc" stroke="#1f4e79" stroke-width="2"/>
+  <circle cx="44" cy="52" r="14" fill="#1f4e79"/><text x="44" y="58" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">1</text>
+  <text x="158" y="58" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f4e79">Symmetry Orbits</text>
+  <text x="148" y="102" text-anchor="middle" font-size="15">Preserves D, C, ring</text>
+  <text x="148" y="128" text-anchor="middle" font-size="15">direction &amp; PP closure</text>
+  <text x="148" y="164" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f4e79">465 / 468 reduced</text>
+  <text x="148" y="190" text-anchor="middle" font-size="14">(default rule, 4K ranks)</text>
+
+  <line x1="276" y1="122" x2="304" y2="122" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="308" y="26" width="256" height="192" rx="8" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+  <circle cx="332" cy="52" r="14" fill="#d79b00"/><text x="332" y="58" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">2</text>
+  <text x="446" y="58" text-anchor="middle" font-size="17" font-weight="bold" fill="#b37400">Checked A1-A6</text>
+  <text x="436" y="102" text-anchor="middle" font-size="15">Flags broken symmetry</text>
+  <text x="436" y="128" text-anchor="middle" font-size="15">&amp; falls back safely</text>
+  <text x="436" y="164" text-anchor="middle" font-size="15" font-weight="bold" fill="#b37400">0.06 s template check</text>
+  <text x="436" y="190" text-anchor="middle" font-size="14">(A6 marks congestion)</text>
+
+  <line x1="564" y1="122" x2="592" y2="122" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="596" y="26" width="256" height="192" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <circle cx="620" cy="52" r="14" fill="#2e7d32"/><text x="620" y="58" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">3</text>
+  <text x="734" y="58" text-anchor="middle" font-size="17" font-weight="bold" fill="#2e7d32">Exact Replay (Eq. 6)</text>
+  <text x="724" y="102" text-anchor="middle" font-size="15">Synthesizes dropped</text>
+  <text x="724" y="128" text-anchor="middle" font-size="15">sender timestamps</text>
+  <text x="724" y="164" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">664 / 664 exact</text>
+  <text x="724" y="190" text-anchor="middle" font-size="14">(Lean 4 + ASTRA-sim)</text>
+
+  <rect x="20" y="238" width="832" height="48" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="2"/>
+  <text x="436" y="268" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e7d32">92x faster 468-design DSE · 72.8x median RAM saved · 32K winner 76.2 ms (vs naive 100.1 ms)</text>
+
+</svg>

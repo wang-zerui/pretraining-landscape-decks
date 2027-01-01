@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="300" fill="#ffffff" />
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000" />
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc" />
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32" />
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666" />
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5" />
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5" />
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2" />
+    </pattern>
+  </defs>
+
+  <g opacity="0.3">
+    <rect x="24" y="42" width="254" height="216" rx="8" fill="#fff2cc" stroke="#000000" stroke-width="1.6" />
+    <text x="151" y="74" text-anchor="middle" font-size="17" font-weight="bold">Nonlinear Inputs</text>
+    <rect x="42" y="98" width="218" height="44" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="151" y="126" text-anchor="middle" font-size="14">exp / tanh: x_phi = 1</text>
+    <rect x="42" y="152" width="218" height="44" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="151" y="180" text-anchor="middle" font-size="14">ReLU / norm: x_phi = |x|</text>
+    <rect x="42" y="206" width="218" height="38" rx="5" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+    <text x="151" y="231" text-anchor="middle" font-size="14">Adam: sqrt(v) + eps</text>
+  </g>
+
+  <g opacity="0.3">
+    <line x1="282" y1="150" x2="306" y2="150" stroke="#0066cc" stroke-width="2.5" marker-end="url(#arrBlue)" />
+    <rect x="310" y="42" width="254" height="216" rx="8" fill="#dae8fc" stroke="#0066cc" stroke-width="2" />
+    <text x="437" y="74" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">Maximal Balance</text>
+    <rect x="328" y="98" width="218" height="58" rx="5" fill="#ffffff" stroke="#0066cc" stroke-width="1.3" />
+    <text x="437" y="124" text-anchor="middle" font-size="15" font-weight="bold">|t| ~= x_phi  all terms</text>
+    <text x="437" y="144" text-anchor="middle" font-size="14">W0 h ~= dW h ~= 1</text>
+    <rect x="328" y="170" width="218" height="72" rx="5" fill="#ffffff" stroke="#0066cc" stroke-width="1.3" />
+    <text x="437" y="198" text-anchor="middle" font-size="15">Recurrences (EMA / WD):</text>
+    <text x="437" y="222" text-anchor="middle" font-size="15" font-weight="bold">r * T = Theta(1)</text>
+  </g>
+
+  <g>
+    <line x1="568" y1="150" x2="592" y2="150" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#arrGreen)" />
+    <rect x="596" y="42" width="252" height="216" rx="8" fill="#d5e8d4" stroke="#2e7d32" stroke-width="3.7" />
+    <text x="722" y="74" text-anchor="middle" font-size="17" font-weight="bold" fill="#2e7d32">Gauge &amp; Soft Fallback</text>
+    <rect x="614" y="98" width="216" height="62" rx="5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.3" />
+    <text x="722" y="124" text-anchor="middle" font-size="15" font-weight="bold">Activation gauge:</text>
+    <text x="722" y="148" text-anchor="middle" font-size="14">1st param output = Theta(1)</text>
+    <rect x="614" y="174" width="216" height="68" rx="5" fill="#ffffff" stroke="#2e7d32" stroke-width="1.3" />
+    <text x="722" y="202" text-anchor="middle" font-size="14">If unsatisfiable (no norm):</text>
+    <text x="722" y="226" text-anchor="middle" font-size="14">keep updates over init terms</text>
+  </g>
+
+</svg>

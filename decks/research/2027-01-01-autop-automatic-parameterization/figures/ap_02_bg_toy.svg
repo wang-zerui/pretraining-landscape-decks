@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="320pt" viewBox="0 0 872 320" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <rect width="872" height="320" fill="#ffffff"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffffff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="2.5"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#f5f5f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999999" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <rect x="24" y="28" width="528" height="264" rx="8" fill="#f9fbfd" stroke="#000000" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="42" y="56" font-size="18" font-weight="bold">Running Example: Training Program fn(params, data, hp)</text>
+
+  <rect x="44" y="84" width="110" height="104" rx="6" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="99" y="114" text-anchor="middle" font-size="16" font-weight="bold">Input W0</text>
+  <text x="99" y="140" text-anchor="middle" font-size="14">shape (D x d_in)</text>
+  <text x="99" y="168" text-anchor="middle" font-size="14" fill="#0066cc">sigma0  eta0</text>
+
+  <line x1="156" y1="136" x2="188" y2="136" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="192" y="76" width="194" height="120" rx="6" fill="#dae8fc" stroke="#000000" stroke-width="1.5"/>
+  <text x="289" y="102" text-anchor="middle" font-size="16" font-weight="bold">L Hidden Blocks (x R)</text>
+  <text x="289" y="128" text-anchor="middle" font-size="14">h + gamma * f(W1, kappa)</text>
+  <text x="289" y="152" text-anchor="middle" font-size="14">W1 shape (D x D)</text>
+  <text x="289" y="178" text-anchor="middle" font-size="14" fill="#0066cc">sigma1  eta1  gamma  kappa</text>
+
+  <line x1="388" y1="136" x2="418" y2="136" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="422" y="84" width="110" height="104" rx="6" fill="#f5f5f5" stroke="#000000" stroke-width="1.5"/>
+  <text x="477" y="114" text-anchor="middle" font-size="16" font-weight="bold">Readout w</text>
+  <text x="477" y="140" text-anchor="middle" font-size="14">shape (1 x D)</text>
+  <text x="477" y="168" text-anchor="middle" font-size="14" fill="#0066cc">sigma_w  eta_w</text>
+
+  <rect x="44" y="216" width="488" height="54" rx="6" fill="#fff2cc" stroke="#000000" stroke-width="1.5"/>
+  <text x="288" y="249" text-anchor="middle" font-size="15">Sizes: width D   depth L   loops R   context S   batch B   steps T</text>
+
+  <line x1="554" y1="158" x2="586" y2="158" stroke="#000000" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="590" y="28" width="258" height="264" rx="8" fill="#d5e8d4" stroke="#000000" stroke-width="1.5"/>
+  <text x="719" y="56" text-anchor="middle" font-size="18" font-weight="bold">Optimizer Loop (T steps)</text>
+  <rect x="614" y="80" width="210" height="52" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="719" y="112" text-anchor="middle" font-size="15">Adam: m / (sqrt(v) + eps)</text>
+  <rect x="614" y="148" width="210" height="52" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="719" y="180" text-anchor="middle" font-size="15">Muon: NS(m)  1 - beta</text>
+  <rect x="614" y="216" width="210" height="52" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+  <text x="719" y="248" text-anchor="middle" font-size="15">Weight decay lambda</text>
+
+</svg>
