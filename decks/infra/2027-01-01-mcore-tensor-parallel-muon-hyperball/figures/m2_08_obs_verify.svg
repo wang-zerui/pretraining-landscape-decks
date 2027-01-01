@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="290pt" viewBox="0 0 872 290" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="12" y="12" width="848" height="266" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="28" y="42" font-size="20" font-weight="bold">Observed Property: Inner Products Sum Over Disjoint Shards (And Weights Carry R)</text>
+
+  <rect x="28" y="64" width="396" height="194" rx="6" fill="#d5e8d4" stroke="#2E7D32" stroke-width="2"/>
+  <text x="226" y="96" text-anchor="middle" font-size="17" font-weight="bold" fill="#2E7D32">Fact 1: Scalar Reduction Only</text>
+  <text x="226" y="132" text-anchor="middle" font-size="15">&lt;A, B&gt;_F = sum_{t in tp, g in gtp} &lt;A_{g,t}, B_{g,t}&gt;</text>
+  <text x="226" y="166" text-anchor="middle" font-size="15">Only one FP32 scalar all-reduce per axis</text>
+  <text x="226" y="196" text-anchor="middle" font-size="15">No full-matrix gather needed for norms</text>
+  <text x="226" y="226" text-anchor="middle" font-size="14" font-style="italic" fill="#444">Verified across 4-rank Gloo TP x GTP</text>
+
+  <rect x="448" y="64" width="396" height="194" rx="6" fill="#dae8fc" stroke="#0066cc" stroke-width="2"/>
+  <text x="646" y="96" text-anchor="middle" font-size="17" font-weight="bold" fill="#0066cc">Fact 2: Weights Self-Encode Radius R</text>
+  <text x="646" y="132" text-anchor="middle" font-size="15">Since ||W_t||_F = R at every step</text>
+  <text x="646" y="166" text-anchor="middle" font-size="15">Restored W already equals R within ckpt precision</text>
+  <text x="646" y="196" text-anchor="middle" font-size="15">Cache R lazily on step 1; clear on reload</text>
+  <text x="646" y="226" text-anchor="middle" font-size="14" font-style="italic" fill="#444">Throughput/loss: not measured yet in PR #6422</text>
+
+</svg>

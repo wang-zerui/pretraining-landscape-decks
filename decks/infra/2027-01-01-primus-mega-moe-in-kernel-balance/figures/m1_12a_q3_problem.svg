@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="300pt" viewBox="0 0 872 300" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrGray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#777"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="12" y="12" width="848" height="276" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="28" y="42" font-size="20" font-weight="bold">Quest 3 Problem: gfx1250 CU LDS Deadlock &amp; Unordered Gather</text>
+
+  <!-- Left: CU LDS overflow -->
+  <rect x="28" y="64" width="406" height="196" rx="6" fill="#fff" stroke="#cc0000" stroke-width="2"/>
+  <text x="231" y="94" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">MI455X CU LDS (327,680 B total)</text>
+  <rect x="46" y="112" width="276" height="52" rx="4" fill="#dae8fc" stroke="#000" stroke-width="1.5"/>
+  <text x="184" y="144" text-anchor="middle" font-size="15" font-weight="bold">MegaMoE bwd: 278,528 B</text>
+  <rect x="326" y="112" width="90" height="52" rx="4" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="371" y="144" text-anchor="middle" font-size="14" font-weight="bold" fill="#cc0000">85,472 B</text>
+  <text x="231" y="196" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">278 KB + 85 KB = 364 KB &gt; 328 KB</text>
+  <text x="231" y="226" text-anchor="middle" font-size="15">Rank 0 starts MegaMoE, Rank 1 starts RCCL -&gt; Hang</text>
+
+  <!-- Right: Slot gather vs DDP -->
+  <rect x="454" y="64" width="390" height="196" rx="6" fill="#f8cecc" stroke="#cc0000" stroke-width="2"/>
+  <text x="649" y="94" text-anchor="middle" font-size="17" font-weight="bold" fill="#cc0000">If DDP Reduces Before Gather</text>
+  <rect x="474" y="114" width="164" height="52" rx="4" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="556" y="145" text-anchor="middle" font-size="15">Rank 1 slot dW</text>
+  <rect x="658" y="114" width="166" height="52" rx="4" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="741" y="145" text-anchor="middle" font-size="15">Rank 0 DDP hook</text>
+  <path d="M640,140 L656,140" fill="none" stroke="#cc0000" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="649" y="204" text-anchor="middle" font-size="16" font-weight="bold" fill="#cc0000">Slot grads missed in DDP all-reduce</text>
+  <text x="649" y="232" text-anchor="middle" font-size="15">Must gather before dW returns</text>
+
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="872pt" height="320pt" viewBox="0 0 872 320" font-family="FreeSans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#000"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#cc0000"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0066cc"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cc0000" stroke-width="3"/>
+    </pattern>
+    <pattern id="hatchGray" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#999" stroke-width="3"/>
+    </pattern>
+  </defs>
+
+  <rect x="12" y="12" width="848" height="296" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="28" y="42" font-size="20" font-weight="bold">End-to-End MuonHT Step on 4 Shards: (g0,t0)..(g1,t1)</text>
+
+  <text x="28" y="102" font-size="16" font-weight="bold">g0 (t0, t1)</text>
+  <text x="28" y="124" font-size="14" fill="#555">4x2 rows</text>
+  <text x="28" y="176" font-size="16" font-weight="bold">g1 (t0, t1)</text>
+  <text x="28" y="198" font-size="14" fill="#555">2x2 + 2 pad</text>
+  <text x="28" y="248" font-size="16" font-weight="bold" fill="#0066cc">Collectives</text>
+
+  <!-- Col 1: Tangent proj -->
+  <rect x="142" y="74" width="154" height="58" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="219" y="100" text-anchor="middle" font-size="15" font-weight="bold">Project G_tangent</text>
+  <text x="219" y="120" text-anchor="middle" font-size="14">4 rows local dot</text>
+  <rect x="142" y="148" width="154" height="58" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="219" y="174" text-anchor="middle" font-size="15" font-weight="bold">Project G_tangent</text>
+  <text x="219" y="194" text-anchor="middle" font-size="14">Mask 2 pad rows</text>
+  <rect x="142" y="222" width="154" height="40" rx="5" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="219" y="248" text-anchor="middle" font-size="14">TP + GTP scalar sum</text>
+
+  <!-- Col 2: Momentum + NS -->
+  <rect x="312" y="74" width="154" height="132" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="389" y="132" text-anchor="middle" font-size="15" font-weight="bold">TensorParallelMuon</text>
+  <text x="389" y="158" text-anchor="middle" font-size="14">Momentum + NS -> U_t</text>
+  <rect x="312" y="222" width="154" height="40" rx="5" fill="#f5f5f5" stroke="#000" stroke-width="1.5"/>
+  <text x="389" y="248" text-anchor="middle" font-size="14">Standard Muon path</text>
+
+  <!-- Col 3: Pre-update rescale -->
+  <rect x="482" y="74" width="166" height="58" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="565" y="100" text-anchor="middle" font-size="15" font-weight="bold">Rescale U_t to R</text>
+  <text x="565" y="120" text-anchor="middle" font-size="14">torch.where (no sync)</text>
+  <rect x="482" y="148" width="166" height="58" rx="5" fill="#dae8fc" stroke="#0066cc" stroke-width="1.5"/>
+  <text x="565" y="174" text-anchor="middle" font-size="15" font-weight="bold">Zero U_t[2:] &amp; scale</text>
+  <text x="565" y="194" text-anchor="middle" font-size="14">Preserve padding=0</text>
+  <rect x="482" y="222" width="166" height="40" rx="5" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="565" y="248" text-anchor="middle" font-size="14">TP + GTP scalar sum</text>
+
+  <!-- Col 4: Post-update retract -->
+  <rect x="664" y="74" width="180" height="132" rx="5" fill="#d5e8d4" stroke="#2E7D32" stroke-width="2"/>
+  <text x="754" y="122" text-anchor="middle" font-size="15" font-weight="bold" fill="#2E7D32">Retract W_{t+1} to R</text>
+  <text x="754" y="148" text-anchor="middle" font-size="14">Restore original p.grad</text>
+  <text x="754" y="174" text-anchor="middle" font-size="14">Zero pad rows on g1</text>
+  <rect x="664" y="222" width="180" height="40" rx="5" fill="#fff2cc" stroke="#000" stroke-width="1.5"/>
+  <text x="754" y="248" text-anchor="middle" font-size="14">TP + GTP scalar sum</text>
+
+  <path d="M142,286 L838,286" fill="none" stroke="#000" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="490" y="280" text-anchor="middle" font-size="14" font-style="italic">Optimizer step timeline</text>
+
+</svg>
